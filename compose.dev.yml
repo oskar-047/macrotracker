@@ -1,0 +1,40 @@
+# ===== POSTGRES =====
+services:
+  db:
+    ports:
+      - "${POSTGRES_PORT}:5432"
+
+# ===== BACKEND =====
+  backend:
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./app/backend/src:/app/src
+
+    command: ["uvicorn", "src.main:app", "--host=0.0.0.0", "--port=8000", "--reload"]
+
+
+# ===== FRONTEND =====
+  frontend:
+    build:
+      context: ./app/frontend
+      target: dev
+
+    ports:
+      - "5173:5173"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+
+    volumes:
+      - ./app/frontend:/app
+      - /app/node_modules
+

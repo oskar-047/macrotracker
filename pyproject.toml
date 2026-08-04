@@ -1,0 +1,21 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+exclude = [
+  "app/backend/alembic",
+]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "B",
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"app/backend/src/main.py" = ["B008"]
+"app/backend/src/**/*.py" = ["B008"]
+"app/backend/src/**/__init__.py" = ["F401"]

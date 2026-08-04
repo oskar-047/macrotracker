@@ -1,0 +1,68 @@
+# ===== POSTGRES =====
+services:
+  db:
+    image: postgres:16
+    env_file:
+      - .env
+
+    volumes:
+      - "pgdata:/var/lib/postgresql/data"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 1s
+      timeout: 5s
+      retries: 10
+
+# ===== BACKEND =====
+  backend:
+    build: ./app/backend
+
+    env_file:
+      - .env
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)",
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+# ===== MIGRATION SERVICE =====
+  migrate:
+    build: ./app/backend
+
+    env_file:
+      - .env
+
+    user: "${UID:-1000}:${GID:-1000}"
+    restart: "no"
+    entrypoint: ["alembic"]
+
+    working_dir: /app
+    volumes:
+      - ./app/backend:/app
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    profiles: ["migrate"]
+
+volumes: 
+  pgdata:

@@ -1,0 +1,23 @@
+{
+  "poc_i18n.page_title": "i18n Proof of Concept",
+  "poc_i18n.page_subtitle": "This page uses react-i18next for translations.",
+  "poc_i18n.page_description": "Press the button to switch the active language.",
+  "i18n.current_language_label": "Current language",
+  "i18n.language_select_label": "Language",
+  "actions.back": "Back",
+  "actions.cancel": "Cancel",
+  "actions.create": "Create",
+  "actions.delete": "Delete",
+  "actions.edit": "Edit",
+  "actions.save": "Save",
+  "errors.403": "You do not have permission to perform this action.",
+  "errors.404": "Resource not found.",
+  "errors.405": "This action is not allowed.",
+  "errors.422": "Request validation failed.",
+  "errors.client": "Request could not be completed.",
+  "errors.server": "Server error. Try again later.",
+  "errors.unknown": "Unknown error",
+  "theme.select_label": "Theme",
+  "theme.names.light": "Light",
+  "theme.names.dark": "Dark"
+}

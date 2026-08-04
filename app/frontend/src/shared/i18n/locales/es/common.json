@@ -1,0 +1,23 @@
+{
+  "poc_i18n.page_title": "Prueba de concepto de i18n",
+  "poc_i18n.page_subtitle": "Esta página usa react-i18next para traducciones.",
+  "poc_i18n.page_description": "Pulsa el botón para cambiar el idioma activo.",
+  "i18n.current_language_label": "Idioma actual",
+  "i18n.language_select_label": "Idioma",
+  "actions.back": "Volver",
+  "actions.cancel": "Cancelar",
+  "actions.create": "Crear",
+  "actions.delete": "Eliminar",
+  "actions.edit": "Editar",
+  "actions.save": "Guardar",
+  "errors.403": "No tienes permiso para realizar esta acción.",
+  "errors.404": "Recurso no encontrado.",
+  "errors.405": "Esta acción no está permitida.",
+  "errors.422": "La validación de la solicitud ha fallado.",
+  "errors.client": "No se pudo completar la solicitud.",
+  "errors.server": "Error del servidor. Inténtalo de nuevo más tarde.",
+  "errors.unknown": "Error desconocido",
+  "theme.select_label": "Tema",
+  "theme.names.light": "Claro",
+  "theme.names.dark": "Oscuro"
+}

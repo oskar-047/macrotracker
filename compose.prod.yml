@@ -1,0 +1,18 @@
+# ===== NGINX =====
+services:
+  migrate:
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile.migrate
+
+    volumes: []
+
+  nginx:
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy

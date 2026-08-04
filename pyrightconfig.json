@@ -1,0 +1,26 @@
+{
+  "include": ["app/backend/src"],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "standard",
+  "venvPath": "app/backend",
+  "venv": ".venv",
+  "extraPaths": ["app/backend"],
+
+
+  "reportUndefinedVariable": "error",
+  "reportCallIssue": "error",
+
+  "reportOptionalMemberAccess": "error",
+  "reportOptionalSubscript": "error",
+  "reportOptionalCall": "error",
+  "reportOptionalOperand": "error",
+  "reportOptionalIterable": "error",
+
+  "reportMissingImports": "warning",
+
+  "reportUnknownVariableType": "none",
+  "reportUnknownMemberType": "none",
+  "reportUnknownArgumentType": "none",
+  "reportUnknownParameterType": "none",
+  "reportUnknownLambdaType": "none"
+}
