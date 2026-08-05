@@ -12,5 +12,6 @@ class OAuthAccount:
 
 @dataclass(frozen=True, slots=True)
 class OAuthAccountCreateIn:
+    provider: str
     subject: str
     email: str
