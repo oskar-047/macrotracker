@@ -2,7 +2,15 @@ import datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Integer, Numeric
+from sqlalchemy import (
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.db.base import Base
 
@@ -12,7 +20,10 @@ if TYPE_CHECKING:
 
 class Weight(Base):
     __tablename__ = "weights"
-    __table_args__ = (CheckConstraint("weight > 0"),)
+    __table_args__ = (
+        CheckConstraint("weight > 0"),
+        UniqueConstraint("user_id", "date", name="uq_weights_user_id_date"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(

@@ -33,7 +33,6 @@ class MealCreateIn:
 
 @dataclass(frozen=True, slots=True)
 class MealUpdateIn:
-    food_id: int | None = None
     quantity: int | None = None
     meal_date: date | None = None
     meal_type: MealType | None = None
