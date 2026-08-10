@@ -70,14 +70,16 @@ Entity router (`app/backend/src/api/v1/routes/<entity>_router.py`):
 
 Methods that require an entity to exist MUST use the standard unprefixed use-case name. Examples include `get_by_id`, `update`, `delete`, and `soft_delete`.
 
-An optional variant MUST prepend `try_` to the complete strict method name:
+Services SHOULD NOT define an optional variant unless a concrete use case treats entity absence as an expected outcome. A strict method MAY exist without a corresponding optional variant and SHOULD translate the repository's missing result directly into `EntityNotFoundError`.
+
+When an optional variant is needed, it MUST prepend `try_` to the complete strict method name:
 
 - `get_by_id` -> `try_get_by_id`
 - `update` -> `try_update`
 - `delete` -> `try_delete`
 - `soft_delete` -> `try_soft_delete`
 
-The `try_` prefix MUST be used only when entity absence is an expected outcome represented by `None`. A `try_*` method MUST NOT raise `EntityNotFoundError` solely because the entity is absent. When both variants exist, the strict method MUST delegate to its corresponding `try_*` method and translate a `None` result into `EntityNotFoundError`. General error handling guidance is defined in `docs/backend/domain/errors.md`.
+The `try_` prefix MUST be used only when entity absence is an expected outcome represented by `None`. A `try_*` method MUST NOT raise `EntityNotFoundError` solely because the entity is absent. When both variants exist for the same use case, the strict method MUST delegate to its corresponding `try_*` method and translate a missing result into `EntityNotFoundError`.
 
 ## Domain Service Conventions
 - File name: `<entity>_domain_service.py`

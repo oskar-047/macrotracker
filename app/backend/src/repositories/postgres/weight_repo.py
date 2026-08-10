@@ -1,3 +1,5 @@
+from datetime import date
+
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
@@ -45,6 +47,16 @@ class PostgresWeightRepo(WeightRepo):
     def get_by_id(self, user_id: int, weight_id: int) -> Weight | None:
         stmt = select(OrmWeight).where(
             OrmWeight.id == weight_id,
+            OrmWeight.user_id == user_id,
+        )
+        model = self._db.execute(stmt).scalar_one_or_none()
+        if model is None:
+            return None
+        return self._map_orm_to_domain(model)
+
+    def get_by_date(self, user_id: int, weight_date: date) -> Weight | None:
+        stmt = select(OrmWeight).where(
+            OrmWeight.date == weight_date,
             OrmWeight.user_id == user_id,
         )
         model = self._db.execute(stmt).scalar_one_or_none()
