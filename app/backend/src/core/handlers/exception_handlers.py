@@ -8,6 +8,7 @@ from src.domain.errors import (
     BusinessValidationError,
     ConflictError,
     EntityNotFoundError,
+    UnauthorizedError,
 )
 from src.observability.logging import logger
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -266,6 +267,27 @@ async def not_found_exception_handler(
     )
     return JSONResponse(
         status_code=HTTPStatus.NOT_FOUND,
+        content=problem.model_dump(exclude_none=True),
+        media_type="application/problem+json",
+    )
+
+
+async def unauthorized_exception_handler(
+    request: Request,
+    exc: Exception,
+) -> JSONResponse:
+    if not isinstance(exc, UnauthorizedError):
+        raise TypeError(
+            "unauthorized_exception_handler received an unexpected exception type"
+        )
+    problem = ProblemDetail(
+        title=HTTPStatus.UNAUTHORIZED.phrase,
+        status=HTTPStatus.UNAUTHORIZED,
+        detail=str(exc),
+        instance=_get_problem_instance(request),
+    )
+    return JSONResponse(
+        status_code=HTTPStatus.UNAUTHORIZED,
         content=problem.model_dump(exclude_none=True),
         media_type="application/problem+json",
     )
