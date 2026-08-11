@@ -57,6 +57,16 @@ class PostgresOAuthAccountRepo(OAuthAccountRepo):
         models = self._db.execute(stmt).scalars().all()
         return [self._map_orm_to_domain(model) for model in models]
 
+    def list_by_user_id_for_update(self, user_id: int) -> list[OAuthAccount]:
+        stmt = (
+            select(OrmOAuthAccount)
+            .where(OrmOAuthAccount.user_id == user_id)
+            .order_by(OrmOAuthAccount.id.asc())
+            .with_for_update()
+        )
+        models = self._db.execute(stmt).scalars().all()
+        return [self._map_orm_to_domain(model) for model in models]
+
     def delete(self, user_id: int, oauth_account_id: int) -> bool:
         stmt = select(OrmOAuthAccount).where(
             OrmOAuthAccount.id == oauth_account_id,

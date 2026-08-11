@@ -1,4 +1,4 @@
-from src.domain.errors import EntityNotFoundError
+from src.domain.errors import ConflictError, EntityNotFoundError, ProblemType
 from src.domain.models.oauth_account_model import (
     OAuthAccount,
     OAuthAccountCreateIn,
@@ -37,5 +37,13 @@ class OAuthAccountService:
         return self._oauth_account_repo.list_by_user_id(user_id)
 
     def delete(self, user_id: int, oauth_account_id: int) -> None:
-        if not self._oauth_account_repo.delete(user_id, oauth_account_id):
+        accounts = self._oauth_account_repo.list_by_user_id_for_update(user_id)
+        if not any(account.id == oauth_account_id for account in accounts):
             raise EntityNotFoundError("OAuth account", oauth_account_id)
+        if len(accounts) == 1:
+            raise ConflictError(
+                "The last OAuth account cannot be deleted.",
+                type=ProblemType.LAST_OAUTH_ACCOUNT_CANNOT_BE_DELETED,
+            )
+
+        self._oauth_account_repo.delete(user_id, oauth_account_id)
