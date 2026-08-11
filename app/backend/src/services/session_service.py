@@ -29,10 +29,13 @@ class SessionService:
         token_hash = hashlib.sha256(token.encode()).hexdigest()
         return self._session_repo.get_user_id_by_token_hash(token_hash)
 
-    def revoke(self, token_hash: str) -> Session:
+    def revoke(self, token: str) -> Session:
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
+
         session = self._session_repo.revoke(token_hash)
         if session is None:
             raise EntityNotFoundError("Session")
+
         return session
 
     def delete_expired(self, before: datetime) -> int:
