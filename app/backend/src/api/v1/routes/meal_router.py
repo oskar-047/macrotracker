@@ -48,9 +48,7 @@ def create_meal(
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> MealResponse:
     meal = service.create(user_id, map_create_request_to_domain(data))
-    response.headers["Location"] = str(
-        request.url_for("get_meal", meal_id=meal.id)
-    )
+    response.headers["Location"] = str(request.url_for("get_meal", meal_id=meal.id))
     return map_domain_to_response(meal)
 
 
@@ -128,9 +126,7 @@ def map_update_request_to_domain(data: MealUpdateRequest) -> MealUpdateIn:
         quantity=data.quantity,
         meal_date=data.meal_date,
         meal_type=(
-            MealType(data.meal_type.value)
-            if data.meal_type is not None
-            else None
+            MealType(data.meal_type.value) if data.meal_type is not None else None
         ),
         consumed=data.consumed,
     )
