@@ -8,6 +8,9 @@ from src.core.oauth import oauth
 from src.core.utils.env import env_bool
 from src.domain.errors import UnauthorizedError
 from src.services.auth_service import AuthService
+import httpx
+from authlib.integrations.base_client.errors import OAuthError
+from fastapi import HTTPException, status
 
 router = APIRouter(prefix="/auth")
 
@@ -30,7 +33,15 @@ async def google_callback(
     response: Response,
     auth_service: Annotated[AuthService, Depends(get_auth_service)]
 ):
-    token = await oauth.google.authorize_access_token(request)  # pyright: ignore
+    try:
+        token = await oauth.google.authorize_access_token(request)  # pyright: ignore
+    except OAuthError as exc:
+        raise UnauthorizedError("OAuth authentication failed.") from exc
+    except httpx.HTTPError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="OAuth provider is temporarily unavailable.",
+        ) from exc
 
     userinfo = token["userinfo"]
 
