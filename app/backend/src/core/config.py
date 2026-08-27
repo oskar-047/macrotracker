@@ -23,4 +23,5 @@ class Settings(BaseSettings):
 
     session_duration: timedelta = timedelta(hours=12)
 
-settings = Settings() # pyright: ignore[reportCallIssue]
+
+settings = Settings()  # pyright: ignore[reportCallIssue]

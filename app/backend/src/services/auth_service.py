@@ -18,8 +18,7 @@ class AuthService:
 
     def authenticate_with_oauth(self, provider: str, sub: str, email: str) -> str:
         user_id = self._oauth_account_service.try_get_user_id_by_provider_subject(
-            provider, 
-            sub
+            provider, sub
         )
 
         if user_id:
@@ -27,9 +26,7 @@ class AuthService:
 
         user = self._user_service.create(data=UserCreateIn(name="username"))
         self._oauth_account_service.create(
-            user_id=user.id, 
-            data=OAuthAccountCreateIn(provider=provider, subject=sub, email=email)
+            user_id=user.id,
+            data=OAuthAccountCreateIn(provider=provider, subject=sub, email=email),
         )
         return self._session_service.create(user.id)
-
-

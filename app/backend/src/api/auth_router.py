@@ -28,7 +28,7 @@ async def google_login(request: Request):
 async def google_callback(
     request: Request,
     response: Response,
-    auth_service: Annotated[AuthService, Depends(get_auth_service)]
+    auth_service: Annotated[AuthService, Depends(get_auth_service)],
 ):
     try:
         token = await oauth.google.authorize_access_token(request)  # pyright: ignore
@@ -46,9 +46,7 @@ async def google_callback(
         raise UnauthorizedError("OAuth email is not verified.")
 
     session_token = auth_service.authenticate_with_oauth(
-        provider="google",
-        sub=userinfo["sub"],
-        email=userinfo["email"]
+        provider="google", sub=userinfo["sub"], email=userinfo["email"]
     )
 
     response.set_cookie(
