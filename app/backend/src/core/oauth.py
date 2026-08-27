@@ -1,13 +1,12 @@
-import os
-
 from authlib.integrations.starlette_client import OAuth
+from src.core.config import settings
 
 oauth = OAuth()
 
 oauth.register(
     name="google",
-    client_id=os.getenv("GOOGLE_CLIENT_ID"),
-    client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
+    client_id=settings.google_client_id,
+    client_secret=settings.google_client_secret,
     server_metadata_url=(
         "https://accounts.google.com/.well-known/openid-configuration"
     ),

@@ -1,16 +1,16 @@
-import os
 import time
 
 from fastapi import FastAPI, Request
+from src.core.config import settings
 
 from .logging import logger
 
 EXCLUDED_PATHS = {
     "/healthz",
 }
-SERVICE_NAME = os.getenv("SERVICE_NAME", "backend-api")
-APP_ENV = os.getenv("APP_ENV", "unknown")
-APP_VERSION = os.getenv("APP_VERSION", "unknown")
+SERVICE_NAME = "backend-api"
+APP_ENV = settings.app_env
+APP_VERSION = settings.app_version
 
 
 def _get_route_template(request: Request) -> str:

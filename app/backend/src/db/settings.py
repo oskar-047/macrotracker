@@ -1,16 +1,15 @@
-import os
-
 from sqlalchemy import URL
+from src.core.config import settings
 
 
 def get_database_url():
     DATABASE_URL = URL.create(
         drivername="postgresql+psycopg",
-        username=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
+        username=settings.postgres_user,
+        password=settings.postgres_password,
         host="db",
         port=5432,
-        database=os.environ["POSTGRES_DB"],
+        database=settings.postgres_db,
     )
 
     return DATABASE_URL

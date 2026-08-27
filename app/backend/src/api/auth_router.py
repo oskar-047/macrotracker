@@ -1,16 +1,13 @@
-import os
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, Response
-from src.api.deps.auth_deps import get_auth_service
-from src.core.config import SESSION_DURATION
-from src.core.oauth import oauth
-from src.core.utils.env import env_bool
-from src.domain.errors import UnauthorizedError
-from src.services.auth_service import AuthService
 import httpx
 from authlib.integrations.base_client.errors import OAuthError
-from fastapi import HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from src.api.deps.auth_deps import get_auth_service
+from src.core.config import settings
+from src.core.oauth import oauth
+from src.domain.errors import UnauthorizedError
+from src.services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth")
 
@@ -57,9 +54,9 @@ async def google_callback(
     response.set_cookie(
         key="session",
         value=session_token,
-        max_age=int(SESSION_DURATION.total_seconds()),
+        max_age=int(settings.session_duration.total_seconds()),
         httponly=True,
-        secure=not env_bool(os.getenv("OAUTH_DEV"), False),
+        secure=not settings.oauth_dev,
         samesite="strict",
         path="/",
     )
