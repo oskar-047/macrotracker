@@ -7,6 +7,6 @@ from src.services.meal_service import MealService
 
 
 def get_meal_service(db: Session = Depends(get_db)) -> MealService:
-    meal_repo = PostgresMealRepo(db=db)
-    food_repo = PostgresFoodRepo(db=db)
+    meal_repo = PostgresMealRepo(db)
+    food_repo = PostgresFoodRepo(db)
     return MealService(meal_repo=meal_repo, food_repo=food_repo)

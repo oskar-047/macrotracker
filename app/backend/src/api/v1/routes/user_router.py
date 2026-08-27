@@ -1,8 +1,8 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
-from src.api.v1.deps.session_deps import get_user_id_by_token
-from src.api.v1.deps.user_deps import get_user_service
+from src.api.deps.session_deps import get_user_id_by_token
+from src.api.deps.user_deps import get_user_service
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.user_schema import UserResponse, UserUpdateRequest
 from src.core.handlers.problem_detail import ProblemDetail

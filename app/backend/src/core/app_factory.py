@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from src.api.api_router import router as api_router
-from src.api.oauth_router import router as oauth_router
+from src.api.auth_router import router as oauth_router
 from src.observability import setup_observability
 
 from .handlers import setup_exception_handlers

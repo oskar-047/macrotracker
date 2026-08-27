@@ -6,5 +6,5 @@ from src.services.weight_service import WeightService
 
 
 def get_weight_service(db: Session = Depends(get_db)) -> WeightService:
-    weight_repo = PostgresWeightRepo(db=db)
+    weight_repo = PostgresWeightRepo(db)
     return WeightService(weight_repo=weight_repo)

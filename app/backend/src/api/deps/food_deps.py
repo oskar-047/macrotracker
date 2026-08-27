@@ -6,5 +6,5 @@ from src.services.food_service import FoodService
 
 
 def get_food_service(db: Session = Depends(get_db)) -> FoodService:
-    food_repo = PostgresFoodRepo(db=db)
+    food_repo = PostgresFoodRepo(db)
     return FoodService(food_repo=food_repo)

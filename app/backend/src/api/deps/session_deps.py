@@ -8,8 +8,8 @@ from src.services.session_service import SessionService
 
 
 def get_session_service(db: Session = Depends(get_db)) -> SessionService:
-    session_repo = PostgresSessionRepo(db=db)
-    user_repo = PostgresUserRepo(db=db)
+    session_repo = PostgresSessionRepo(db)
+    user_repo = PostgresUserRepo(db)
     return SessionService(session_repo=session_repo, user_repo=user_repo)
 
 

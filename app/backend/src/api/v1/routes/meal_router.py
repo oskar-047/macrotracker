@@ -1,8 +1,8 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
-from src.api.v1.deps.meal_deps import get_meal_service
-from src.api.v1.deps.session_deps import get_user_id_by_token
+from src.api.deps.meal_deps import get_meal_service
+from src.api.deps.session_deps import get_user_id_by_token
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.meal_schema import (
     MealCreateRequest,

@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Response, status
-from src.api.v1.deps.session_deps import (
+from src.api.deps.session_deps import (
     get_session_service,
     get_session_token,
     get_user_id_by_token,

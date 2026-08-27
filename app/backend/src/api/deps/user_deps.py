@@ -6,5 +6,5 @@ from src.services.user_service import UserService
 
 
 def get_user_service(db: Session = Depends(get_db)) -> UserService:
-    user_repo = PostgresUserRepo(db=db)
+    user_repo = PostgresUserRepo(db)
     return UserService(user_repo=user_repo)

@@ -1,8 +1,8 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
-from src.api.v1.deps.oauth_account_deps import get_oauth_account_service
-from src.api.v1.deps.session_deps import get_user_id_by_token
+from src.api.deps.oauth_account_deps import get_oauth_account_service
+from src.api.deps.session_deps import get_user_id_by_token
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.oauth_account_schema import (
     OAuthAccountListResponse,

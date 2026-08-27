@@ -1,8 +1,8 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
-from src.api.v1.deps.session_deps import get_user_id_by_token
-from src.api.v1.deps.weight_deps import get_weight_service
+from src.api.deps.session_deps import get_user_id_by_token
+from src.api.deps.weight_deps import get_weight_service
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.weight_schema import (
     WeightCreateRequest,
