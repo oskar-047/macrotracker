@@ -1,6 +1,6 @@
 {
   "include": ["app/backend/src"],
-  "pythonVersion": "3.11",
+  "pythonVersion": "3.13",
   "typeCheckingMode": "standard",
   "venvPath": "app/backend",
   "venv": ".venv",
