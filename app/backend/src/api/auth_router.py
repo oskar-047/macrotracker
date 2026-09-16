@@ -2,10 +2,11 @@ from typing import Annotated
 
 import httpx
 from authlib.integrations.base_client.errors import OAuthError
+from authlib.integrations.starlette_client import OAuth
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from src.api.deps.app_deps import get_oauth, get_settings
 from src.api.deps.auth_deps import get_auth_service
-from src.core.config import settings
-from src.core.oauth import oauth
+from src.core.config import Settings
 from src.domain.errors import UnauthorizedError
 from src.services.auth_service import AuthService
 
@@ -13,7 +14,10 @@ router = APIRouter(prefix="/auth")
 
 
 @router.get("/google/login")
-async def google_login(request: Request):
+async def google_login(
+    request: Request,
+    oauth: Annotated[OAuth, Depends(get_oauth)],
+):
     google = oauth.google
 
     if google is None:
@@ -29,6 +33,8 @@ async def google_callback(
     request: Request,
     response: Response,
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    oauth: Annotated[OAuth, Depends(get_oauth)],
 ):
     try:
         token = await oauth.google.authorize_access_token(request)  # pyright: ignore

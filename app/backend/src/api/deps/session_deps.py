@@ -1,5 +1,7 @@
 from fastapi import Cookie, Depends
 from sqlalchemy.orm import Session
+from src.api.deps.app_deps import get_settings
+from src.core.config import Settings
 from src.db.deps import get_db
 from src.domain.errors import UnauthorizedError
 from src.repositories.postgres.session_repo import PostgresSessionRepo
@@ -7,10 +9,17 @@ from src.repositories.postgres.user_repo import PostgresUserRepo
 from src.services.session_service import SessionService
 
 
-def get_session_service(db: Session = Depends(get_db)) -> SessionService:
+def get_session_service(
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> SessionService:
     session_repo = PostgresSessionRepo(db)
     user_repo = PostgresUserRepo(db)
-    return SessionService(session_repo=session_repo, user_repo=user_repo)
+    return SessionService(
+        session_repo=session_repo,
+        user_repo=user_repo,
+        session_duration=settings.session_duration,
+    )
 
 
 def get_session_token(session: str | None = Cookie(default=None)) -> str:

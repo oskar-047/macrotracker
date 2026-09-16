@@ -1,14 +1,12 @@
-from functools import lru_cache
-
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
+from src.core.config import Settings
 
 from .engine import get_engine
 
 
-@lru_cache
-def get_session_local():
+def get_session_local(settings: Settings) -> sessionmaker[Session]:
     SessionLocal = sessionmaker(
-        bind=get_engine(),
+        bind=get_engine(settings),
         autoflush=False,
         autocommit=False,
     )

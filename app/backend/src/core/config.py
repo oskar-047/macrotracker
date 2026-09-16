@@ -22,6 +22,3 @@ class Settings(BaseSettings):
     oauth_dev: bool = False
 
     session_duration: timedelta = timedelta(hours=12)
-
-
-settings = Settings()  # pyright: ignore[reportCallIssue]

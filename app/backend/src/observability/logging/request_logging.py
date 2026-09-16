@@ -1,16 +1,13 @@
 import time
 
 from fastapi import FastAPI, Request
-from src.core.config import settings
+from src.core.config import Settings
 
 from .logging import logger
 
 EXCLUDED_PATHS = {
     "/healthz",
 }
-SERVICE_NAME = "backend-api"
-APP_ENV = settings.app_env
-APP_VERSION = settings.app_version
 
 
 def _get_route_template(request: Request) -> str:
@@ -21,7 +18,7 @@ def _get_route_template(request: Request) -> str:
     return request.url.path
 
 
-def setup_request_logging(app: FastAPI) -> None:
+def setup_request_logging(app: FastAPI, settings: Settings) -> None:
     @app.middleware("http")
     async def request_logging_middleware(request: Request, call_next):
 
@@ -50,9 +47,9 @@ def setup_request_logging(app: FastAPI) -> None:
                         "service=%s env=%s version=%s method=%s "
                         "path=%s route_template=%s status=%s duration_ms=%.2f"
                     ),
-                    SERVICE_NAME,
-                    APP_ENV,
-                    APP_VERSION,
+                    settings.service_name,
+                    settings.app_env,
+                    settings.app_version,
                     request.method,
                     request.url.path,
                     route_template,
@@ -66,9 +63,9 @@ def setup_request_logging(app: FastAPI) -> None:
                         "path=%s route_template=%s status=%s duration_ms=%.2f "
                         "account_id=%s"
                     ),
-                    SERVICE_NAME,
-                    APP_ENV,
-                    APP_VERSION,
+                    settings.service_name,
+                    settings.app_env,
+                    settings.app_version,
                     request.method,
                     request.url.path,
                     route_template,

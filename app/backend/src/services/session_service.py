@@ -1,8 +1,7 @@
 import hashlib
 import secrets
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-from src.core.config import settings
 from src.domain.errors import EntityNotFoundError
 from src.domain.models.session_model import Session, SessionCreateIn
 from src.interfaces.protocols.session_repo_interface import SessionRepo
@@ -10,9 +9,15 @@ from src.interfaces.protocols.user_repo_interface import UserRepo
 
 
 class SessionService:
-    def __init__(self, session_repo: SessionRepo, user_repo: UserRepo) -> None:
+    def __init__(
+        self,
+        session_repo: SessionRepo,
+        user_repo: UserRepo,
+        session_duration: timedelta,
+    ) -> None:
         self._session_repo = session_repo
         self._user_repo = user_repo
+        self._session_duration = session_duration
 
     def create(self, user_id: int) -> str:
         if self._user_repo.get_by_id(user_id) is None:
@@ -20,7 +25,7 @@ class SessionService:
 
         token = secrets.token_urlsafe(32)
         token_hash = hashlib.sha256(token.encode()).hexdigest()
-        expires_at = datetime.now(timezone.utc) + settings.session_duration
+        expires_at = datetime.now(timezone.utc) + self._session_duration
         self._session_repo.create(user_id, SessionCreateIn(token_hash, expires_at))
 
         return token

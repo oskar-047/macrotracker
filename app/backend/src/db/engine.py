@@ -1,14 +1,13 @@
-from functools import lru_cache
-
 from sqlalchemy import create_engine
+from sqlalchemy.engine import Engine
+from src.core.config import Settings
 
 from .settings import get_database_url
 
 
-@lru_cache
-def get_engine():
+def get_engine(settings: Settings) -> Engine:
     engine = create_engine(
-        get_database_url(),
+        get_database_url(settings),
         pool_pre_ping=True,
         pool_size=10,
         max_overflow=10,

@@ -1,15 +1,20 @@
 from sqlalchemy import URL
-from src.core.config import settings
+from src.core.config import Settings
 
 
-def get_database_url():
+def get_database_url(settings: Settings | None = None) -> URL:
+    app_settings = (
+        settings
+        if settings is not None
+        else Settings()  # pyright: ignore[reportCallIssue]
+    )
     DATABASE_URL = URL.create(
         drivername="postgresql+psycopg",
-        username=settings.postgres_user,
-        password=settings.postgres_password,
+        username=app_settings.postgres_user,
+        password=app_settings.postgres_password,
         host="db",
         port=5432,
-        database=settings.postgres_db,
+        database=app_settings.postgres_db,
     )
 
     return DATABASE_URL
