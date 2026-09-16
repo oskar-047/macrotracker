@@ -20,6 +20,20 @@ USER_ERROR_RESPONSES: ResponseSpec = {
 }
 
 
+@router.get(
+    "/me",
+    response_model=UserResponse,
+    response_description="Current user",
+    responses=USER_ERROR_RESPONSES,
+)
+def get_current_user(
+    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    service: Annotated[UserService, Depends(get_user_service)],
+) -> UserResponse:
+    user = service.get_by_id(user_id)
+    return map_domain_to_response(user)
+
+
 @router.patch(
     "/me",
     response_model=UserResponse,
