@@ -7,17 +7,17 @@ from pydantic import BaseModel, ConfigDict, Field
 class UserCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str
+    name: Annotated[str, Field(min_length=1)]
 
 
 class UserUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str | None = None
-    kcal_objective: Annotated[Decimal, Field(ge=0)] | None = None
-    protein_objective: Annotated[Decimal, Field(ge=0)] | None = None
-    carbs_objective: Annotated[Decimal, Field(ge=0)] | None = None
-    fat_objective: Annotated[Decimal, Field(ge=0)] | None = None
+    name: Annotated[str, Field(min_length=1)] | None = None
+    kcal_objective: Annotated[Decimal, Field(ge=0, le=25000)] | None = None
+    protein_objective: Annotated[Decimal, Field(ge=0, le=5000)] | None = None
+    carbs_objective: Annotated[Decimal, Field(ge=0, le=5000)] | None = None
+    fat_objective: Annotated[Decimal, Field(ge=0, le=5000)] | None = None
 
 
 class UserResponse(BaseModel):

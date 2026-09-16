@@ -9,7 +9,7 @@ class WeightCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     date: date
-    weight: Annotated[Decimal, Field(gt=0)]
+    weight: Annotated[Decimal, Field(gt=0, le=1_000)]
 
 
 class WeightResponse(BaseModel):
@@ -29,6 +29,6 @@ class WeightListFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     page: Annotated[int, Field(ge=1)] = 1
-    per_page: Annotated[int, Field(ge=1)] = 20
+    per_page: Annotated[int, Field(ge=1, le=100)] = 20
     from_date: date | None = None
     to_date: date | None = None

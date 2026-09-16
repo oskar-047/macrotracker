@@ -20,21 +20,21 @@ class SortDirection(str, Enum):
 class FoodCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str
-    kcal: Annotated[Decimal, Field(ge=0)]
-    protein: Annotated[Decimal, Field(ge=0)]
-    carbs: Annotated[Decimal, Field(ge=0)]
-    fat: Annotated[Decimal, Field(ge=0)]
+    name: Annotated[str, Field(min_length=1)]
+    kcal: Annotated[Decimal, Field(ge=0, le=900)]
+    protein: Annotated[Decimal, Field(ge=0, le=100)]
+    carbs: Annotated[Decimal, Field(ge=0, le=100)]
+    fat: Annotated[Decimal, Field(ge=0, le=100)]
 
 
 class FoodUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str | None = None
-    kcal: Annotated[Decimal, Field(ge=0)] | None = None
-    protein: Annotated[Decimal, Field(ge=0)] | None = None
-    carbs: Annotated[Decimal, Field(ge=0)] | None = None
-    fat: Annotated[Decimal, Field(ge=0)] | None = None
+    name: Annotated[str, Field(min_length=1)] | None = None
+    kcal: Annotated[Decimal, Field(ge=0, le=900)] | None = None
+    protein: Annotated[Decimal, Field(ge=0, le=100)] | None = None
+    carbs: Annotated[Decimal, Field(ge=0, le=100)] | None = None
+    fat: Annotated[Decimal, Field(ge=0, le=100)] | None = None
 
 
 class FoodResponse(BaseModel):
@@ -57,7 +57,7 @@ class FoodListFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     page: Annotated[int, Field(ge=1)] = 1
-    per_page: Annotated[int, Field(ge=1)] = 20
+    per_page: Annotated[int, Field(ge=1, le=100)] = 20
     sort_by: FoodSortField | None = None
     direction: SortDirection = SortDirection.ASC
     include_deleted: bool = False

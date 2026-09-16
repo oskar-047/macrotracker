@@ -17,7 +17,7 @@ class MealCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     food_id: Annotated[int, Field(ge=1)]
-    quantity: Annotated[int, Field(ge=1)]
+    quantity: Annotated[int, Field(ge=1, le=10000)]
     meal_date: date
     meal_type: MealType
 
@@ -25,7 +25,7 @@ class MealCreateRequest(BaseModel):
 class MealUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    quantity: Annotated[int, Field(ge=1)] | None = None
+    quantity: Annotated[int, Field(ge=1, le=10000)] | None = None
     meal_date: date | None = None
     meal_type: MealType | None = None
     consumed: bool | None = None
@@ -51,6 +51,6 @@ class MealListFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     page: Annotated[int, Field(ge=1)] = 1
-    per_page: Annotated[int, Field(ge=1)] = 20
+    per_page: Annotated[int, Field(ge=1, le=100)] = 20
     from_date: date | None = None
     to_date: date | None = None

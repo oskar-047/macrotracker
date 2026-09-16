@@ -6,9 +6,9 @@ from pydantic import BaseModel, ConfigDict, Field
 class OAuthAccountCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    provider: str
-    subject: str
-    email: str
+    provider: Annotated[str, Field(min_length=1)]
+    subject: Annotated[str, Field(min_length=1)]
+    email: Annotated[str, Field(min_length=1)]
 
 
 class OAuthAccountResponse(BaseModel):
