@@ -1,6 +1,6 @@
 from unittest.mock import Mock, create_autospec
 
-import httpx
+import httpx2 as httpx
 import pytest
 from authlib.integrations.base_client.errors import OAuthError
 from authlib.integrations.starlette_client.apps import StarletteOAuth2App

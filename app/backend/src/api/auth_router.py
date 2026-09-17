@@ -1,6 +1,6 @@
 from typing import Annotated
 
-import httpx
+import httpx2 as httpx
 from authlib.integrations.base_client.errors import OAuthError
 from authlib.integrations.starlette_client import OAuth
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
