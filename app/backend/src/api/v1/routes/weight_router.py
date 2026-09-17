@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Path, Query, status
 from src.api.deps.session_deps import get_user_id_by_token
 from src.api.deps.weight_deps import get_weight_service
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
@@ -20,6 +20,8 @@ from src.domain.models.weight_model import (
 from src.services.weight_service import WeightService
 
 router = APIRouter(prefix="/weights", tags=["weights"])
+
+WeightId = Annotated[int, Path(ge=1)]
 
 WEIGHT_NOT_FOUND_RESPONSE: ResponseSpec = {
     404: {"description": "Weight not found", "model": ProblemDetail}
@@ -73,7 +75,7 @@ def list_weights(
     responses=WEIGHT_ERROR_RESPONSES,
 )
 def get_weight(
-    weight_id: int,
+    weight_id: WeightId,
     user_id: Annotated[int, Depends(get_user_id_by_token)],
     service: Annotated[WeightService, Depends(get_weight_service)],
 ) -> WeightResponse:
@@ -88,7 +90,7 @@ def get_weight(
     responses=WEIGHT_ERROR_RESPONSES,
 )
 def delete_weight(
-    weight_id: int,
+    weight_id: WeightId,
     user_id: Annotated[int, Depends(get_user_id_by_token)],
     service: Annotated[WeightService, Depends(get_weight_service)],
 ) -> None:

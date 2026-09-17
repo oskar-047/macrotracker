@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Request, Response, status
+from fastapi import APIRouter, Depends, Path, Query, Request, Response, status
 from src.api.deps.meal_deps import get_meal_service
 from src.api.deps.session_deps import get_user_id_by_token
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
@@ -23,6 +23,8 @@ from src.domain.models.meal_model import (
 from src.services.meal_service import MealService
 
 router = APIRouter(prefix="/meals", tags=["meals"])
+
+MealId = Annotated[int, Path(ge=1)]
 
 MEAL_NOT_FOUND_RESPONSE: ResponseSpec = {
     404: {"description": "Meal or related food not found", "model": ProblemDetail}
@@ -74,7 +76,7 @@ def list_meals(
     responses=MEAL_ERROR_RESPONSES,
 )
 def get_meal(
-    meal_id: int,
+    meal_id: MealId,
     user_id: Annotated[int, Depends(get_user_id_by_token)],
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> MealResponse:
@@ -89,7 +91,7 @@ def get_meal(
     responses=MEAL_ERROR_RESPONSES,
 )
 def update_meal(
-    meal_id: int,
+    meal_id: MealId,
     data: MealUpdateRequest,
     user_id: Annotated[int, Depends(get_user_id_by_token)],
     service: Annotated[MealService, Depends(get_meal_service)],
@@ -105,7 +107,7 @@ def update_meal(
     responses=MEAL_ERROR_RESPONSES,
 )
 def delete_meal(
-    meal_id: int,
+    meal_id: MealId,
     user_id: Annotated[int, Depends(get_user_id_by_token)],
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> None:

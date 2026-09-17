@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Path, status
 from src.api.deps.oauth_account_deps import get_oauth_account_service
 from src.api.deps.session_deps import get_user_id_by_token
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
@@ -13,6 +13,8 @@ from src.domain.models.oauth_account_model import OAuthAccount
 from src.services.oauth_account_service import OAuthAccountService
 
 router = APIRouter(prefix="/oauth-accounts", tags=["oauth-accounts"])
+
+OAuthAccountId = Annotated[int, Path(ge=1)]
 
 OAUTH_ACCOUNT_NOT_FOUND_RESPONSE: ResponseSpec = {
     404: {"description": "OAuth account or user not found", "model": ProblemDetail}
@@ -48,7 +50,7 @@ def list_oauth_accounts(
     responses=OAUTH_ACCOUNT_ERROR_RESPONSES,
 )
 def delete_oauth_account(
-    oauth_account_id: int,
+    oauth_account_id: OAuthAccountId,
     user_id: Annotated[int, Depends(get_user_id_by_token)],
     service: Annotated[OAuthAccountService, Depends(get_oauth_account_service)],
 ) -> None:
