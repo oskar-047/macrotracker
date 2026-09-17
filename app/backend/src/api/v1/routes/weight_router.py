@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, status
-from src.api.deps.session_deps import get_user_id_by_token
+from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.deps.weight_deps import get_weight_service
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.weight_schema import (
@@ -46,7 +46,7 @@ WEIGHT_ERROR_RESPONSES: ResponseSpec = {
 )
 def upsert_weight(
     data: WeightCreateRequest,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[WeightService, Depends(get_weight_service)],
 ) -> WeightResponse:
     weight = service.upsert(user_id, map_create_request_to_domain(data))
@@ -61,7 +61,7 @@ def upsert_weight(
 )
 def list_weights(
     filters: Annotated[WeightListFilters, Query()],
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[WeightService, Depends(get_weight_service)],
 ) -> WeightListResponse:
     result = service.list_weights(user_id, map_list_query_to_domain(filters))
@@ -76,7 +76,7 @@ def list_weights(
 )
 def get_weight(
     weight_id: WeightId,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[WeightService, Depends(get_weight_service)],
 ) -> WeightResponse:
     weight = service.get_by_id(user_id, weight_id)
@@ -91,7 +91,7 @@ def get_weight(
 )
 def delete_weight(
     weight_id: WeightId,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[WeightService, Depends(get_weight_service)],
 ) -> None:
     service.delete(user_id, weight_id)

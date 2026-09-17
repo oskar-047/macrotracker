@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, status
 from src.api.deps.oauth_account_deps import get_oauth_account_service
-from src.api.deps.session_deps import get_user_id_by_token
+from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.oauth_account_schema import (
     OAuthAccountListResponse,
@@ -36,7 +36,7 @@ OAUTH_ACCOUNT_ERROR_RESPONSES: ResponseSpec = {
     responses={**AUTHENTICATED_ERROR_RESPONSES, **OAUTH_ACCOUNT_NOT_FOUND_RESPONSE},
 )
 def list_oauth_accounts(
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[OAuthAccountService, Depends(get_oauth_account_service)],
 ) -> OAuthAccountListResponse:
     accounts = service.list_by_user_id(user_id)
@@ -51,7 +51,7 @@ def list_oauth_accounts(
 )
 def delete_oauth_account(
     oauth_account_id: OAuthAccountId,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[OAuthAccountService, Depends(get_oauth_account_service)],
 ) -> None:
     service.delete(user_id, oauth_account_id)

@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, Request, Response, status
 from src.api.deps.food_deps import get_food_service
-from src.api.deps.session_deps import get_user_id_by_token
+from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.food_schema import (
     FoodCreateRequest,
@@ -47,7 +47,7 @@ def create_food(
     data: FoodCreateRequest,
     request: Request,
     response: Response,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[FoodService, Depends(get_food_service)],
 ) -> FoodResponse:
     food = service.create(user_id, map_create_request_to_domain(data))
@@ -63,7 +63,7 @@ def create_food(
 )
 def list_foods(
     filters: Annotated[FoodListFilters, Query()],
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[FoodService, Depends(get_food_service)],
 ) -> FoodListResponse:
     result = service.list_foods(user_id, map_list_query_to_domain(filters))
@@ -78,7 +78,7 @@ def list_foods(
 )
 def get_food(
     food_id: FoodId,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[FoodService, Depends(get_food_service)],
 ) -> FoodResponse:
     food = service.get_by_id(user_id, food_id)
@@ -94,7 +94,7 @@ def get_food(
 def update_food(
     food_id: FoodId,
     data: FoodUpdateRequest,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[FoodService, Depends(get_food_service)],
 ) -> FoodResponse:
     food = service.update(user_id, food_id, map_update_request_to_domain(data))
@@ -109,7 +109,7 @@ def update_food(
 )
 def delete_food(
     food_id: FoodId,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[FoodService, Depends(get_food_service)],
 ) -> None:
     service.soft_delete(user_id, food_id)

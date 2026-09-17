@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import Cookie, Depends
 from sqlalchemy.orm import Session
 from src.api.deps.app_deps import get_settings
@@ -36,3 +38,6 @@ def get_user_id_by_token(
     if user_id is None:
         raise UnauthorizedError("Invalid or expired session token.")
     return user_id
+
+
+AuthenticatedUserId = Annotated[int, Depends(get_user_id_by_token)]

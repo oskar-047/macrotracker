@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
-from src.api.deps.session_deps import get_user_id_by_token
+from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.deps.user_deps import get_user_service
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.user_schema import UserResponse, UserUpdateRequest
@@ -27,7 +27,7 @@ USER_ERROR_RESPONSES: ResponseSpec = {
     responses=USER_ERROR_RESPONSES,
 )
 def get_current_user(
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[UserService, Depends(get_user_service)],
 ) -> UserResponse:
     user = service.get_by_id(user_id)
@@ -42,7 +42,7 @@ def get_current_user(
 )
 def update_current_user(
     data: UserUpdateRequest,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[UserService, Depends(get_user_service)],
 ) -> UserResponse:
     user = service.update(user_id, map_update_request_to_domain(data))

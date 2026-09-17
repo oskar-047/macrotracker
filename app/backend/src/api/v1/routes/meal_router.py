@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, Request, Response, status
 from src.api.deps.meal_deps import get_meal_service
-from src.api.deps.session_deps import get_user_id_by_token
+from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.meal_schema import (
     MealCreateRequest,
@@ -46,7 +46,7 @@ def create_meal(
     data: MealCreateRequest,
     request: Request,
     response: Response,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> MealResponse:
     meal = service.create(user_id, map_create_request_to_domain(data))
@@ -62,7 +62,7 @@ def create_meal(
 )
 def list_meals(
     filters: Annotated[MealListFilters, Query()],
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> MealListResponse:
     result = service.list_meals(user_id, map_list_query_to_domain(filters))
@@ -77,7 +77,7 @@ def list_meals(
 )
 def get_meal(
     meal_id: MealId,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> MealResponse:
     meal = service.get_by_id(user_id, meal_id)
@@ -93,7 +93,7 @@ def get_meal(
 def update_meal(
     meal_id: MealId,
     data: MealUpdateRequest,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> MealResponse:
     meal = service.update(user_id, meal_id, map_update_request_to_domain(data))
@@ -108,7 +108,7 @@ def update_meal(
 )
 def delete_meal(
     meal_id: MealId,
-    user_id: Annotated[int, Depends(get_user_id_by_token)],
+    user_id: AuthenticatedUserId,
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> None:
     service.delete(user_id, meal_id)
