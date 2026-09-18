@@ -10,7 +10,7 @@ def test_settings() -> Settings:
         postgres_user="test",
         postgres_password="test",
         postgres_db="test",
-        postgres_port=5432,
+        postgres_host="db_test",
         app_env="test",
         app_version="0.0.0-test",
         enable_request_logging=False,

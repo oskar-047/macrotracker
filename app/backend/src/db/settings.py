@@ -12,7 +12,7 @@ def get_database_url(settings: Settings | None = None) -> URL:
         drivername="postgresql+psycopg",
         username=app_settings.postgres_user,
         password=app_settings.postgres_password,
-        host="db",
+        host=app_settings.postgres_host,
         port=5432,
         database=app_settings.postgres_db,
     )

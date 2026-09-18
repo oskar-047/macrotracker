@@ -16,13 +16,14 @@ fmt: fix format
 
 
 # Docker Compose
-.PHONY: dev dev-build prod logs-backend down-dev down-prod
+.PHONY: dev dev-build prod test logs-backend down-dev down-prod down-test
 .PHONY: alembic-dev-autogenerate alembic-dev-upgrade-head alembic-dev-upgrade alembic-dev-downgrade
 .PHONY: alembic-prod-upgrade-head alembic-prod-upgrade alembic-prod-downgrade
 
 DC=sudo docker compose
 YML-DEV=-f compose.yml -f compose.dev.yml
 YML-PROD=-f compose.yml -f compose.prod.yml
+YML-TEST=-f compose.test.yml
 
 dev:
 	$(DC) ${YML-DEV} up -d
@@ -33,6 +34,9 @@ dev-build:
 prod:
 	$(DC) ${YML-PROD} up -d --build
 
+test:
+	$(DC) $(YML-TEST) up --build --abort-on-container-exit --exit-code-from backend_test
+
 logs-backend:
 	$(DC) ${YML-DEV} logs -f backend
 
@@ -41,6 +45,9 @@ down-dev:
 
 down-prod:
 	$(DC) $(YML-PROD) down
+
+down-test:
+	$(DC) $(YML-TEST) down
 
 
 # Alembic (one-shot service using migrate profile)

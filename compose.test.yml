@@ -1,0 +1,39 @@
+services:
+  db_test:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: kcal_tracker_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d kcal_tracker_test"]
+      interval: 1s
+      timeout: 5s
+      retries: 10
+
+  backend_test:
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile.test
+    environment:
+      POSTGRES_HOST: db_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: kcal_tracker_test
+      APP_ENV: test
+      APP_VERSION: 0.0.0-test
+      ENABLE_REQUEST_LOGGING: "false"
+      GOOGLE_CLIENT_ID: test
+      GOOGLE_CLIENT_SECRET: test
+      OAUTH_SESSION_SECRET: test-secret
+      OAUTH_DEV: "true"
+    depends_on:
+      db_test:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - alembic upgrade head && python -m pytest
+

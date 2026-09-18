@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     postgres_user: str
     postgres_password: str
     postgres_db: str
-    postgres_port: int
+    postgres_host: str
 
     app_env: str
     app_version: str
