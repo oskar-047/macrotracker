@@ -1,0 +1,468 @@
+from collections.abc import Callable
+from decimal import Decimal
+
+import pytest
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+from src.db.models.food_orm import Food as OrmFood
+from src.db.models.user_orm import User as OrmUser
+from src.domain.models.food_model import (
+    Food,
+    FoodCreateIn,
+    FoodFilters,
+    FoodSortField,
+    FoodUpdateIn,
+    SortDirection,
+)
+from src.repositories.postgres.food_repo import PostgresFoodRepo
+
+pytestmark = pytest.mark.integration
+
+
+# === FIXTURES ===
+
+
+@pytest.fixture
+def food_repo(db_session: Session) -> PostgresFoodRepo:
+    return PostgresFoodRepo(db_session)
+
+
+@pytest.fixture
+def food_data() -> FoodCreateIn:
+    return FoodCreateIn(
+        name="Oats",
+        kcal=Decimal("389.00"),
+        protein=Decimal("16.90"),
+        carbs=Decimal("66.30"),
+        fat=Decimal("6.90"),
+    )
+
+
+@pytest.fixture
+def food_factory(db_session: Session) -> Callable[..., OrmFood]:
+    def create_food(
+        *,
+        user_id: int,
+        name: str = "Food",
+        kcal: Decimal = Decimal("100.00"),
+        protein: Decimal = Decimal("10.00"),
+        carbs: Decimal = Decimal("20.00"),
+        fat: Decimal = Decimal("5.00"),
+        is_deleted: bool = False,
+    ) -> OrmFood:
+        food = OrmFood(
+            user_id=user_id,
+            name=name,
+            kcal=kcal,
+            protein=protein,
+            carbs=carbs,
+            fat=fat,
+            is_deleted=is_deleted,
+        )
+        db_session.add(food)
+        db_session.flush()
+        db_session.refresh(food)
+        return food
+
+    return create_food
+
+
+@pytest.fixture
+def persisted_food(
+    food_factory: Callable[..., OrmFood],
+    persisted_user: OrmUser,
+) -> OrmFood:
+    return food_factory(
+        user_id=persisted_user.id,
+        name="Oats",
+        kcal=Decimal("389.00"),
+        protein=Decimal("16.90"),
+        carbs=Decimal("66.30"),
+        fat=Decimal("6.90"),
+    )
+
+
+# === CREATE ===
+
+
+class TestCreateFood:
+    def test_returns_and_persists_food_when_data_is_valid(
+        self,
+        db_session: Session,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        food_data: FoodCreateIn,
+    ) -> None:
+        result = food_repo.create(persisted_user.id, food_data)
+
+        assert result == Food(
+            id=result.id,
+            name=food_data.name,
+            kcal=food_data.kcal,
+            protein=food_data.protein,
+            carbs=food_data.carbs,
+            fat=food_data.fat,
+        )
+        stored = db_session.get(OrmFood, result.id)
+        assert stored is not None
+        assert stored.user_id == persisted_user.id
+        assert stored.is_deleted is False
+
+    @pytest.mark.parametrize(
+        ("kcal", "protein", "carbs", "fat"),
+        [
+            (Decimal("-0.01"), Decimal("0"), Decimal("0"), Decimal("0")),
+            (Decimal("0"), Decimal("-0.01"), Decimal("0"), Decimal("0")),
+            (Decimal("0"), Decimal("0"), Decimal("-0.01"), Decimal("0")),
+            (Decimal("0"), Decimal("0"), Decimal("0"), Decimal("-0.01")),
+        ],
+        ids=["negative-kcal", "negative-protein", "negative-carbs", "negative-fat"],
+    )
+    def test_raises_integrity_error_when_macro_is_negative(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        kcal: Decimal,
+        protein: Decimal,
+        carbs: Decimal,
+        fat: Decimal,
+    ) -> None:
+        data = FoodCreateIn(
+            name="Invalid food",
+            kcal=kcal,
+            protein=protein,
+            carbs=carbs,
+            fat=fat,
+        )
+
+        with pytest.raises(IntegrityError):
+            food_repo.create(persisted_user.id, data)
+
+    def test_raises_integrity_error_when_user_does_not_exist(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_data: FoodCreateIn,
+    ) -> None:
+        with pytest.raises(IntegrityError):
+            food_repo.create(999_999, food_data)
+
+
+# === GET BY ID ===
+
+
+class TestGetFoodById:
+    def test_returns_food_when_owned_and_active(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        result = food_repo.get_by_id(persisted_user.id, persisted_food.id)
+
+        assert result is not None
+        assert result.id == persisted_food.id
+        assert result.name == persisted_food.name
+        assert result.kcal == persisted_food.kcal
+        assert result.protein == persisted_food.protein
+        assert result.carbs == persisted_food.carbs
+        assert result.fat == persisted_food.fat
+
+    def test_returns_none_when_food_does_not_exist(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+    ) -> None:
+        result = food_repo.get_by_id(persisted_user.id, 999_999)
+
+        assert result is None
+
+    def test_returns_none_when_food_belongs_to_another_user(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_other_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        result = food_repo.get_by_id(persisted_other_user.id, persisted_food.id)
+
+        assert result is None
+
+    def test_returns_none_when_food_is_deleted(
+        self,
+        db_session: Session,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        persisted_food.is_deleted = True
+        db_session.flush()
+
+        result = food_repo.get_by_id(persisted_user.id, persisted_food.id)
+
+        assert result is None
+
+
+# === LIST ===
+
+
+class TestListFoods:
+    def test_returns_only_active_foods_owned_by_user_by_default(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+        persisted_other_user: OrmUser,
+    ) -> None:
+        food_factory(user_id=persisted_user.id, name="First")
+        food_factory(user_id=persisted_user.id, name="Second")
+        food_factory(user_id=persisted_user.id, name="Deleted", is_deleted=True)
+        food_factory(user_id=persisted_other_user.id, name="Other user")
+
+        result = food_repo.list_foods(persisted_user.id, FoodFilters())
+
+        assert [food.name for food in result.items] == ["First", "Second"]
+        assert result.page == 1
+        assert result.per_page == 20
+        assert result.total == 2
+
+    def test_returns_deleted_foods_when_requested(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+    ) -> None:
+        food_factory(user_id=persisted_user.id, name="Active")
+        food_factory(user_id=persisted_user.id, name="Deleted", is_deleted=True)
+
+        result = food_repo.list_foods(
+            persisted_user.id,
+            FoodFilters(include_deleted=True),
+        )
+
+        assert [food.name for food in result.items] == ["Active", "Deleted"]
+        assert result.total == 2
+
+    @pytest.mark.parametrize(
+        ("sort_by", "expected_names"),
+        [
+            (FoodSortField.KCAL, ["First", "Third", "Second"]),
+            (FoodSortField.PROTEIN, ["Second", "Third", "First"]),
+            (FoodSortField.CARBS, ["Third", "First", "Second"]),
+            (FoodSortField.FAT, ["First", "Second", "Third"]),
+        ],
+    )
+    def test_sorts_by_requested_field(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+        sort_by: FoodSortField,
+        expected_names: list[str],
+    ) -> None:
+        food_factory(
+            user_id=persisted_user.id,
+            name="First",
+            kcal=Decimal("300"),
+            protein=Decimal("10"),
+            carbs=Decimal("20"),
+            fat=Decimal("3"),
+        )
+        food_factory(
+            user_id=persisted_user.id,
+            name="Second",
+            kcal=Decimal("100"),
+            protein=Decimal("30"),
+            carbs=Decimal("10"),
+            fat=Decimal("2"),
+        )
+        food_factory(
+            user_id=persisted_user.id,
+            name="Third",
+            kcal=Decimal("200"),
+            protein=Decimal("20"),
+            carbs=Decimal("30"),
+            fat=Decimal("1"),
+        )
+
+        result = food_repo.list_foods(
+            persisted_user.id,
+            FoodFilters(sort_by=sort_by, direction=SortDirection.DESC),
+        )
+
+        assert [food.name for food in result.items] == expected_names
+
+    def test_applies_sorting_and_pagination(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+    ) -> None:
+        food_factory(
+            user_id=persisted_user.id,
+            name="Low protein",
+            protein=Decimal("10"),
+        )
+        food_factory(
+            user_id=persisted_user.id,
+            name="High protein",
+            protein=Decimal("30"),
+        )
+        food_factory(
+            user_id=persisted_user.id,
+            name="Medium protein",
+            protein=Decimal("20"),
+        )
+        filters = FoodFilters(
+            page=3,
+            per_page=1,
+            sort_by=FoodSortField.PROTEIN,
+            direction=SortDirection.DESC,
+        )
+
+        result = food_repo.list_foods(persisted_user.id, filters)
+
+        assert [food.name for food in result.items] == ["Low protein"]
+        assert result.page == 3
+        assert result.per_page == 1
+        assert result.total == 3
+
+
+# === UPDATE ===
+
+
+class TestUpdateFood:
+    def test_updates_only_provided_fields_when_food_is_active(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        original_kcal = persisted_food.kcal
+        original_carbs = persisted_food.carbs
+        original_fat = persisted_food.fat
+        data = FoodUpdateIn(
+            name="Rolled oats",
+            protein=Decimal("18.00"),
+        )
+
+        result = food_repo.update(persisted_user.id, persisted_food.id, data)
+
+        assert result is not None
+        assert result.id == persisted_food.id
+        assert result.name == "Rolled oats"
+        assert result.protein == Decimal("18.00")
+        assert result.kcal == original_kcal
+        assert result.carbs == original_carbs
+        assert result.fat == original_fat
+
+    def test_returns_none_when_food_does_not_exist(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+    ) -> None:
+        result = food_repo.update(
+            persisted_user.id,
+            999_999,
+            FoodUpdateIn(name="Missing"),
+        )
+
+        assert result is None
+
+    def test_returns_none_when_food_belongs_to_another_user(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_other_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        result = food_repo.update(
+            persisted_other_user.id,
+            persisted_food.id,
+            FoodUpdateIn(name="Forbidden"),
+        )
+
+        assert result is None
+
+    def test_returns_none_when_food_is_deleted(
+        self,
+        db_session: Session,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        persisted_food.is_deleted = True
+        db_session.flush()
+
+        result = food_repo.update(
+            persisted_user.id,
+            persisted_food.id,
+            FoodUpdateIn(name="Deleted"),
+        )
+
+        assert result is None
+
+    def test_raises_integrity_error_when_macro_is_negative(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        with pytest.raises(IntegrityError):
+            food_repo.update(
+                persisted_user.id,
+                persisted_food.id,
+                FoodUpdateIn(fat=Decimal("-0.01")),
+            )
+
+
+# === SOFT DELETE ===
+
+
+class TestSoftDeleteFood:
+    def test_marks_food_as_deleted_without_removing_row(
+        self,
+        db_session: Session,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        result = food_repo.soft_delete(persisted_user.id, persisted_food.id)
+
+        assert result is True
+        stored = db_session.get(OrmFood, persisted_food.id)
+        assert stored is not None
+        assert stored.is_deleted is True
+
+    def test_returns_false_when_food_does_not_exist(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+    ) -> None:
+        result = food_repo.soft_delete(persisted_user.id, 999_999)
+
+        assert result is False
+
+    def test_returns_false_when_food_belongs_to_another_user(
+        self,
+        food_repo: PostgresFoodRepo,
+        persisted_other_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        result = food_repo.soft_delete(
+            persisted_other_user.id,
+            persisted_food.id,
+        )
+
+        assert result is False
+
+    def test_returns_false_when_food_is_already_deleted(
+        self,
+        db_session: Session,
+        food_repo: PostgresFoodRepo,
+        persisted_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        persisted_food.is_deleted = True
+        db_session.flush()
+
+        result = food_repo.soft_delete(persisted_user.id, persisted_food.id)
+
+        assert result is False

@@ -23,6 +23,8 @@ def db_session(integration_engine: Engine) -> Iterator[Session]:
     transaction = connection.begin()
     session = Session(
         bind=connection,
+        autoflush=False,
+        autocommit=False,
         join_transaction_mode="create_savepoint",
     )
 
@@ -36,6 +38,15 @@ def db_session(integration_engine: Engine) -> Iterator[Session]:
 @pytest.fixture
 def persisted_user(db_session: Session) -> OrmUser:
     user = OrmUser(name="Integration Test User")
+    db_session.add(user)
+    db_session.flush()
+    db_session.refresh(user)
+    return user
+
+
+@pytest.fixture
+def persisted_other_user(db_session: Session) -> OrmUser:
+    user = OrmUser(name="Other Integration Test User")
     db_session.add(user)
     db_session.flush()
     db_session.refresh(user)

@@ -9,7 +9,7 @@ def test_settings() -> Settings:
     return Settings(
         postgres_user="test",
         postgres_password="test",
-        postgres_db="test",
+        postgres_db="kcal_tracker_test",
         postgres_host="db_test",
         app_env="test",
         app_version="0.0.0-test",
