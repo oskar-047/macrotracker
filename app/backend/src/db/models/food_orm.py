@@ -9,6 +9,7 @@ from sqlalchemy import (
     Integer,
     Numeric,
     String,
+    UniqueConstraint,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.db.base import Base
@@ -25,6 +26,7 @@ class Food(Base):
         CheckConstraint("protein >= 0"),
         CheckConstraint("carbs >= 0"),
         CheckConstraint("fat >= 0"),
+        UniqueConstraint("id", "user_id", name="uq_foods_id_user_id"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
@@ -60,4 +62,5 @@ class Food(Base):
     meals: Mapped[list["OrmMeal"]] = relationship(
         "Meal",
         back_populates="food",
+        overlaps="meals,user",
     )

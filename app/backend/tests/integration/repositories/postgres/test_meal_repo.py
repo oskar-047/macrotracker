@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from src.db.models.food_orm import Food as OrmFood
 from src.db.models.meal_orm import Meal as OrmMeal
 from src.db.models.user_orm import User as OrmUser
+from src.domain.errors import BusinessValidationError, ProblemType
 from src.domain.models.meal_model import (
     Meal,
     MealCreateIn,
@@ -37,6 +38,24 @@ def persisted_food(db_session: Session, persisted_user: OrmUser) -> OrmFood:
         protein=Decimal("2.70"),
         carbs=Decimal("28.00"),
         fat=Decimal("0.30"),
+    )
+    db_session.add(food)
+    db_session.flush()
+    db_session.refresh(food)
+    return food
+
+@pytest.fixture
+def persisted_other_user_food(
+        db_session: Session,
+        persisted_other_user: OrmUser,
+    ) -> OrmFood:
+    food = OrmFood(
+        user_id=persisted_other_user.id,
+        name="Bread",
+        kcal=Decimal("265.00"),
+        protein=Decimal("8.00"),
+        carbs=Decimal("50.00"),
+        fat=Decimal("2.00"),
     )
     db_session.add(food)
     db_session.flush()
@@ -147,7 +166,7 @@ class TestCreateMeal:
         with pytest.raises(IntegrityError):
             meal_repo.create(999_999, meal_data)
 
-    def test_raises_integrity_error_when_food_does_not_exist(
+    def test_raises_business_validation_when_food_does_not_exist(
         self,
         meal_repo: PostgresMealRepo,
         persisted_user: OrmUser,
@@ -159,8 +178,30 @@ class TestCreateMeal:
             meal_type=MealType.LUNCH,
         )
 
-        with pytest.raises(IntegrityError):
+        with pytest.raises(BusinessValidationError) as exc_info:
             meal_repo.create(persisted_user.id, data)
+
+        assert exc_info.value.type == ProblemType.MEAL_FOOD_UNAVAILABLE
+        assert str(exc_info.value) == "Food is unavailable for this meal."
+
+    def test_raises_business_validation_when_food_belongs_to_another_user(
+        self,
+        meal_repo: PostgresMealRepo,
+        persisted_other_user: OrmUser,
+        persisted_food: OrmFood,
+    ) -> None:
+        data = MealCreateIn(
+            food_id=persisted_food.id,
+            quantity=100,
+            meal_date=date(2026, 9, 19),
+            meal_type=MealType.LUNCH,
+        )
+
+        with pytest.raises(BusinessValidationError) as exc_info:
+            meal_repo.create(persisted_other_user.id, data)
+
+        assert exc_info.value.type == ProblemType.MEAL_FOOD_UNAVAILABLE
+        assert str(exc_info.value) == "Food is unavailable for this meal."
 
 
 # === GET BY ID ===
@@ -214,6 +255,7 @@ class TestListMeals:
         persisted_user: OrmUser,
         persisted_other_user: OrmUser,
         persisted_food: OrmFood,
+        persisted_other_user_food: OrmFood,
     ) -> None:
         older = meal_factory(
             user_id=persisted_user.id,
@@ -227,7 +269,7 @@ class TestListMeals:
         )
         meal_factory(
             user_id=persisted_other_user.id,
-            food_id=persisted_food.id,
+            food_id=persisted_other_user_food.id,
             meal_date=date(2026, 9, 20),
         )
 

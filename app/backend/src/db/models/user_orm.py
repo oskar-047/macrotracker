@@ -72,6 +72,7 @@ class User(Base):
     meals: Mapped[list["OrmMeal"]] = relationship(
         "Meal",
         back_populates="user",
+        overlaps="food,meals",
     )
     weights: Mapped[list["OrmWeight"]] = relationship(
         "Weight",

@@ -8,6 +8,7 @@ from sqlalchemy import (
     DateTime,
     Enum,
     ForeignKey,
+    ForeignKeyConstraint,
     Integer,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -20,17 +21,21 @@ if TYPE_CHECKING:
 
 class Meal(Base):
     __tablename__ = "meals"
-    __table_args__ = (CheckConstraint("quantity > 0"),)
+    __table_args__ = (
+        CheckConstraint("quantity > 0"),
+        ForeignKeyConstraint(
+            ["food_id", "user_id"],
+            ["foods.id", "foods.user_id"],
+            name="fk_meals_food_id_user_id",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
     )
-    food_id: Mapped[int] = mapped_column(
-        ForeignKey("foods.id"),
-        nullable=False,
-    )
+    food_id: Mapped[int] = mapped_column(Integer, nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
     meal_date: Mapped[date] = mapped_column(Date, nullable=False)
     meal_type: Mapped[str] = mapped_column(
@@ -59,8 +64,10 @@ class Meal(Base):
     user: Mapped["OrmUser"] = relationship(
         "User",
         back_populates="meals",
+        overlaps="food,meals",
     )
     food: Mapped["OrmFood"] = relationship(
         "Food",
         back_populates="meals",
+        overlaps="meals,user",
     )
