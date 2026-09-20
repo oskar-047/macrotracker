@@ -6,9 +6,7 @@ import path from "node:path";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  envPrefix: [
-    "VITE_",
-  ],
+  envPrefix: ["VITE_"],
   server: {
     proxy: {
       "/api": {

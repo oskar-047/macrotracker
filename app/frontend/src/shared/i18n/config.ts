@@ -21,9 +21,7 @@ void i18n
     resources,
     fallbackLng: "en",
     defaultNS: "common",
-    ns: [
-      "common",
-    ],
+    ns: ["common"],
     supportedLngs: ["en", "es"],
     nonExplicitSupportedLngs: true,
     load: "all",
