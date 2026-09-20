@@ -169,6 +169,20 @@ class TestRevokeSession:
         session_repo.revoke.assert_called_once_with(TOKEN_HASH)
 
 
+class TestRevokeAllSessions:
+    def test_revokes_all_user_sessions(
+        self,
+        session_service: SessionService,
+        session_repo: Mock,
+    ) -> None:
+        session_repo.revoke_all_by_user_id.return_value = 3
+
+        result = session_service.revoke_all(USER_ID)
+
+        assert result == 3
+        session_repo.revoke_all_by_user_id.assert_called_once_with(USER_ID)
+
+
 # === DELETE EXPIRED ===
 
 

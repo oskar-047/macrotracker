@@ -26,3 +26,18 @@ def revoke_current_session(
 ) -> None:
     service.revoke(token)
     response.delete_cookie(key="session")
+
+
+@router.delete(
+    "/all",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_description="All user sessions revoked",
+    responses=AUTHENTICATED_ERROR_RESPONSES,
+)
+def revoke_all_sessions(
+    response: Response,
+    user_id: AuthenticatedUserId,
+    service: Annotated[SessionService, Depends(get_session_service)],
+) -> None:
+    service.revoke_all(user_id)
+    response.delete_cookie(key="session")

@@ -203,6 +203,43 @@ class TestRevokeSession:
         assert result is None
 
 
+class TestRevokeAllSessions:
+    def test_revokes_only_active_sessions_belonging_to_user(
+        self,
+        db_session: Session,
+        session_repo: PostgresSessionRepo,
+        session_factory: Callable[..., OrmSession],
+        persisted_session: OrmSession,
+        persisted_user: OrmUser,
+        persisted_other_user: OrmUser,
+    ) -> None:
+        another_active = session_factory(
+            user_id=persisted_user.id,
+            token_hash="another-active-token-hash",
+        )
+        already_revoked = session_factory(
+            user_id=persisted_user.id,
+            token_hash="already-revoked-token-hash",
+            revoked_at=datetime.now(timezone.utc),
+        )
+        other_user_session = session_factory(
+            user_id=persisted_other_user.id,
+            token_hash="other-user-token-hash",
+        )
+
+        result = session_repo.revoke_all_by_user_id(persisted_user.id)
+
+        assert result == 2
+        db_session.refresh(persisted_session)
+        db_session.refresh(another_active)
+        db_session.refresh(already_revoked)
+        db_session.refresh(other_user_session)
+        assert persisted_session.revoked_at is not None
+        assert another_active.revoked_at is not None
+        assert already_revoked.revoked_at is not None
+        assert other_user_session.revoked_at is None
+
+
 # === DELETE EXPIRED ===
 
 

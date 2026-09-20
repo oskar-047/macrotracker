@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Any, cast
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 from src.db.models.session_orm import Session as OrmSession
@@ -61,6 +61,19 @@ class PostgresSessionRepo(SessionRepo):
         self._db.flush()
         self._db.refresh(model)
         return self._map_orm_to_domain(model)
+
+    def revoke_all_by_user_id(self, user_id: int) -> int:
+        stmt = (
+            update(OrmSession)
+            .where(
+                OrmSession.user_id == user_id,
+                OrmSession.revoked_at.is_(None),
+            )
+            .values(revoked_at=datetime.now(timezone.utc))
+        )
+        result = cast(CursorResult[Any], self._db.execute(stmt))
+        self._db.flush()
+        return result.rowcount
 
     def delete_expired(self, before: datetime) -> int:
         stmt = delete(OrmSession).where(OrmSession.expires_at < before)

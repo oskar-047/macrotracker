@@ -62,3 +62,34 @@ class TestRevokeCurrentSession:
 
         assert response.status_code == 401
         session_service.revoke.assert_not_called()
+
+
+# === DELETE /api/v1/session/all ===
+
+
+class TestRevokeAllSessions:
+    def test_revokes_all_user_sessions(
+        self,
+        client: TestClient,
+        session_service: Mock,
+    ) -> None:
+        response = client.delete("/api/v1/session/all")
+
+        assert response.status_code == 204
+        assert response.content == b""
+        session_service.revoke_all.assert_called_once_with(USER_ID)
+        set_cookie = response.headers["set-cookie"]
+        assert 'session=""' in set_cookie
+        assert "Max-Age=0" in set_cookie
+        assert "Path=/" in set_cookie
+
+    @pytest.mark.without_auth_override
+    def test_requires_authentication(
+        self,
+        client: TestClient,
+        session_service: Mock,
+    ) -> None:
+        response = client.delete("/api/v1/session/all")
+
+        assert response.status_code == 401
+        session_service.revoke_all.assert_not_called()
