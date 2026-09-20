@@ -37,7 +37,6 @@ def persisted_food(db_session: Session, persisted_user: OrmUser) -> OrmFood:
         protein=Decimal("2.70"),
         carbs=Decimal("28.00"),
         fat=Decimal("0.30"),
-        is_deleted=False,
     )
     db_session.add(food)
     db_session.flush()

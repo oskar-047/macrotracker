@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from datetime import datetime, timezone
 from decimal import Decimal
 
 import pytest
@@ -17,6 +18,8 @@ from src.domain.models.food_model import (
 from src.repositories.postgres.food_repo import PostgresFoodRepo
 
 pytestmark = pytest.mark.integration
+
+DELETED_AT = datetime(2026, 9, 20, tzinfo=timezone.utc)
 
 
 # === FIXTURES ===
@@ -48,7 +51,7 @@ def food_factory(db_session: Session) -> Callable[..., OrmFood]:
         protein: Decimal = Decimal("10.00"),
         carbs: Decimal = Decimal("20.00"),
         fat: Decimal = Decimal("5.00"),
-        is_deleted: bool = False,
+        deleted_at: datetime | None = None,
     ) -> OrmFood:
         food = OrmFood(
             user_id=user_id,
@@ -57,7 +60,7 @@ def food_factory(db_session: Session) -> Callable[..., OrmFood]:
             protein=protein,
             carbs=carbs,
             fat=fat,
-            is_deleted=is_deleted,
+            deleted_at=deleted_at,
         )
         db_session.add(food)
         db_session.flush()
@@ -106,7 +109,7 @@ class TestCreateFood:
         stored = db_session.get(OrmFood, result.id)
         assert stored is not None
         assert stored.user_id == persisted_user.id
-        assert stored.is_deleted is False
+        assert stored.deleted_at is None
 
     @pytest.mark.parametrize(
         ("kcal", "protein", "carbs", "fat"),
@@ -193,7 +196,7 @@ class TestGetFoodById:
         persisted_user: OrmUser,
         persisted_food: OrmFood,
     ) -> None:
-        persisted_food.is_deleted = True
+        persisted_food.deleted_at = DELETED_AT
         db_session.flush()
 
         result = food_repo.get_by_id(persisted_user.id, persisted_food.id)
@@ -214,7 +217,7 @@ class TestListFoods:
     ) -> None:
         food_factory(user_id=persisted_user.id, name="First")
         food_factory(user_id=persisted_user.id, name="Second")
-        food_factory(user_id=persisted_user.id, name="Deleted", is_deleted=True)
+        food_factory(user_id=persisted_user.id, name="Deleted", deleted_at=DELETED_AT)
         food_factory(user_id=persisted_other_user.id, name="Other user")
 
         result = food_repo.list_foods(persisted_user.id, FoodFilters())
@@ -231,7 +234,7 @@ class TestListFoods:
         persisted_user: OrmUser,
     ) -> None:
         food_factory(user_id=persisted_user.id, name="Active")
-        food_factory(user_id=persisted_user.id, name="Deleted", is_deleted=True)
+        food_factory(user_id=persisted_user.id, name="Deleted", deleted_at=DELETED_AT)
 
         result = food_repo.list_foods(
             persisted_user.id,
@@ -239,6 +242,7 @@ class TestListFoods:
         )
 
         assert [food.name for food in result.items] == ["Active", "Deleted"]
+        assert [food.is_deleted for food in result.items] == [False, True]
         assert result.total == 2
 
     @pytest.mark.parametrize(
@@ -388,7 +392,7 @@ class TestUpdateFood:
         persisted_user: OrmUser,
         persisted_food: OrmFood,
     ) -> None:
-        persisted_food.is_deleted = True
+        persisted_food.deleted_at = DELETED_AT
         db_session.flush()
 
         result = food_repo.update(
@@ -429,7 +433,7 @@ class TestSoftDeleteFood:
         assert result is True
         stored = db_session.get(OrmFood, persisted_food.id)
         assert stored is not None
-        assert stored.is_deleted is True
+        assert stored.deleted_at is not None
 
     def test_returns_false_when_food_does_not_exist(
         self,
@@ -460,7 +464,7 @@ class TestSoftDeleteFood:
         persisted_user: OrmUser,
         persisted_food: OrmFood,
     ) -> None:
-        persisted_food.is_deleted = True
+        persisted_food.deleted_at = DELETED_AT
         db_session.flush()
 
         result = food_repo.soft_delete(persisted_user.id, persisted_food.id)

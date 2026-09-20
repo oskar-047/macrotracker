@@ -3,7 +3,6 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
-    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -38,7 +37,10 @@ class Food(Base):
     protein: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False)
     carbs: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False)
     fat: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False)
-    is_deleted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    deleted_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

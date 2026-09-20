@@ -44,6 +44,7 @@ class FoodResponse(BaseModel):
     protein: Annotated[Decimal, Field(ge=0)]
     carbs: Annotated[Decimal, Field(ge=0)]
     fat: Annotated[Decimal, Field(ge=0)]
+    is_deleted: bool
 
 
 class FoodListResponse(BaseModel):

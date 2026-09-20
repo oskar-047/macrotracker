@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from src.db.models.food_orm import Food as OrmFood
@@ -40,6 +42,7 @@ class PostgresFoodRepo(FoodRepo):
             protein=model.protein,
             carbs=model.carbs,
             fat=model.fat,
+            is_deleted=model.deleted_at is not None,
         )
 
     def _apply_update_in_to_orm(
@@ -70,7 +73,7 @@ class PostgresFoodRepo(FoodRepo):
         stmt = select(OrmFood).where(
             OrmFood.id == food_id,
             OrmFood.user_id == user_id,
-            OrmFood.is_deleted.is_(False),
+            OrmFood.deleted_at.is_(None),
         )
         model = self._db.execute(stmt).scalar_one_or_none()
         if model is None:
@@ -80,7 +83,7 @@ class PostgresFoodRepo(FoodRepo):
     def list_foods(self, user_id: int, filters: FoodFilters) -> FoodListOut:
         conditions = [OrmFood.user_id == user_id]
         if not filters.include_deleted:
-            conditions.append(OrmFood.is_deleted.is_(False))
+            conditions.append(OrmFood.deleted_at.is_(None))
 
         count_stmt = select(func.count()).select_from(OrmFood).where(*conditions)
         total = self._db.execute(count_stmt).scalar_one()
@@ -124,7 +127,7 @@ class PostgresFoodRepo(FoodRepo):
         stmt = select(OrmFood).where(
             OrmFood.id == food_id,
             OrmFood.user_id == user_id,
-            OrmFood.is_deleted.is_(False),
+            OrmFood.deleted_at.is_(None),
         )
         model = self._db.execute(stmt).scalar_one_or_none()
         if model is None:
@@ -140,12 +143,12 @@ class PostgresFoodRepo(FoodRepo):
         stmt = select(OrmFood).where(
             OrmFood.id == food_id,
             OrmFood.user_id == user_id,
-            OrmFood.is_deleted.is_(False),
+            OrmFood.deleted_at.is_(None),
         )
         model = self._db.execute(stmt).scalar_one_or_none()
         if model is None:
             return False
 
-        model.is_deleted = True
+        model.deleted_at = datetime.now(timezone.utc)
         self._db.flush()
         return True

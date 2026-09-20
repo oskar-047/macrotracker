@@ -59,6 +59,7 @@ def assert_food_response(payload: dict[str, object], food: Food) -> None:
         "protein": str(food.protein),
         "carbs": str(food.carbs),
         "fat": str(food.fat),
+        "is_deleted": food.is_deleted,
     }
 
 

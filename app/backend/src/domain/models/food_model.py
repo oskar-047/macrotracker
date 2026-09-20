@@ -25,6 +25,7 @@ class Food:
     protein: Decimal
     carbs: Decimal
     fat: Decimal
+    is_deleted: bool = False
 
 
 @dataclass(frozen=True, slots=True)
