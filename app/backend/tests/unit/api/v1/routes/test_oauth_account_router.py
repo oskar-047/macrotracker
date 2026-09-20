@@ -4,7 +4,6 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from src.api.deps.oauth_account_deps import get_oauth_account_service
-from src.api.deps.session_deps import get_user_id_by_token
 from src.domain.errors import ConflictError, EntityNotFoundError, ProblemType
 from src.domain.models.oauth_account_model import OAuthAccount
 from src.services.oauth_account_service import OAuthAccountService
@@ -22,14 +21,6 @@ def oauth_account() -> OAuthAccount:
         provider="google",
         email="user@example.com",
     )
-
-
-@pytest.fixture(autouse=True)
-def authenticated_user(request: pytest.FixtureRequest, app: FastAPI) -> None:
-    if request.node.get_closest_marker("without_auth_override"):
-        return
-
-    app.dependency_overrides[get_user_id_by_token] = lambda: USER_ID
 
 
 @pytest.fixture

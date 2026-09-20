@@ -4,7 +4,6 @@ from unittest.mock import Mock, create_autospec
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from src.api.deps.session_deps import get_user_id_by_token
 from src.api.deps.user_deps import get_user_service
 from src.domain.errors import EntityNotFoundError
 from src.domain.models.user_model import User, UserUpdateIn
@@ -26,14 +25,6 @@ def user() -> User:
         carbs_objective=Decimal("280"),
         fat_objective=Decimal("75"),
     )
-
-
-@pytest.fixture(autouse=True)
-def authenticated_user(request: pytest.FixtureRequest, app: FastAPI) -> None:
-    if request.node.get_closest_marker("without_auth_override"):
-        return
-
-    app.dependency_overrides[get_user_id_by_token] = lambda: USER_ID
 
 
 @pytest.fixture

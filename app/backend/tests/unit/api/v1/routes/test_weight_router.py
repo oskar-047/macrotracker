@@ -5,7 +5,6 @@ from unittest.mock import Mock, create_autospec
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from src.api.deps.session_deps import get_user_id_by_token
 from src.api.deps.weight_deps import get_weight_service
 from src.domain.errors import EntityNotFoundError
 from src.domain.models.weight_model import (
@@ -29,14 +28,6 @@ def weight() -> Weight:
         date=date(2026, 9, 17),
         weight=Decimal("80.5"),
     )
-
-
-@pytest.fixture(autouse=True)
-def authenticated_user(request: pytest.FixtureRequest, app: FastAPI) -> None:
-    if request.node.get_closest_marker("without_auth_override"):
-        return
-
-    app.dependency_overrides[get_user_id_by_token] = lambda: USER_ID
 
 
 @pytest.fixture

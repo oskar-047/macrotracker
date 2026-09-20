@@ -5,7 +5,6 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from src.api.deps.meal_deps import get_meal_service
-from src.api.deps.session_deps import get_user_id_by_token
 from src.domain.errors import EntityNotFoundError
 from src.domain.models.meal_model import (
     Meal,
@@ -33,14 +32,6 @@ def meal() -> Meal:
         meal_type=MealType.BREAKFAST,
         consumed=False,
     )
-
-
-@pytest.fixture(autouse=True)
-def authenticated_user(request: pytest.FixtureRequest, app: FastAPI) -> None:
-    if request.node.get_closest_marker("without_auth_override"):
-        return
-
-    app.dependency_overrides[get_user_id_by_token] = lambda: USER_ID
 
 
 @pytest.fixture

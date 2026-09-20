@@ -6,7 +6,6 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from src.api.deps.day_deps import get_day_service
-from src.api.deps.session_deps import get_user_id_by_token
 from src.domain.models.day_model import DayMeal, DaySummary, Nutrition
 from src.domain.models.food_model import Food
 from src.domain.models.meal_model import MealType
@@ -14,14 +13,6 @@ from src.services.day_service import DayService
 
 USER_ID = 1
 TARGET_DATE = date(2026, 9, 20)
-
-
-@pytest.fixture(autouse=True)
-def authenticated_user(request: pytest.FixtureRequest, app: FastAPI) -> None:
-    if request.node.get_closest_marker("without_auth_override"):
-        return
-
-    app.dependency_overrides[get_user_id_by_token] = lambda: USER_ID
 
 
 @pytest.fixture
