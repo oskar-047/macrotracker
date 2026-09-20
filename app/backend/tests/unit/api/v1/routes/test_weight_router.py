@@ -113,14 +113,16 @@ class TestUpsertWeight:
             ),
         )
 
+    @pytest.mark.parametrize("invalid_weight", [0, 1000])
     def test_rejects_invalid_weight(
         self,
         client: TestClient,
         weight_service: Mock,
+        invalid_weight: int,
     ) -> None:
         response = client.post(
             "/api/v1/weights",
-            json={"date": "2026-09-17", "weight": 0},
+            json={"date": "2026-09-17", "weight": invalid_weight},
         )
 
         assert response.status_code == 422

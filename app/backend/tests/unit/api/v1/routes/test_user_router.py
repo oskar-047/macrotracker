@@ -149,7 +149,7 @@ class TestUpdateCurrentUser:
     ) -> None:
         response = client.patch(
             "/api/v1/users/me",
-            json={"kcal_objective": 25001},
+            json={"kcal_objective": 100000},
         )
 
         assert response.status_code == 422

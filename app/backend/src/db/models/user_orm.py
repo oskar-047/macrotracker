@@ -26,7 +26,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String)
     kcal_objective: Mapped[Decimal] = mapped_column(
-        Numeric(6, 2),
+        Numeric(7, 2),
         default=2000,
         nullable=False,
     )

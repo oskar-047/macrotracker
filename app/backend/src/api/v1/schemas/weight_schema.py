@@ -9,7 +9,7 @@ class WeightCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     date: date
-    weight: Annotated[Decimal, Field(gt=0, le=1000)]
+    weight: Annotated[Decimal, Field(gt=0, le=Decimal("999.999"))]
 
 
 class WeightResponse(BaseModel):

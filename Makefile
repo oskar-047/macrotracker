@@ -49,6 +49,9 @@ down-prod:
 down-test:
 	$(DC) $(YML-TEST) down
 
+# Upgrade Alembic image
+alembic-build:
+	$(DC) $(YML-DEV) build migrate
 
 # Alembic (one-shot service using migrate profile)
 # DEV: use for autogenerate and local migration testing (bind mount enabled).
