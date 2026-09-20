@@ -7,6 +7,7 @@ from .logging import logger
 
 EXCLUDED_PATHS = {
     "/healthz",
+    "/readyz",
 }
 
 

@@ -19,6 +19,14 @@ export default defineConfig({
         target: "http://backend:8000",
         changeOrigin: false,
       },
+      "/healthz": {
+        target: "http://backend:8000",
+        changeOrigin: true,
+      },
+      "/readyz": {
+        target: "http://backend:8000",
+        changeOrigin: true,
+      },
     },
   },
   resolve: {
