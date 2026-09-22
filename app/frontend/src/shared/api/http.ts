@@ -8,6 +8,7 @@ export async function http<T>(url: string, options: HttpOptions = {}): Promise<T
   const { body, headers, ...rest } = options;
 
   const response = await fetch(url, {
+    credentials: "include",
     ...rest,
     headers: {
       "Content-Type": "application/json",

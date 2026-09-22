@@ -1,15 +1,12 @@
 import { http } from "@/shared/api/http";
 
+import { authKeys } from "./auth.keys";
 import type { CurrentUserApiResponse } from "./auth.types";
 
-export const CURRENT_USER_URL = "/api/v1/users/me";
-export const CURRENT_SESSION_URL = "/api/v1/session/current";
 const GOOGLE_OAUTH_LOGIN_URL = "/auth/google/login";
 
 export function getCurrentUser(): Promise<CurrentUserApiResponse> {
-  return http<CurrentUserApiResponse>(CURRENT_USER_URL, {
-    credentials: "include",
-  });
+  return http<CurrentUserApiResponse>(authKeys.currentUser);
 }
 
 export function startGoogleOAuthLogin(): void {
@@ -17,8 +14,7 @@ export function startGoogleOAuthLogin(): void {
 }
 
 export function revokeCurrentSession(): Promise<void> {
-  return http<void>(CURRENT_SESSION_URL, {
-    credentials: "include",
+  return http<void>(authKeys.currentSession, {
     method: "DELETE",
   });
 }

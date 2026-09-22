@@ -1,6 +1,7 @@
 import useSWR from "swr";
 import type { CurrentUserApiResponse } from "../api/auth.types";
-import { CURRENT_USER_URL, getCurrentUser } from "../api/auth.api";
+import { getCurrentUser } from "../api/auth.api";
+import { authKeys } from "../api/auth.keys";
 import { HttpError } from "@/shared/api/HttpError";
 
 type UseCurrentSessionResult = {
@@ -11,7 +12,7 @@ type UseCurrentSessionResult = {
 
 export function useCurrentSession(): UseCurrentSessionResult {
   const { data, error, isLoading } = useSWR<CurrentUserApiResponse>(
-    CURRENT_USER_URL,
+    authKeys.currentUser,
     getCurrentUser,
   );
 
