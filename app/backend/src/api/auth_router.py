@@ -1,9 +1,11 @@
 from typing import Annotated
 
+from fastapi.responses import RedirectResponse
 import httpx2 as httpx
 from authlib.integrations.base_client.errors import OAuthError
 from authlib.integrations.starlette_client import OAuth
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from starlette.status import HTTP_303_SEE_OTHER
 from src.api.deps.app_deps import get_oauth, get_settings
 from src.api.deps.auth_deps import get_auth_service
 from src.core.config import Settings
@@ -55,7 +57,12 @@ async def google_callback(
         provider="google", sub=userinfo["sub"], email=userinfo["email"]
     )
 
-    response.set_cookie(
+    redirect_response = RedirectResponse(
+        url="/test",
+        status_code=status.HTTP_303_SEE_OTHER,
+    )
+
+    redirect_response.set_cookie(
         key="session",
         value=session_token,
         max_age=int(settings.session_duration.total_seconds()),
@@ -65,8 +72,4 @@ async def google_callback(
         path="/",
     )
 
-    return {
-        "sub": userinfo["sub"],
-        "email": userinfo["email"],
-        "email_verified": userinfo.get("email_verified"),
-    }
+    return redirect_response
