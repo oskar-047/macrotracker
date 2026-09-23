@@ -58,7 +58,7 @@ async def google_callback(
     )
 
     redirect_response = RedirectResponse(
-        url="/test",
+        url="/home",
         status_code=status.HTTP_303_SEE_OTHER,
     )
 

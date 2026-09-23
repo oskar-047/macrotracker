@@ -104,14 +104,10 @@ class TestGoogleCallback:
         configure_token(google_client)
         auth_service.authenticate_with_oauth.return_value = "session-token"
 
-        response = client.get("/auth/google/callback")
+        response = client.get("/auth/google/callback", follow_redirects=False)
 
-        assert response.status_code == 200
-        assert response.json() == {
-            "sub": "google-subject",
-            "email": "user@example.com",
-            "email_verified": True,
-        }
+        assert response.status_code == 303
+        assert response.headers["location"] == "/home"
         auth_service.authenticate_with_oauth.assert_called_once_with(
             provider="google",
             sub="google-subject",

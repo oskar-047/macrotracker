@@ -1,10 +1,15 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
-import { AuthenticatedTestPage } from "@/features/auth/pages/AuthenticatedTestPage";
 import { AuthPage } from "@/features/auth/pages/AuthPage";
 import { SessionExpiredPage } from "@/features/auth/pages/SessionExpiredPage";
+import { HomePage } from "@/features/days/pages/HomePage";
+import { FoodsRouter } from "@/features/foods/router";
+import { MealsRouter } from "@/features/meals/router";
+import { SettingsPage } from "@/features/settings/pages/SettingsPage";
+import { WeightsRouter } from "@/features/weights/router";
+import { AppShell } from "@/shared/components/AppShell";
 
 export function AppRouter() {
   return (
@@ -13,7 +18,14 @@ export function AppRouter() {
       <Route element={<AuthPage />} path="/register" />
       <Route element={<SessionExpiredPage />} path="/session-expired" />
       <Route element={<ProtectedRoute />}>
-        <Route element={<AuthenticatedTestPage />} path="/test" />
+        <Route element={<AppShell />}>
+          <Route element={<Navigate replace to="/home" />} path="/" />
+          <Route element={<HomePage />} path="/home" />
+          <Route element={<FoodsRouter />} path="/foods/*" />
+          <Route element={<MealsRouter />} path="/meals/*" />
+          <Route element={<WeightsRouter />} path="/weight/*" />
+          <Route element={<SettingsPage />} path="/settings" />
+        </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
