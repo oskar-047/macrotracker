@@ -2,6 +2,7 @@
   --container-layout-content: var(--size-layout-content);
   --spacing-layout-page-inline: var(--size-layout-page-inline);
   --spacing-layout-page-block: var(--size-layout-page-block);
+  --spacing-layout-footer-offset: var(--size-layout-footer-offset);
   --spacing-layout-section: var(--size-layout-section);
   --spacing-layout-card: var(--size-layout-card);
   --spacing-layout-card-compact: var(--size-layout-card-compact);
@@ -24,6 +25,7 @@
   --size-layout-content: 61.25rem;
   --size-layout-page-inline: 1.25rem;
   --size-layout-page-block: 1.25rem;
+  --size-layout-footer-offset: 6rem;
   --size-layout-section: 1.5rem;
   --size-layout-card: 1.375rem;
   --size-layout-card-compact: 1.25rem;
@@ -46,6 +48,7 @@
   :root {
     --size-layout-page-inline: 1.75rem;
     --size-layout-page-block: 1.75rem;
+    --size-layout-footer-offset: 6.5rem;
     --size-layout-section: 1.75rem;
     --size-layout-card: 2.125rem;
     --size-layout-card-compact: 1.625rem;

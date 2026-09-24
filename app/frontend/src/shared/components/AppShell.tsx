@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { LanguageSelect } from "@/shared/i18n/components/LanguageSelect";
 import { ThemeSelect } from "@/shared/theme-system/components/ThemeSelect";
 
+import { AppFooter } from "./AppFooter";
+
 const headerSelectClassName =
   "border-border-subtle !w-auto h-control-date rounded-dashboard-control bg-surface-card px-3 text-xs text-text-primary focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -34,9 +36,10 @@ export function AppShell() {
             </div>
           </nav>
         </header>
-        <div className="py-layout-page-block">
+        <div className="pt-layout-page-block pb-layout-footer-offset">
           <Outlet />
         </div>
+        <AppFooter />
       </div>
     </div>
   );

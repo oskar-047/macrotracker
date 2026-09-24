@@ -1,0 +1,97 @@
+import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+const actionClassName =
+  "focus-visible:outline-accent flex min-h-control-icon cursor-pointer items-center justify-center gap-2 rounded-dashboard-control px-2 text-xs font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm";
+
+function getActionClassName(isActive: boolean): string {
+  const stateClassName = isActive
+    ? "bg-surface-navigation-active text-text-navigation-active hover:bg-surface-navigation-active-hover"
+    : "text-text-muted hover:bg-surface-soft hover:text-text-primary";
+
+  return `${actionClassName} ${stateClassName}`;
+}
+
+export function AppFooter() {
+  const { t } = useTranslation("common");
+
+  return (
+    <footer className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-layout-content px-layout-page-inline pb-layout-page-block">
+      <nav
+        aria-label={t("footer.navigation_label")}
+        className="border-border-subtle grid grid-cols-3 gap-1 rounded-dashboard-card border bg-surface-floating p-2 backdrop-blur-sm"
+      >
+        <NavLink
+          className={({ isActive }) => getActionClassName(isActive)}
+          end
+          to="/meals/new"
+        >
+          <PlusIcon />
+          <span>{t("footer.register_meal")}</span>
+        </NavLink>
+        <NavLink
+          className={({ isActive }) => getActionClassName(isActive)}
+          end
+          to="/weight/new"
+        >
+          <ScaleIcon />
+          <span>{t("footer.register_weight")}</span>
+        </NavLink>
+        <NavLink
+          className={({ isActive }) => getActionClassName(isActive)}
+          end
+          to="/weight/history"
+        >
+          <StatisticsIcon />
+          <span>{t("footer.statistics")}</span>
+        </NavLink>
+      </nav>
+    </footer>
+  );
+}
+
+function PlusIcon() {
+  return (
+    <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+      <path
+        d="M12 5v14M5 12h14"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
+function ScaleIcon() {
+  return (
+    <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+      <path
+        d="M5.5 20h13l-1.2-10.5H6.7L5.5 20Z"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.7"
+      />
+      <path
+        d="M9 9.5a3 3 0 0 1 6 0M12 9.5l1.7-2.2"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.7"
+      />
+    </svg>
+  );
+}
+
+function StatisticsIcon() {
+  return (
+    <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+      <path
+        d="M5 19V9m4 10V5m4 14v-7m4 7V8m3 11H3"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.7"
+      />
+    </svg>
+  );
+}

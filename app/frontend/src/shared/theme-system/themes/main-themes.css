@@ -4,6 +4,8 @@
   --color-surface-soft: var(--surface-soft);
   --color-surface-raised: var(--surface-raised);
   --color-surface-floating: var(--surface-floating);
+  --color-surface-navigation-active: var(--surface-navigation-active);
+  --color-surface-navigation-active-hover: var(--surface-navigation-active-hover);
   --color-surface-kcal-subtle: var(--surface-kcal-subtle);
   --color-surface-protein-subtle: var(--surface-protein-subtle);
   --color-surface-carbs-subtle: var(--surface-carbs-subtle);
@@ -11,6 +13,7 @@
   --color-text-primary: var(--text-primary);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
+  --color-text-navigation-active: var(--text-navigation-active);
   --color-border-subtle: var(--border-subtle);
   --color-border-raised: var(--border-raised);
   --color-border-kcal-subtle: var(--border-kcal-subtle);
@@ -32,6 +35,8 @@
   --surface-soft: #f8fafb;
   --surface-raised: #ffffff;
   --surface-floating: rgb(255 255 255 / 94%);
+  --surface-navigation-active: #17202a;
+  --surface-navigation-active-hover: #24313e;
   --surface-kcal-subtle: #f4f7ff;
   --surface-protein-subtle: #e7f8f0;
   --surface-carbs-subtle: #fff5df;
@@ -40,6 +45,7 @@
   --text-primary: #17202a;
   --text-muted: #7a8794;
   --text-inverse: #ffffff;
+  --text-navigation-active: #ffffff;
 
   --border-subtle: #e4e9ee;
   --border-raised: #dbe3eb;
@@ -62,6 +68,8 @@
   --surface-soft: #202933;
   --surface-raised: #27323e;
   --surface-floating: rgb(24 31 39 / 94%);
+  --surface-navigation-active: #2c3a49;
+  --surface-navigation-active-hover: #35475a;
   --surface-kcal-subtle: #1c2944;
   --surface-protein-subtle: #17382d;
   --surface-carbs-subtle: #3b2e17;
@@ -70,6 +78,7 @@
   --text-primary: #f4f7fb;
   --text-muted: #9aa8b7;
   --text-inverse: #11161c;
+  --text-navigation-active: #f4f7fb;
 
   --border-subtle: #2d3844;
   --border-raised: #3a4858;

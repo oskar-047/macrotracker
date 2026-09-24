@@ -22,5 +22,9 @@
   "theme.names.dark": "Oscuro",
   "app.name": "MacroTrack",
   "app.main_navigation": "Navegación principal",
-  "navigation.settings": "Ajustes"
+  "navigation.settings": "Ajustes",
+  "footer.navigation_label": "Acciones principales",
+  "footer.register_meal": "Registrar comida",
+  "footer.register_weight": "Registrar peso",
+  "footer.statistics": "Estadísticas"
 }
