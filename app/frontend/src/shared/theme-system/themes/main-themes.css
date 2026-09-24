@@ -2,6 +2,7 @@
   --color-surface-page: var(--surface-page);
   --color-surface-card: var(--surface-card);
   --color-surface-soft: var(--surface-soft);
+  --color-surface-raised: var(--surface-raised);
   --color-surface-floating: var(--surface-floating);
   --color-surface-kcal-subtle: var(--surface-kcal-subtle);
   --color-surface-protein-subtle: var(--surface-protein-subtle);
@@ -11,6 +12,7 @@
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
   --color-border-subtle: var(--border-subtle);
+  --color-border-raised: var(--border-raised);
   --color-border-kcal-subtle: var(--border-kcal-subtle);
   --color-accent: var(--accent);
   --color-nutrient-kcal: var(--nutrient-kcal);
@@ -28,6 +30,7 @@
   --surface-page: #f4f6f8;
   --surface-card: #ffffff;
   --surface-soft: #f8fafb;
+  --surface-raised: #ffffff;
   --surface-floating: rgb(255 255 255 / 94%);
   --surface-kcal-subtle: #f4f7ff;
   --surface-protein-subtle: #e7f8f0;
@@ -39,6 +42,7 @@
   --text-inverse: #ffffff;
 
   --border-subtle: #e4e9ee;
+  --border-raised: #dbe3eb;
   --border-kcal-subtle: #e3e9ff;
 
   --accent: #4f7cff;
@@ -56,6 +60,7 @@
   --surface-page: #11161c;
   --surface-card: #181f27;
   --surface-soft: #202933;
+  --surface-raised: #27323e;
   --surface-floating: rgb(24 31 39 / 94%);
   --surface-kcal-subtle: #1c2944;
   --surface-protein-subtle: #17382d;
@@ -67,6 +72,7 @@
   --text-inverse: #11161c;
 
   --border-subtle: #2d3844;
+  --border-raised: #3a4858;
   --border-kcal-subtle: #304369;
 
   --accent: #6d91ff;

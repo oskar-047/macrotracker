@@ -1,7 +1,8 @@
 import { useState } from "react";
 
-import type { MealApiResponse, MealType, MealUpdateApiRequest } from "../api/meals.types";
-import { mealTypeOptions } from "../lib/mealTypes";
+import type { MealApiResponse, MealUpdateApiRequest } from "../api/meals.types";
+import { useMealTypeOptions } from "../hooks/useMealTypeOptions";
+import type { MealType } from "../model/mealTypes";
 
 type MealEditFormProps = {
   meal: MealApiResponse;
@@ -10,6 +11,7 @@ type MealEditFormProps = {
 };
 
 export function MealEditForm({ meal, isSubmitting, onSubmit }: MealEditFormProps) {
+  const mealTypeOptions = useMealTypeOptions();
   const [quantity, setQuantity] = useState(meal.quantity);
   const [mealDate, setMealDate] = useState(meal.meal_date);
   const [mealType, setMealType] = useState<MealType>(meal.meal_type);

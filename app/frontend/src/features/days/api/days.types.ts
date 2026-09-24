@@ -1,5 +1,5 @@
 import type { FoodApiResponse } from "@/features/foods/api/foods.types";
-import type { MealType } from "@/features/meals/api/meals.types";
+import type { MealType } from "@/features/meals/model/mealTypes";
 
 export type NutritionApiResponse = {
   kcal: string;

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
-import { mealTypeLabels } from "@/features/meals/lib/mealTypes";
+import { getMealTypeTranslationKey } from "@/features/meals/model/mealTypes";
 
 import type { DayMealApiResponse } from "../api/days.types";
 import { formatNutritionValue } from "../lib/formatNutritionValue";
@@ -10,6 +11,8 @@ type DayMealsListProps = {
 };
 
 export function DayMealsList({ meals }: DayMealsListProps) {
+  const { t } = useTranslation("meals");
+
   if (meals.length === 0) {
     return <p>No meals recorded for this day.</p>;
   }
@@ -18,7 +21,8 @@ export function DayMealsList({ meals }: DayMealsListProps) {
     <ul className="grid gap-3">
       {meals.map((meal) => (
         <li className="border bg-white p-4" key={meal.id}>
-          <strong>{mealTypeLabels[meal.meal_type]}</strong>: {meal.food.name}, {meal.quantity} g
+          <strong>{t(getMealTypeTranslationKey(meal.meal_type))}</strong>: {meal.food.name},{" "}
+          {meal.quantity} g
           <div>
             {formatNutritionValue(meal.nutrition.kcal)} kcal ·{" "}
             {formatNutritionValue(meal.nutrition.protein)} g protein ·{" "}

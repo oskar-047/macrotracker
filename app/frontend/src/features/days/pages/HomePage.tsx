@@ -5,8 +5,10 @@ import { useCurrentSession } from "@/features/auth/hooks/useCurrentSession";
 import { addDays, getLocalDateString } from "@/shared/lib/date/getLocalDateString";
 
 import { DailyCalorieSummary } from "../components/DailyCalorieSummary";
+import { DailyMealsSummary } from "../components/DailyMealsSummary";
 import { HomeDateNavigator } from "../components/HomeDateNavigator";
 import { MacroNutrientSummary } from "../components/MacroNutrientSummary";
+import { useDayMeals } from "../hooks/useDayMeals";
 import { useDaySummary } from "../hooks/useDaySummary";
 import { useTranslation } from "react-i18next";
 
@@ -15,6 +17,7 @@ export function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedDate = searchParams.get("date") ?? getLocalDateString();
   const summaryQuery = useDaySummary(selectedDate);
+  const dayMealsQuery = useDayMeals(selectedDate);
   const sessionQuery = useCurrentSession();
 
   function selectDate(date: string) {
@@ -61,7 +64,8 @@ export function HomePage() {
           />
         </div>
       </section>
-      <ApiErrorMessage error={summaryQuery.error ?? sessionQuery.error} />
+      <DailyMealsSummary isLoading={dayMealsQuery.isLoading} meals={dayMealsQuery.meals} />
+      <ApiErrorMessage error={summaryQuery.error ?? sessionQuery.error ?? dayMealsQuery.error} />
     </main>
   );
 }

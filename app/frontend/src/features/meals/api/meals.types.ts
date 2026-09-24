@@ -1,4 +1,4 @@
-export type MealType = "breakfast" | "mid_morning" | "lunch" | "snack" | "dinner";
+import type { MealType } from "../model/mealTypes";
 
 export type MealCreateApiRequest = {
   food_id: number;

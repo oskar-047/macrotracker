@@ -5,6 +5,7 @@
   --spacing-layout-section: var(--size-layout-section);
   --spacing-layout-card: var(--size-layout-card);
   --spacing-layout-card-compact: var(--size-layout-card-compact);
+  --spacing-layout-card-dense: var(--size-layout-card-dense);
   --spacing-layout-summary: var(--size-layout-summary);
   --spacing-control-date: var(--size-control-date);
   --spacing-control-icon: var(--size-control-icon);
@@ -26,6 +27,7 @@
   --size-layout-section: 1.5rem;
   --size-layout-card: 1.375rem;
   --size-layout-card-compact: 1.25rem;
+  --size-layout-card-dense: 0.875rem;
   --size-layout-summary: 1.5rem;
   --size-control-date: 2.5rem;
   --size-control-icon: 2.75rem;
@@ -47,10 +49,17 @@
     --size-layout-section: 1.75rem;
     --size-layout-card: 2.125rem;
     --size-layout-card-compact: 1.625rem;
+    --size-layout-card-dense: 1rem;
     --size-layout-summary: 1.75rem;
     --size-chart-calorie-ring: 13.125rem;
     --radius-dashboard-card: 1.75rem;
     --font-size-dashboard-title: 2.5rem;
     --font-size-dashboard-metric: 2.625rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --size-layout-content: 72rem;
   }
 }

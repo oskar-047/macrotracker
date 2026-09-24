@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { PaginationControls } from "@/shared/components/PaginationControls";
 
 import { useDeleteMeal } from "../hooks/useDeleteMeal";
 import { useMeals } from "../hooks/useMeals";
+import { getMealTypeTranslationKey } from "../model/mealTypes";
 
 export function MealsPage() {
+  const { t } = useTranslation("meals");
   const [page, setPage] = useState(1);
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -54,7 +57,8 @@ export function MealsPage() {
       <ul className="grid gap-3">
         {meals.map((meal) => (
           <li className="border bg-white p-4" key={meal.id}>
-            <strong>{meal.meal_type}</strong> — food #{meal.food_id}, {meal.quantity} g,{" "}
+            <strong>{t(getMealTypeTranslationKey(meal.meal_type))}</strong> — food #{meal.food_id},{" "}
+            {meal.quantity} g, {" "}
             {meal.meal_date}, {meal.consumed ? "consumed" : "not consumed"}
             <div className="mt-2 flex gap-3">
               <Link to={`/meals/${meal.id}/edit`}>Edit</Link>

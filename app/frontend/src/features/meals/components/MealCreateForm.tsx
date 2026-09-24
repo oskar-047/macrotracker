@@ -3,8 +3,9 @@ import { useState } from "react";
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { useFoods } from "@/features/foods/hooks/useFoods";
 
-import type { MealCreateApiRequest, MealType } from "../api/meals.types";
-import { mealTypeOptions } from "../lib/mealTypes";
+import type { MealCreateApiRequest } from "../api/meals.types";
+import { useMealTypeOptions } from "../hooks/useMealTypeOptions";
+import { defaultMealType, type MealType } from "../model/mealTypes";
 
 type MealCreateFormProps = {
   initialDate: string;
@@ -14,10 +15,11 @@ type MealCreateFormProps = {
 
 export function MealCreateForm({ initialDate, isSubmitting, onSubmit }: MealCreateFormProps) {
   const { foods, error, isLoading } = useFoods({ per_page: 100 });
+  const mealTypeOptions = useMealTypeOptions();
   const [foodId, setFoodId] = useState(0);
   const [quantity, setQuantity] = useState(100);
   const [mealDate, setMealDate] = useState(initialDate);
-  const [mealType, setMealType] = useState<MealType>("breakfast");
+  const [mealType, setMealType] = useState<MealType>(defaultMealType);
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();

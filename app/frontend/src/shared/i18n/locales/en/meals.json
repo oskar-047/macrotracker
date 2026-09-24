@@ -1,0 +1,7 @@
+{
+  "types.breakfast": "Breakfast",
+  "types.mid_morning": "Mid-morning",
+  "types.lunch": "Lunch",
+  "types.snack": "Snack",
+  "types.dinner": "Dinner"
+}
