@@ -27,5 +27,9 @@
   "footer.navigation_label": "Primary actions",
   "footer.register_meal": "Record meal",
   "footer.register_weight": "Record weight",
-  "footer.statistics": "Statistics"
+  "footer.statistics": "Statistics",
+  "footer.made_by": "Made by {{name}}",
+  "pagination.previous": "Previous",
+  "pagination.next": "Next",
+  "pagination.status": "Page {{page}} of {{total}}"
 }

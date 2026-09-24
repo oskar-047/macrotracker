@@ -27,5 +27,9 @@
   "footer.navigation_label": "Acciones principales",
   "footer.register_meal": "Registrar comida",
   "footer.register_weight": "Registrar peso",
-  "footer.statistics": "Estadísticas"
+  "footer.statistics": "Estadísticas",
+  "footer.made_by": "Creado por {{name}}",
+  "pagination.previous": "Anterior",
+  "pagination.next": "Siguiente",
+  "pagination.status": "Página {{page}} de {{total}}"
 }

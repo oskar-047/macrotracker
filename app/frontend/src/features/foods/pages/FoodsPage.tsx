@@ -1,22 +1,52 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 
-import type { FoodCreateApiRequest } from "../api/foods.types";
+import type { FoodApiResponse, FoodCreateApiRequest } from "../api/foods.types";
 import { FoodForm } from "../components/FoodForm";
+import { FoodList } from "../components/FoodList";
 import { useCreateFood } from "../hooks/useCreateFood";
+import { usePatchFood } from "../hooks/usePatchFood";
 
 export function FoodsPage() {
   const { t } = useTranslation("foods");
-  const mutation = useCreateFood();
+  const createMutation = useCreateFood();
+  const patchMutation = usePatchFood();
+  const foodFormSectionRef = useRef<HTMLElement>(null);
   const [isCreateFormOpen, setIsCreateFormOpen] = useState(false);
-  const [isSaved, setIsSaved] = useState(false);
+  const [editingFood, setEditingFood] = useState<FoodApiResponse | null>(null);
+  const [feedback, setFeedback] = useState<"created" | "updated" | null>(null);
 
   async function handleSubmit(data: FoodCreateApiRequest) {
-    setIsSaved(false);
-    await mutation.createFood(data);
-    setIsSaved(true);
+    setFeedback(null);
+
+    if (editingFood) {
+      await patchMutation.patchFood({ foodId: editingFood.id, data });
+      setEditingFood(null);
+      setFeedback("updated");
+      return;
+    }
+
+    await createMutation.createFood(data);
+    setFeedback("created");
+  }
+
+  function handleEdit(food: FoodApiResponse) {
+    setFeedback(null);
+    setEditingFood(food);
+    setIsCreateFormOpen(true);
+    requestAnimationFrame(() => {
+      foodFormSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function toggleFoodForm() {
+    if (isCreateFormOpen) {
+      setEditingFood(null);
+    }
+
+    setIsCreateFormOpen((isOpen) => !isOpen);
   }
 
   return (
@@ -28,20 +58,24 @@ export function FoodsPage() {
           </h1>
           <p className="text-text-muted mt-3 text-sm leading-6">{t("page.description")}</p>
         </header>
-        <section aria-labelledby="food-create-title" className="pt-layout-section">
+        <section
+          aria-labelledby="food-create-title"
+          className="pt-layout-section"
+          ref={foodFormSectionRef}
+        >
           <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border">
             <button
               aria-controls="food-create-form"
               aria-expanded={isCreateFormOpen}
               className="group focus-visible:outline-accent flex w-full cursor-pointer items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
-              onClick={() => setIsCreateFormOpen((isOpen) => !isOpen)}
+              onClick={toggleFoodForm}
               type="button"
             >
               <span
                 className="text-text-primary block text-xl font-bold tracking-tight"
                 id="food-create-title"
               >
-                {t("create.title")}
+                {t(editingFood ? "edit.title" : "create.title")}
               </span>
               <ChevronIcon isOpen={isCreateFormOpen} />
             </button>
@@ -56,16 +90,19 @@ export function FoodsPage() {
               <div className="min-h-0">
                 <div className="border-border-subtle border-t pt-4">
                   <p className="text-text-muted mb-4 text-sm">{t("form.nutrition_description")}</p>
-                  <ApiErrorMessage error={mutation.error} />
-                  {isSaved ? (
+                  <ApiErrorMessage error={createMutation.error ?? patchMutation.error} />
+                  {feedback ? (
                     <p className="text-status-success mb-4 text-sm font-bold" role="status">
-                      {t("feedback.saved")}
+                      {t(`feedback.${feedback}`)}
                     </p>
                   ) : null}
                   <FoodForm
-                    isSubmitting={mutation.isCreating}
-                    resetOnSuccess
-                    submitLabel={t("form.submit")}
+                    initialValues={editingFood ? toFoodCreateRequest(editingFood) : undefined}
+                    isSubmitting={createMutation.isCreating || patchMutation.isPatching}
+                    key={editingFood?.id ?? "create"}
+                    resetOnSuccess={editingFood === null}
+                    submitLabel={t(editingFood ? "form.update" : "form.submit")}
+                    submittingLabel={t(editingFood ? "form.updating" : "form.submitting")}
                     onSubmit={handleSubmit}
                   />
                 </div>
@@ -73,9 +110,20 @@ export function FoodsPage() {
             </div>
           </div>
         </section>
+        <FoodList onEdit={handleEdit} />
       </section>
     </main>
   );
+}
+
+function toFoodCreateRequest(food: FoodApiResponse): FoodCreateApiRequest {
+  return {
+    name: food.name,
+    kcal: Number(food.kcal),
+    protein: Number(food.protein),
+    carbs: Number(food.carbs),
+    fat: Number(food.fat),
+  };
 }
 
 function ChevronIcon({ isOpen }: { isOpen: boolean }) {

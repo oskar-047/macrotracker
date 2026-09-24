@@ -8,6 +8,7 @@ type FoodFormProps = {
   isSubmitting: boolean;
   resetOnSuccess?: boolean;
   submitLabel: string;
+  submittingLabel: string;
   onSubmit: (data: FoodCreateApiRequest) => Promise<void>;
 };
 
@@ -28,6 +29,7 @@ export function FoodForm({
   isSubmitting,
   resetOnSuccess = false,
   submitLabel,
+  submittingLabel,
   onSubmit,
 }: FoodFormProps) {
   const { t } = useTranslation("foods");
@@ -88,7 +90,7 @@ export function FoodForm({
         disabled={isSubmitting}
         type="submit"
       >
-        {isSubmitting ? t("form.submitting") : submitLabel}
+        {isSubmitting ? submittingLabel : submitLabel}
       </button>
     </form>
   );

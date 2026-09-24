@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 type PaginationControlsProps = {
   page: number;
   perPage: number;
@@ -11,18 +13,29 @@ export function PaginationControls({
   total,
   onPageChange,
 }: PaginationControlsProps) {
+  const { t } = useTranslation("common");
   const totalPages = Math.max(1, Math.ceil(total / perPage));
 
   return (
-    <div className="flex items-center gap-3">
-      <button disabled={page <= 1} onClick={() => onPageChange(page - 1)} type="button">
-        Previous
+    <div className="mt-layout-section flex flex-wrap items-center justify-between gap-3">
+      <button
+        className="h-control-date rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={page <= 1}
+        onClick={() => onPageChange(page - 1)}
+        type="button"
+      >
+        {t("pagination.previous")}
       </button>
-      <span>
-        Page {page} of {totalPages}
+      <span className="text-text-muted text-sm font-bold">
+        {t("pagination.status", { page, total: totalPages })}
       </span>
-      <button disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} type="button">
-        Next
+      <button
+        className="h-control-date rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={page >= totalPages}
+        onClick={() => onPageChange(page + 1)}
+        type="button"
+      >
+        {t("pagination.next")}
       </button>
     </div>
   );
