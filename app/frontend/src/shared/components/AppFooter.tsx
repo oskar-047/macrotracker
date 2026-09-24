@@ -23,7 +23,7 @@ export function AppFooter() {
         aria-label={t("footer.navigation_label")}
         className="border-border-subtle rounded-dashboard-card bg-surface-floating grid grid-cols-3 gap-1 border p-2 backdrop-blur-sm"
       >
-        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/meals/new">
+        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/foods">
           <PlusIcon />
           <span>{t("footer.register_meal")}</span>
         </NavLink>
