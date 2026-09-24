@@ -27,3 +27,12 @@ export type DaySummaryApiResponse = {
   date: string;
   nutrition: NutritionApiResponse;
 };
+
+export type DaySummaryListApiResponse = {
+  items: DaySummaryApiResponse[];
+};
+
+export type DaySummaryListApiFilters = {
+  from_date: string;
+  to_date: string;
+};

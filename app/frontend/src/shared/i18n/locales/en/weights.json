@@ -9,5 +9,18 @@
   "form.weight_placeholder": "70.0",
   "form.submit": "Save weight",
   "form.submitting": "Saving…",
-  "feedback.saved": "Weight saved successfully."
+  "feedback.saved": "Weight saved successfully.",
+  "statistics.title": "Weight progress",
+  "statistics.description": "Review your daily weight and compare it with recorded calories.",
+  "statistics.range_label": "Period",
+  "statistics.range_days": "{{count}} days",
+  "statistics.range_custom": "Custom",
+  "statistics.custom_days_label": "Number of days",
+  "statistics.loading": "Loading progress…",
+  "statistics.empty": "No weight data is available for this period.",
+  "statistics.chart_label": "Daily weight progress chart",
+  "statistics.weight_series": "Weight (kg)",
+  "statistics.kcal_series": "Calories (kcal)",
+  "statistics.show_kcal": "Show kcal",
+  "statistics.hide_kcal": "Hide kcal"
 }

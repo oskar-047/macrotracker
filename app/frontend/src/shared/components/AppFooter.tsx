@@ -1,15 +1,17 @@
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-const actionClassName =
-  "focus-visible:outline-accent flex min-h-control-icon cursor-pointer items-center justify-center gap-2 rounded-dashboard-control px-2 text-xs font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm";
+const actionLayoutClassName =
+  "flex min-h-control-icon items-center justify-center gap-2 rounded-dashboard-control px-2 text-xs font-bold sm:text-sm";
+const interactiveActionClassName = `${actionLayoutClassName} focus-visible:outline-accent cursor-pointer transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2`;
+const unavailableActionClassName = `${actionLayoutClassName} cursor-default text-text-muted opacity-70`;
 
 function getActionClassName(isActive: boolean): string {
   const stateClassName = isActive
     ? "bg-surface-navigation-active text-text-navigation-active hover:bg-surface-navigation-active-hover"
     : "text-text-muted hover:bg-surface-soft hover:text-text-primary";
 
-  return `${actionClassName} ${stateClassName}`;
+  return `${interactiveActionClassName} ${stateClassName}`;
 }
 
 export function AppFooter() {
@@ -29,14 +31,10 @@ export function AppFooter() {
           <ScaleIcon />
           <span>{t("footer.register_weight")}</span>
         </NavLink>
-        <NavLink
-          className={({ isActive }) => getActionClassName(isActive)}
-          end
-          to="/weight/history"
-        >
+        <button className={unavailableActionClassName} disabled type="button">
           <StatisticsIcon />
           <span>{t("footer.statistics")}</span>
-        </NavLink>
+        </button>
       </nav>
     </footer>
   );

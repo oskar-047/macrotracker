@@ -9,5 +9,18 @@
   "form.weight_placeholder": "70,0",
   "form.submit": "Guardar peso",
   "form.submitting": "Guardando…",
-  "feedback.saved": "Peso guardado correctamente."
+  "feedback.saved": "Peso guardado correctamente.",
+  "statistics.title": "Evolución del peso",
+  "statistics.description": "Consulta tu peso diario y compáralo con las calorías registradas.",
+  "statistics.range_label": "Periodo",
+  "statistics.range_days": "{{count}} días",
+  "statistics.range_custom": "Personalizado",
+  "statistics.custom_days_label": "Número de días",
+  "statistics.loading": "Cargando evolución…",
+  "statistics.empty": "No hay datos de peso disponibles para este periodo.",
+  "statistics.chart_label": "Gráfica de evolución diaria del peso",
+  "statistics.weight_series": "Peso (kg)",
+  "statistics.kcal_series": "Calorías (kcal)",
+  "statistics.show_kcal": "Mostrar kcal",
+  "statistics.hide_kcal": "Ocultar kcal"
 }

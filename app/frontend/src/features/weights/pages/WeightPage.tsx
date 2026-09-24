@@ -6,6 +6,7 @@ import { getLocalDateString } from "@/shared/lib/date/getLocalDateString";
 
 import type { WeightUpsertApiRequest } from "../api/weights.types";
 import { WeightForm } from "../components/WeightForm";
+import { WeightStatsSection } from "../components/WeightStatsSection";
 import { useUpsertWeight } from "../hooks/useUpsertWeight";
 
 export function WeightPage() {
@@ -52,6 +53,7 @@ export function WeightPage() {
             </div>
           </div>
         </section>
+        <WeightStatsSection />
       </section>
     </main>
   );
