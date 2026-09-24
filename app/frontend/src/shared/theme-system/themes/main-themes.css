@@ -1,24 +1,81 @@
 @theme inline {
+  --color-surface-page: var(--surface-page);
   --color-surface-card: var(--surface-card);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-floating: var(--surface-floating);
+  --color-surface-kcal-subtle: var(--surface-kcal-subtle);
+  --color-surface-protein-subtle: var(--surface-protein-subtle);
+  --color-surface-carbs-subtle: var(--surface-carbs-subtle);
+  --color-surface-fat-subtle: var(--surface-fat-subtle);
   --color-text-primary: var(--text-primary);
   --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
   --color-border-subtle: var(--border-subtle);
+  --color-border-kcal-subtle: var(--border-kcal-subtle);
   --color-accent: var(--accent);
+  --color-nutrient-kcal: var(--nutrient-kcal);
+  --color-nutrient-protein: var(--nutrient-protein);
+  --color-nutrient-carbs: var(--nutrient-carbs);
+  --color-nutrient-fat: var(--nutrient-fat);
+  --color-progress-track: var(--progress-track);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-status-danger: var(--status-danger);
 }
 
 :root,
 [data-theme="light"] {
-  --surface-card: rgba(255, 255, 255, 1);
-  --text-primary: rgba(15, 23, 42, 1);
-  --text-muted: rgba(71, 85, 105, 1);
-  --border-subtle: rgba(203, 213, 225, 1);
-  --accent: rgba(37, 99, 235, 1);
+  --surface-page: #f4f6f8;
+  --surface-card: #ffffff;
+  --surface-soft: #f8fafb;
+  --surface-floating: rgb(255 255 255 / 94%);
+  --surface-kcal-subtle: #f4f7ff;
+  --surface-protein-subtle: #e7f8f0;
+  --surface-carbs-subtle: #fff5df;
+  --surface-fat-subtle: #f4eaff;
+
+  --text-primary: #17202a;
+  --text-muted: #7a8794;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #e4e9ee;
+  --border-kcal-subtle: #e3e9ff;
+
+  --accent: #4f7cff;
+  --nutrient-kcal: #4f7cff;
+  --nutrient-protein: #22b573;
+  --nutrient-carbs: #f5a623;
+  --nutrient-fat: #9b51e0;
+  --progress-track: #e6ebef;
+  --chart-grid: #e4e9ee;
+  --chart-axis: #7a8794;
+  --status-danger: #f05252;
 }
 
 [data-theme="dark"] {
-  --surface-card: rgba(30, 41, 59, 1);
-  --text-primary: rgba(248, 250, 252, 1);
-  --text-muted: rgba(148, 163, 184, 1);
-  --border-subtle: rgba(71, 85, 105, 1);
-  --accent: rgba(96, 165, 250, 1);
+  --surface-page: #11161c;
+  --surface-card: #181f27;
+  --surface-soft: #202933;
+  --surface-floating: rgb(24 31 39 / 94%);
+  --surface-kcal-subtle: #1c2944;
+  --surface-protein-subtle: #17382d;
+  --surface-carbs-subtle: #3b2e17;
+  --surface-fat-subtle: #302044;
+
+  --text-primary: #f4f7fb;
+  --text-muted: #9aa8b7;
+  --text-inverse: #11161c;
+
+  --border-subtle: #2d3844;
+  --border-kcal-subtle: #304369;
+
+  --accent: #6d91ff;
+  --nutrient-kcal: #6d91ff;
+  --nutrient-protein: #40c98a;
+  --nutrient-carbs: #ffbb4d;
+  --nutrient-fat: #bb79f0;
+  --progress-track: #2c3742;
+  --chart-grid: #2d3844;
+  --chart-axis: #9aa8b7;
+  --status-danger: #ff6570;
 }

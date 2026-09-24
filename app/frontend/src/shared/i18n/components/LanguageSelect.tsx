@@ -11,7 +11,17 @@ function formatLanguageLabel(languageCode: string, uiLanguage: string): string {
   }
 }
 
-export function LanguageSelect() {
+type LanguageSelectProps = {
+  className?: string;
+  labelClassName?: string;
+  selectClassName?: string;
+};
+
+export function LanguageSelect({
+  className,
+  labelClassName,
+  selectClassName,
+}: LanguageSelectProps) {
   const { i18n, t } = useTranslation();
   const selectedLanguage = i18n.resolvedLanguage ?? i18n.language;
 
@@ -34,12 +44,21 @@ export function LanguageSelect() {
   };
 
   return (
-    <label className="text-text-muted flex w-fit flex-col gap-2 text-sm">
-      <span>{t("i18n.language_select_label")}</span>
+    <label
+      className={["text-text-muted flex w-fit flex-col gap-2 text-sm", className]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <span className={labelClassName}>{t("i18n.language_select_label")}</span>
       <select
         value={selectedLanguage}
         onChange={handleLanguageChange}
-        className="border-border-subtle bg-surface-card text-text-primary focus:border-accent rounded border px-3 py-2 transition outline-none"
+        className={[
+          "border-border-subtle bg-surface-card text-text-primary focus:border-accent rounded border px-3 py-2 transition outline-none",
+          selectClassName,
+        ]
+          .filter(Boolean)
+          .join(" ")}
       >
         {availableLanguages.map((languageCode) => (
           <option key={languageCode} value={languageCode}>

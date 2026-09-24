@@ -4,9 +4,11 @@ import { useTheme } from "../useTheme";
 
 type ThemeSelectProps = {
   className?: string;
+  labelClassName?: string;
+  selectClassName?: string;
 };
 
-export function ThemeSelect({ className }: ThemeSelectProps) {
+export function ThemeSelect({ className, labelClassName, selectClassName }: ThemeSelectProps) {
   const { theme, themes, setTheme } = useTheme();
   const { t } = useTranslation("common");
 
@@ -16,9 +18,14 @@ export function ThemeSelect({ className }: ThemeSelectProps) {
         .filter(Boolean)
         .join(" ")}
     >
-      {t("theme.select_label")}
+      <span className={labelClassName}>{t("theme.select_label")}</span>
       <select
-        className="border-border-subtle bg-surface-card text-text-primary focus:border-accent w-full rounded-md border px-3 py-2 transition outline-none"
+        className={[
+          "border-border-subtle bg-surface-card text-text-primary focus:border-accent w-full rounded-md border px-3 py-2 transition outline-none",
+          selectClassName,
+        ]
+          .filter(Boolean)
+          .join(" ")}
         value={theme}
         onChange={(event) => setTheme(event.target.value as (typeof themes)[number])}
       >

@@ -19,5 +19,8 @@
   "errors.unknown": "Unknown error",
   "theme.select_label": "Theme",
   "theme.names.light": "Light",
-  "theme.names.dark": "Dark"
+  "theme.names.dark": "Dark",
+  "app.name": "MacroTrack",
+  "app.main_navigation": "Main navigation",
+  "navigation.settings": "Settings"
 }

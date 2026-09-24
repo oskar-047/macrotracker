@@ -1,20 +1,62 @@
 import { Link, Outlet } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import { LanguageSelect } from "@/shared/i18n/components/LanguageSelect";
+import { ThemeSelect } from "@/shared/theme-system/components/ThemeSelect";
+
+const headerSelectClassName =
+  "border-border-subtle !w-auto h-control-date rounded-dashboard-control bg-surface-card px-3 text-xs text-text-primary focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export function AppShell() {
+  const { t } = useTranslation("common");
+
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-950">
-      <header className="border-b bg-white px-6 py-4">
-        <nav className="flex flex-wrap gap-4" aria-label="Main navigation">
-          <Link to="/home">Home</Link>
-          <Link to="/foods">Foods</Link>
-          <Link to="/meals">Meals</Link>
-          <Link to="/weight/history">Weight</Link>
-          <Link to="/settings">Settings</Link>
-        </nav>
-      </header>
-      <div className="mx-auto max-w-5xl p-6">
-        <Outlet />
+    <div className="min-h-screen bg-surface-page text-text-primary">
+      <div className="mx-auto max-w-layout-content px-layout-page-inline">
+        <header className="pt-layout-page-block">
+          <nav
+            aria-label={t("app.main_navigation")}
+            className="flex flex-wrap items-center justify-between gap-3"
+          >
+            <Link className="text-2xl font-bold tracking-tight text-text-primary" to="/home">
+              {t("app.name")}
+            </Link>
+            <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+              <LanguageSelect labelClassName="sr-only" selectClassName={headerSelectClassName} />
+              <ThemeSelect labelClassName="sr-only" selectClassName={headerSelectClassName} />
+              <Link
+                aria-label={t("navigation.settings")}
+                className="border-border-subtle focus-visible:outline-accent size-control-icon grid place-items-center rounded-dashboard-control border bg-surface-card text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+                to="/settings"
+              >
+                <SettingsIcon />
+              </Link>
+            </div>
+          </nav>
+        </header>
+        <div className="py-layout-page-block">
+          <Outlet />
+        </div>
       </div>
     </div>
+  );
+}
+
+function SettingsIcon() {
+  return (
+    <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+      <path
+        d="M12 15.25A3.25 3.25 0 1 0 12 8.75a3.25 3.25 0 0 0 0 6.5Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <path
+        d="m19.43 15.04.05.05-1.72 2.98-.08-.03-1.98-.8a7.42 7.42 0 0 1-1.66.96l-.3 2.12-.07.03H10.2l-.07-.03-.3-2.12a7.42 7.42 0 0 1-1.66-.96l-1.98.8-.08.03-1.72-2.98.05-.05 1.68-1.32a7.3 7.3 0 0 1 0-1.92L4.44 10.5l-.05-.05 1.72-2.98.08.03 1.98.8a7.4 7.4 0 0 1 1.66-.96l.3-2.12.07-.03h3.47l.07.03.3 2.12a7.4 7.4 0 0 1 1.66.96l1.98-.8.08-.03 1.72 2.98-.05.05-1.68 1.32c.1.63.1 1.29 0 1.92l1.68 1.32Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.4"
+      />
+    </svg>
   );
 }
