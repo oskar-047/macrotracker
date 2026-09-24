@@ -1,11 +1,10 @@
 from typing import Annotated
 
-from fastapi.responses import RedirectResponse
 import httpx2 as httpx
 from authlib.integrations.base_client.errors import OAuthError
 from authlib.integrations.starlette_client import OAuth
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
-from starlette.status import HTTP_303_SEE_OTHER
+from fastapi.responses import RedirectResponse
 from src.api.deps.app_deps import get_oauth, get_settings
 from src.api.deps.auth_deps import get_auth_service
 from src.core.config import Settings

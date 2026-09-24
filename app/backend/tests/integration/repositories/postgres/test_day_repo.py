@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from src.db.models.food_orm import Food as OrmFood
 from src.db.models.meal_orm import Meal as OrmMeal
 from src.db.models.user_orm import User as OrmUser
+from src.domain.models.day_model import DaySummaryFilters
 from src.domain.models.meal_model import MealType
 from src.repositories.postgres.day_repo import PostgresDayRepo
 
@@ -214,3 +215,105 @@ class TestGetDaySummary:
         assert result.nutrition.protein == Decimal("0")
         assert result.nutrition.carbs == Decimal("0")
         assert result.nutrition.fat == Decimal("0")
+
+
+class TestListDaySummaries:
+    def test_sums_nutrition_grouped_by_date_with_inclusive_bounds(
+        self,
+        day_repo: PostgresDayRepo,
+        food_factory: Callable[..., OrmFood],
+        meal_factory: Callable[..., OrmMeal],
+        persisted_user: OrmUser,
+        persisted_other_user: OrmUser,
+    ) -> None:
+        rice = food_factory(
+            user_id=persisted_user.id,
+            name="Rice",
+            kcal=Decimal("130.00"),
+            protein=Decimal("2.70"),
+            carbs=Decimal("28.00"),
+            fat=Decimal("0.30"),
+        )
+        bread = food_factory(
+            user_id=persisted_user.id,
+            name="Bread",
+            kcal=Decimal("265.00"),
+            protein=Decimal("8.00"),
+            carbs=Decimal("50.00"),
+            fat=Decimal("2.00"),
+            deleted_at=datetime.now(timezone.utc),
+        )
+        other_food = food_factory(
+            user_id=persisted_other_user.id,
+            name="Other food",
+            kcal=Decimal("100.00"),
+            protein=Decimal("1.00"),
+            carbs=Decimal("2.00"),
+            fat=Decimal("3.00"),
+        )
+        meal_factory(
+            user_id=persisted_user.id,
+            food_id=rice.id,
+            quantity=150,
+            meal_date=date(2026, 9, 18),
+        )
+        meal_factory(
+            user_id=persisted_user.id,
+            food_id=bread.id,
+            quantity=200,
+            meal_date=date(2026, 9, 18),
+        )
+        meal_factory(
+            user_id=persisted_user.id,
+            food_id=rice.id,
+            quantity=100,
+            meal_date=date(2026, 9, 20),
+        )
+        meal_factory(
+            user_id=persisted_user.id,
+            food_id=rice.id,
+            quantity=100,
+            meal_date=date(2026, 9, 17),
+        )
+        meal_factory(
+            user_id=persisted_other_user.id,
+            food_id=other_food.id,
+            quantity=100,
+            meal_date=date(2026, 9, 18),
+        )
+
+        result = day_repo.list_summaries(
+            persisted_user.id,
+            DaySummaryFilters(
+                from_date=date(2026, 9, 18),
+                to_date=date(2026, 9, 20),
+            ),
+        )
+
+        assert [summary.date for summary in result] == [
+            date(2026, 9, 18),
+            date(2026, 9, 20),
+        ]
+        assert result[0].nutrition.kcal == Decimal("725.00")
+        assert result[0].nutrition.protein == Decimal("20.05")
+        assert result[0].nutrition.carbs == Decimal("142.00")
+        assert result[0].nutrition.fat == Decimal("4.45")
+        assert result[1].nutrition.kcal == Decimal("130.00")
+        assert result[1].nutrition.protein == Decimal("2.70")
+        assert result[1].nutrition.carbs == Decimal("28.00")
+        assert result[1].nutrition.fat == Decimal("0.30")
+
+    def test_returns_empty_list_when_range_has_no_meals(
+        self,
+        day_repo: PostgresDayRepo,
+        persisted_user: OrmUser,
+    ) -> None:
+        result = day_repo.list_summaries(
+            persisted_user.id,
+            DaySummaryFilters(
+                from_date=date(2026, 9, 18),
+                to_date=date(2026, 9, 20),
+            ),
+        )
+
+        assert result == []

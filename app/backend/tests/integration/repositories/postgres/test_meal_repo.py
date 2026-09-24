@@ -44,11 +44,12 @@ def persisted_food(db_session: Session, persisted_user: OrmUser) -> OrmFood:
     db_session.refresh(food)
     return food
 
+
 @pytest.fixture
 def persisted_other_user_food(
-        db_session: Session,
-        persisted_other_user: OrmUser,
-    ) -> OrmFood:
+    db_session: Session,
+    persisted_other_user: OrmUser,
+) -> OrmFood:
     food = OrmFood(
         user_id=persisted_other_user.id,
         name="Bread",

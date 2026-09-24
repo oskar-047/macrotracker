@@ -31,3 +31,9 @@ class DayMeal:
 class DaySummary:
     date: date
     nutrition: Nutrition
+
+
+@dataclass(frozen=True, slots=True)
+class DaySummaryFilters:
+    from_date: date
+    to_date: date

@@ -5,7 +5,12 @@ from sqlalchemy import and_, func, literal, select
 from sqlalchemy.orm import Session
 from src.db.models.food_orm import Food as OrmFood
 from src.db.models.meal_orm import Meal as OrmMeal
-from src.domain.models.day_model import DayMeal, DaySummary, Nutrition
+from src.domain.models.day_model import (
+    DayMeal,
+    DaySummary,
+    DaySummaryFilters,
+    Nutrition,
+)
 from src.domain.models.food_model import Food
 from src.domain.models.meal_model import MealType
 from src.interfaces.protocols.day_repo_interface import DayRepo
@@ -101,3 +106,41 @@ class PostgresDayRepo(DayRepo):
                 fat=fat,
             ),
         )
+
+    def list_summaries(
+        self,
+        user_id: int,
+        filters: DaySummaryFilters,
+    ) -> list[DaySummary]:
+        quantity_factor = OrmMeal.quantity / literal(Decimal("100"))
+        stmt = (
+            select(
+                OrmMeal.meal_date,
+                func.sum(OrmFood.kcal * quantity_factor),
+                func.sum(OrmFood.protein * quantity_factor),
+                func.sum(OrmFood.carbs * quantity_factor),
+                func.sum(OrmFood.fat * quantity_factor),
+            )
+            .select_from(OrmMeal)
+            .join(OrmFood, self._join_food())
+            .where(
+                OrmMeal.user_id == user_id,
+                OrmMeal.meal_date >= filters.from_date,
+                OrmMeal.meal_date <= filters.to_date,
+            )
+            .group_by(OrmMeal.meal_date)
+            .order_by(OrmMeal.meal_date.asc())
+        )
+        rows = self._db.execute(stmt).tuples().all()
+        return [
+            DaySummary(
+                date=meal_date,
+                nutrition=Nutrition(
+                    kcal=kcal,
+                    protein=protein,
+                    carbs=carbs,
+                    fat=fat,
+                ),
+            )
+            for meal_date, kcal, protein, carbs, fat in rows
+        ]

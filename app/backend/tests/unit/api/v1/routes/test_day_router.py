@@ -6,7 +6,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from src.api.deps.day_deps import get_day_service
-from src.domain.models.day_model import DayMeal, DaySummary, Nutrition
+from src.domain.models.day_model import (
+    DayMeal,
+    DaySummary,
+    DaySummaryFilters,
+    Nutrition,
+)
 from src.domain.models.food_model import Food
 from src.domain.models.meal_model import MealType
 from src.services.day_service import DayService
@@ -55,17 +60,101 @@ def day_meal(nutrition: Nutrition) -> DayMeal:
 
 @pytest.mark.without_auth_override
 class TestDayAuthentication:
-    @pytest.mark.parametrize("path", ["meals", "summary"])
+    @pytest.mark.parametrize(
+        "path",
+        [
+            "2026-09-20/meals",
+            "2026-09-20/summary",
+            "summaries?from_date=2026-09-20&to_date=2026-09-21",
+        ],
+    )
     def test_requires_authentication(
         self,
         client: TestClient,
         day_service: Mock,
         path: str,
     ) -> None:
-        response = client.get(f"/api/v1/days/2026-09-20/{path}")
+        response = client.get(f"/api/v1/days/{path}")
 
         assert response.status_code == 401
         assert day_service.method_calls == []
+
+
+class TestListDaySummaries:
+    def test_lists_daily_nutrition_summaries_for_date_range(
+        self,
+        client: TestClient,
+        day_service: Mock,
+        nutrition: Nutrition,
+    ) -> None:
+        filters = DaySummaryFilters(
+            from_date=date(2026, 9, 20),
+            to_date=date(2026, 9, 21),
+        )
+        day_service.list_summaries.return_value = [
+            DaySummary(date=date(2026, 9, 20), nutrition=nutrition),
+            DaySummary(
+                date=date(2026, 9, 21),
+                nutrition=Nutrition(
+                    kcal=Decimal("0"),
+                    protein=Decimal("0"),
+                    carbs=Decimal("0"),
+                    fat=Decimal("0"),
+                ),
+            ),
+        ]
+
+        response = client.get(
+            "/api/v1/days/summaries",
+            params={
+                "from_date": "2026-09-20",
+                "to_date": "2026-09-21",
+            },
+        )
+
+        assert response.status_code == 200
+        assert response.json() == {
+            "items": [
+                {
+                    "date": "2026-09-20",
+                    "nutrition": {
+                        "kcal": "195.00",
+                        "protein": "4.05",
+                        "carbs": "42.00",
+                        "fat": "0.45",
+                    },
+                },
+                {
+                    "date": "2026-09-21",
+                    "nutrition": {
+                        "kcal": "0",
+                        "protein": "0",
+                        "carbs": "0",
+                        "fat": "0",
+                    },
+                },
+            ]
+        }
+        day_service.list_summaries.assert_called_once_with(USER_ID, filters)
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {"from_date": "2026-09-21", "to_date": "2026-09-20"},
+            {"from_date": "2026-01-01", "to_date": "2027-01-02"},
+        ],
+        ids=["reversed-range", "range-exceeds-366-days"],
+    )
+    def test_rejects_invalid_date_range(
+        self,
+        client: TestClient,
+        day_service: Mock,
+        params: dict[str, str],
+    ) -> None:
+        response = client.get("/api/v1/days/summaries", params=params)
+
+        assert response.status_code == 422
+        day_service.list_summaries.assert_not_called()
 
 
 class TestListDayMeals:

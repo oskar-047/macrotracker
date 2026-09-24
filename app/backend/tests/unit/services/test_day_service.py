@@ -3,7 +3,12 @@ from decimal import Decimal
 from unittest.mock import Mock, create_autospec
 
 import pytest
-from src.domain.models.day_model import DayMeal, DaySummary, Nutrition
+from src.domain.models.day_model import (
+    DayMeal,
+    DaySummary,
+    DaySummaryFilters,
+    Nutrition,
+)
 from src.domain.models.food_model import Food
 from src.domain.models.meal_model import MealType
 from src.interfaces.protocols.day_repo_interface import DayRepo
@@ -82,3 +87,41 @@ class TestGetDaySummary:
 
         assert result == summary
         day_repo.get_summary.assert_called_once_with(USER_ID, TARGET_DATE)
+
+
+class TestListDaySummaries:
+    def test_lists_every_day_in_range_and_fills_missing_days_with_zero(
+        self,
+        day_service: DayService,
+        day_repo: Mock,
+        nutrition: Nutrition,
+    ) -> None:
+        filters = DaySummaryFilters(
+            from_date=date(2026, 9, 19),
+            to_date=date(2026, 9, 21),
+        )
+        day_repo.list_summaries.return_value = [
+            DaySummary(date=TARGET_DATE, nutrition=nutrition)
+        ]
+
+        result = day_service.list_summaries(USER_ID, filters)
+
+        assert [summary.date for summary in result] == [
+            date(2026, 9, 19),
+            date(2026, 9, 20),
+            date(2026, 9, 21),
+        ]
+        assert result[0].nutrition == Nutrition(
+            kcal=Decimal("0"),
+            protein=Decimal("0"),
+            carbs=Decimal("0"),
+            fat=Decimal("0"),
+        )
+        assert result[1] == DaySummary(date=TARGET_DATE, nutrition=nutrition)
+        assert result[2].nutrition == Nutrition(
+            kcal=Decimal("0"),
+            protein=Decimal("0"),
+            carbs=Decimal("0"),
+            fat=Decimal("0"),
+        )
+        day_repo.list_summaries.assert_called_once_with(USER_ID, filters)
