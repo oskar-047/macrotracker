@@ -58,8 +58,7 @@ export function MealsPage() {
         {meals.map((meal) => (
           <li className="border bg-white p-4" key={meal.id}>
             <strong>{t(getMealTypeTranslationKey(meal.meal_type))}</strong> — food #{meal.food_id},{" "}
-            {meal.quantity} g, {" "}
-            {meal.meal_date}, {meal.consumed ? "consumed" : "not consumed"}
+            {meal.quantity} g, {meal.meal_date}, {meal.consumed ? "consumed" : "not consumed"}
             <div className="mt-2 flex gap-3">
               <Link to={`/meals/${meal.id}/edit`}>Edit</Link>
               <button

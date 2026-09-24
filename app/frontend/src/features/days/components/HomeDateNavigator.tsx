@@ -26,7 +26,7 @@ export function HomeDateNavigator({
     <div className="flex shrink-0 items-center gap-2">
       <button
         aria-label={t("date_navigation.previous_day")}
-        className="border-border-subtle text-text-muted focus-visible:outline-accent size-control-date grid cursor-pointer place-items-center rounded-dashboard-control border bg-surface-soft transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="border-border-subtle text-text-muted focus-visible:outline-accent size-control-date rounded-dashboard-control bg-surface-soft grid cursor-pointer place-items-center border transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2"
         onClick={onPreviousDay}
         type="button"
       >
@@ -34,14 +34,14 @@ export function HomeDateNavigator({
       </button>
       <input
         aria-label={t("date_navigation.selected_date")}
-        className="border-border-subtle text-text-muted focus-visible:outline-accent h-control-date cursor-pointer rounded-dashboard-control border bg-surface-soft px-3 text-xs transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="border-border-subtle text-text-muted focus-visible:outline-accent h-control-date rounded-dashboard-control bg-surface-soft cursor-pointer border px-3 text-xs transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2"
         onChange={handleDateChange}
         type="date"
         value={selectedDate}
       />
       <button
         aria-label={t("date_navigation.next_day")}
-        className="border-border-subtle text-text-muted focus-visible:outline-accent size-control-date grid cursor-pointer place-items-center rounded-dashboard-control border bg-surface-soft transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="border-border-subtle text-text-muted focus-visible:outline-accent size-control-date rounded-dashboard-control bg-surface-soft grid cursor-pointer place-items-center border transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2"
         onClick={onNextDay}
         type="button"
       >
@@ -54,7 +54,13 @@ export function HomeDateNavigator({
 function ChevronLeftIcon() {
   return (
     <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-      <path d="m15 18-6-6 6-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+      <path
+        d="m15 18-6-6 6-6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
     </svg>
   );
 }
@@ -62,7 +68,13 @@ function ChevronLeftIcon() {
 function ChevronRightIcon() {
   return (
     <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-      <path d="m9 18 6-6-6-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+      <path
+        d="m9 18 6-6-6-6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
     </svg>
   );
 }

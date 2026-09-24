@@ -16,24 +16,16 @@ export function AppFooter() {
   const { t } = useTranslation("common");
 
   return (
-    <footer className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-layout-content px-layout-page-inline pb-layout-page-block">
+    <footer className="max-w-layout-content px-layout-page-inline pb-layout-page-block fixed inset-x-0 bottom-0 z-20 mx-auto w-full">
       <nav
         aria-label={t("footer.navigation_label")}
-        className="border-border-subtle grid grid-cols-3 gap-1 rounded-dashboard-card border bg-surface-floating p-2 backdrop-blur-sm"
+        className="border-border-subtle rounded-dashboard-card bg-surface-floating grid grid-cols-3 gap-1 border p-2 backdrop-blur-sm"
       >
-        <NavLink
-          className={({ isActive }) => getActionClassName(isActive)}
-          end
-          to="/meals/new"
-        >
+        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/meals/new">
           <PlusIcon />
           <span>{t("footer.register_meal")}</span>
         </NavLink>
-        <NavLink
-          className={({ isActive }) => getActionClassName(isActive)}
-          end
-          to="/weight/new"
-        >
+        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/weight/new">
           <ScaleIcon />
           <span>{t("footer.register_weight")}</span>
         </NavLink>
@@ -53,12 +45,7 @@ export function AppFooter() {
 function PlusIcon() {
   return (
     <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-      <path
-        d="M12 5v14M5 12h14"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="2"
-      />
+      <path d="M12 5v14M5 12h14" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
     </svg>
   );
 }

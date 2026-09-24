@@ -13,14 +13,14 @@ export function AppShell() {
   const { t } = useTranslation("common");
 
   return (
-    <div className="min-h-screen bg-surface-page text-text-primary">
-      <div className="mx-auto max-w-layout-content px-layout-page-inline">
+    <div className="bg-surface-page text-text-primary min-h-screen">
+      <div className="max-w-layout-content px-layout-page-inline mx-auto">
         <header className="pt-layout-page-block">
           <nav
             aria-label={t("app.main_navigation")}
             className="flex flex-wrap items-center justify-between gap-3"
           >
-            <Link className="text-2xl font-bold tracking-tight text-text-primary" to="/home">
+            <Link className="text-text-primary text-2xl font-bold tracking-tight" to="/home">
               {t("app.name")}
             </Link>
             <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
@@ -28,7 +28,7 @@ export function AppShell() {
               <ThemeSelect labelClassName="sr-only" selectClassName={headerSelectClassName} />
               <Link
                 aria-label={t("navigation.settings")}
-                className="border-border-subtle focus-visible:outline-accent size-control-icon grid place-items-center rounded-dashboard-control border bg-surface-card text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary grid place-items-center border focus-visible:outline-2 focus-visible:outline-offset-2"
                 to="/settings"
               >
                 <SettingsIcon />

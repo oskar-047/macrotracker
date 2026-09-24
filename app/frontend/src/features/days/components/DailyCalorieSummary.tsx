@@ -30,8 +30,8 @@ export function DailyCalorieSummary({
   const overageProgress = (progress.overage / progress.objective) * 100;
 
   return (
-    <div className="grid items-center gap-layout-summary lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.72fr)]">
-      <div className="flex flex-col items-center gap-layout-summary sm:flex-row sm:items-center">
+    <div className="gap-layout-summary grid items-center lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.72fr)]">
+      <div className="gap-layout-summary flex flex-col items-center sm:flex-row sm:items-center">
         <CalorieProgressRing
           ariaLabel={t("calories.progress_label", {
             consumed: consumedLabel,
@@ -43,26 +43,26 @@ export function DailyCalorieSummary({
           progress={progress.completion * 100}
         />
         <div className="max-w-sm text-center sm:text-left">
-          <p className="text-xs font-extrabold tracking-[0.08em] text-text-muted uppercase">
+          <p className="text-text-muted text-xs font-extrabold tracking-[0.08em] uppercase">
             {t("calories.consumed_label")}
           </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-text-primary">
+          <h2 className="text-text-primary mt-2 text-3xl font-bold tracking-tight">
             {t("calories.objective_progress", { progress: progress.percentage })}
           </h2>
         </div>
       </div>
-      <aside className="border-border-kcal-subtle rounded-dashboard-panel border bg-surface-kcal-subtle p-layout-card-compact">
-        <p className="text-xs font-extrabold tracking-[0.08em] text-text-muted uppercase">
+      <aside className="border-border-kcal-subtle rounded-dashboard-panel bg-surface-kcal-subtle p-layout-card-compact border">
+        <p className="text-text-muted text-xs font-extrabold tracking-[0.08em] uppercase">
           {t(progress.isOverObjective ? "calories.overage_label" : "calories.remaining_label")}
         </p>
         <strong
-          className={`mt-3 block text-dashboard-metric leading-none tracking-tight ${
+          className={`text-dashboard-metric mt-3 block leading-none tracking-tight ${
             progress.isOverObjective ? "text-status-danger" : "text-nutrient-kcal"
           }`}
         >
           {remainingLabel}
         </strong>
-        <p className="mt-3 text-xs leading-5 text-text-muted">
+        <p className="text-text-muted mt-3 text-xs leading-5">
           {progress.isOverObjective
             ? t("calories.over_objective", { amount: remainingLabel })
             : t("calories.available", { amount: remainingLabel })}
@@ -77,8 +77,8 @@ function UnavailableCalorieSummary({ isLoading }: Pick<DailyCalorieSummaryProps,
   const message = isLoading ? t("calories.loading") : t("calories.goal_missing");
 
   return (
-    <div aria-busy={isLoading} className="grid place-items-center py-layout-section text-center">
-      <p className="text-sm text-text-muted">{message}</p>
+    <div aria-busy={isLoading} className="py-layout-section grid place-items-center text-center">
+      <p className="text-text-muted text-sm">{message}</p>
     </div>
   );
 }

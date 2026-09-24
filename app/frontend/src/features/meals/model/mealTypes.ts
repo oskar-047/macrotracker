@@ -1,10 +1,4 @@
-export const mealTypes = [
-  "breakfast",
-  "mid_morning",
-  "lunch",
-  "snack",
-  "dinner",
-] as const;
+export const mealTypes = ["breakfast", "mid_morning", "lunch", "snack", "dinner"] as const;
 
 export type MealType = (typeof mealTypes)[number];
 export const defaultMealType: MealType = mealTypes[0];

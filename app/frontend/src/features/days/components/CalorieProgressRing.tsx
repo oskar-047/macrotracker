@@ -23,11 +23,7 @@ export function CalorieProgressRing({
   const hasOverage = normalizedOverage > 0;
 
   return (
-    <div
-      aria-label={ariaLabel}
-      className="relative size-chart-calorie-ring shrink-0"
-      role="img"
-    >
+    <div aria-label={ariaLabel} className="size-chart-calorie-ring relative shrink-0" role="img">
       <svg aria-hidden="true" className="size-full -rotate-90" viewBox="0 0 120 120">
         <circle
           className="stroke-progress-track"
@@ -62,10 +58,12 @@ export function CalorieProgressRing({
       </svg>
       <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
         <div>
-          <strong className="block text-dashboard-metric leading-none tracking-tight text-text-primary">
+          <strong className="text-dashboard-metric text-text-primary block leading-none tracking-tight">
             {consumedLabel}
           </strong>
-          <span className="mt-2 block text-sm font-bold text-text-muted">/ {objectiveLabel} kcal</span>
+          <span className="text-text-muted mt-2 block text-sm font-bold">
+            / {objectiveLabel} kcal
+          </span>
         </div>
       </div>
     </div>

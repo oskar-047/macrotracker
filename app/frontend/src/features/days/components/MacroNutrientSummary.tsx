@@ -59,7 +59,10 @@ export function MacroNutrientSummary({
   return (
     <section aria-labelledby="macronutrients-title">
       <div className="flex items-end justify-between gap-4">
-        <h2 className="text-xl font-bold tracking-tight text-text-primary" id="macronutrients-title">
+        <h2
+          className="text-text-primary text-xl font-bold tracking-tight"
+          id="macronutrients-title"
+        >
           {t("macronutrients.title")}
         </h2>
       </div>
@@ -95,29 +98,29 @@ function MacroNutrientCard({
   }
 
   return (
-    <article className="border-border-subtle rounded-dashboard-panel border bg-surface-soft p-layout-card-compact">
+    <article className="border-border-subtle rounded-dashboard-panel bg-surface-soft p-layout-card-compact border">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-extrabold tracking-[0.08em] text-text-muted uppercase">
+        <p className="text-text-muted text-xs font-extrabold tracking-[0.08em] uppercase">
           {t(`macronutrients.${config.name}.label`)}
         </p>
         <span
           aria-hidden="true"
-          className={`size-icon-macro grid place-items-center rounded-dashboard-control text-xs font-black ${config.iconSurfaceClassName} ${config.iconTextClassName}`}
+          className={`size-icon-macro rounded-dashboard-control grid place-items-center text-xs font-black ${config.iconSurfaceClassName} ${config.iconTextClassName}`}
         >
           {t(`macronutrients.${config.name}.short_label`)}
         </span>
       </div>
-      <p className="mt-5 flex items-baseline gap-1 text-text-primary">
+      <p className="text-text-primary mt-5 flex items-baseline gap-1">
         <strong className="text-dashboard-macro-metric leading-none tracking-tight">
           {formatGrams(progress.consumed, language)}
         </strong>
-        <span className="text-xs font-bold text-text-muted">
+        <span className="text-text-muted text-xs font-bold">
           / {formatGrams(progress.objective, language)} g
         </span>
       </p>
       <div
         aria-label={t(`macronutrients.${config.name}.label`)}
-        className="mt-5 h-progress-macro-track overflow-hidden rounded-full bg-progress-track"
+        className="h-progress-macro-track bg-progress-track mt-5 overflow-hidden rounded-full"
         role="progressbar"
         aria-valuemax={progress.objective}
         aria-valuemin={0}
@@ -132,7 +135,7 @@ function MacroNutrientCard({
           style={{ width: `${progress.completion * 100}%` }}
         />
       </div>
-      <p className="mt-3 text-xs text-text-muted">
+      <p className="text-text-muted mt-3 text-xs">
         {progress.completion === 1
           ? t("macronutrients.objective_completed")
           : t("macronutrients.remaining", { amount: formatGrams(progress.remaining, language) })}
@@ -145,11 +148,11 @@ function UnavailableMacroCard({ config }: { config: MacroCardConfig }) {
   const { t } = useTranslation("days");
 
   return (
-    <article className="border-border-subtle rounded-dashboard-panel border bg-surface-soft p-layout-card-compact">
-      <p className="text-xs font-extrabold tracking-[0.08em] text-text-muted uppercase">
+    <article className="border-border-subtle rounded-dashboard-panel bg-surface-soft p-layout-card-compact border">
+      <p className="text-text-muted text-xs font-extrabold tracking-[0.08em] uppercase">
         {t(`macronutrients.${config.name}.label`)}
       </p>
-      <p className="mt-5 text-sm text-text-muted">{t("macronutrients.goal_missing")}</p>
+      <p className="text-text-muted mt-5 text-sm">{t("macronutrients.goal_missing")}</p>
     </article>
   );
 }
@@ -160,10 +163,10 @@ function UnavailableMacroSummary({ isLoading }: Pick<MacroNutrientSummaryProps, 
 
   return (
     <section aria-busy={isLoading} aria-labelledby="macronutrients-title">
-      <h2 className="text-xl font-bold tracking-tight text-text-primary" id="macronutrients-title">
+      <h2 className="text-text-primary text-xl font-bold tracking-tight" id="macronutrients-title">
         {t("macronutrients.title")}
       </h2>
-      <p className="mt-4 text-sm text-text-muted">{message}</p>
+      <p className="text-text-muted mt-4 text-sm">{message}</p>
     </section>
   );
 }

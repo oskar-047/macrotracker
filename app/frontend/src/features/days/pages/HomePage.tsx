@@ -25,11 +25,11 @@ export function HomePage() {
   }
 
   return (
-    <main className="grid gap-layout-section">
-      <section className="border-border-subtle rounded-dashboard-card border bg-surface-card p-layout-card">
-        <div className="flex flex-col gap-6 border-b border-border-subtle pb-layout-section lg:flex-row lg:items-start lg:justify-between">
+    <main className="gap-layout-section grid">
+      <section className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border">
+        <div className="border-border-subtle pb-layout-section flex flex-col gap-6 border-b lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <h1 className="text-dashboard-title leading-none font-bold tracking-tight text-text-primary">
+            <h1 className="text-dashboard-title text-text-primary leading-none font-bold tracking-tight">
               {t("home.summary_title")}
             </h1>
             {/* <p className="mt-3 text-sm text-text-muted">{t("home.summary_description")}</p> */}
@@ -48,7 +48,7 @@ export function HomePage() {
             objectiveKcal={sessionQuery.currentUser?.kcal_objective}
           />
         </div>
-        <div className="mt-layout-section border-t border-border-subtle pt-layout-section">
+        <div className="mt-layout-section border-border-subtle pt-layout-section border-t">
           <MacroNutrientSummary
             isLoading={summaryQuery.isLoading || sessionQuery.isLoading}
             nutrition={summaryQuery.summary?.nutrition}
