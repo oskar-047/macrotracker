@@ -23,6 +23,7 @@
   "app.name": "MacroTrack",
   "app.main_navigation": "Main navigation",
   "navigation.settings": "Settings",
+  "navigation.back_home": "Back to home",
   "footer.navigation_label": "Primary actions",
   "footer.register_meal": "Record meal",
   "footer.register_weight": "Record weight",

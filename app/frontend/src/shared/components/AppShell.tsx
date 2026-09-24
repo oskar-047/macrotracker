@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { LanguageSelect } from "@/shared/i18n/components/LanguageSelect";
@@ -11,6 +11,7 @@ const headerSelectClassName =
 
 export function AppShell() {
   const { t } = useTranslation("common");
+  const { pathname } = useLocation();
 
   return (
     <div className="bg-surface-page text-text-primary min-h-screen">
@@ -20,9 +21,20 @@ export function AppShell() {
             aria-label={t("app.main_navigation")}
             className="flex flex-wrap items-center justify-between gap-3"
           >
-            <Link className="text-text-primary text-2xl font-bold tracking-tight" to="/home">
-              {t("app.name")}
-            </Link>
+            <div className="flex items-center gap-3">
+              {pathname !== "/home" ? (
+                <Link
+                  aria-label={t("navigation.back_home")}
+                  className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary grid cursor-pointer place-items-center border transition hover:scale-[1.04] hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2"
+                  to="/home"
+                >
+                  <ArrowLeftIcon />
+                </Link>
+              ) : null}
+              <Link className="text-text-primary text-2xl font-bold tracking-tight" to="/home">
+                {t("app.name")}
+              </Link>
+            </div>
             <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
               <LanguageSelect labelClassName="sr-only" selectClassName={headerSelectClassName} />
               <ThemeSelect labelClassName="sr-only" selectClassName={headerSelectClassName} />
@@ -42,6 +54,20 @@ export function AppShell() {
         <AppFooter />
       </div>
     </div>
+  );
+}
+
+function ArrowLeftIcon() {
+  return (
+    <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+      <path
+        d="m15 18-6-6 6-6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
   );
 }
 

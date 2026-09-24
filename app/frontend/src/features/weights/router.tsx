@@ -1,14 +1,12 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { WeightCreatePage } from "./pages/WeightCreatePage";
-import { WeightHistoryPage } from "./pages/WeightHistoryPage";
+import { WeightPage } from "./pages/WeightPage";
 
 export function WeightsRouter() {
   return (
     <Routes>
-      <Route element={<Navigate replace to="history" />} index />
-      <Route element={<WeightHistoryPage />} path="history" />
-      <Route element={<WeightCreatePage />} path="new" />
+      <Route element={<WeightPage />} index />
+      <Route element={<Navigate replace to="/weight" />} path="new" />
     </Routes>
   );
 }

@@ -26,6 +26,7 @@
   --color-chart-grid: var(--chart-grid);
   --color-chart-axis: var(--chart-axis);
   --color-status-danger: var(--status-danger);
+  --color-status-success: var(--status-success);
 }
 
 :root,
@@ -60,6 +61,7 @@
   --chart-grid: #e4e9ee;
   --chart-axis: #7a8794;
   --status-danger: #f05252;
+  --status-success: #18875b;
 }
 
 [data-theme="dark"] {
@@ -93,4 +95,5 @@
   --chart-grid: #2d3844;
   --chart-axis: #9aa8b7;
   --status-danger: #ff6570;
+  --status-success: #40c98a;
 }

@@ -25,7 +25,7 @@ export function AppFooter() {
           <PlusIcon />
           <span>{t("footer.register_meal")}</span>
         </NavLink>
-        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/weight/new">
+        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/weight">
           <ScaleIcon />
           <span>{t("footer.register_weight")}</span>
         </NavLink>

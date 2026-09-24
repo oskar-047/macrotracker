@@ -1,0 +1,13 @@
+{
+  "page.title": "Peso",
+  "page.description": "Registra tu peso y mantén actualizada tu evolución.",
+  "tracker.title": "Registrar peso",
+  "tracker.description": "Añade tu peso para una fecha concreta. Registrar la misma fecha actualiza su valor.",
+  "form.date_label": "Fecha",
+  "form.weight_label": "Peso",
+  "form.weight_unit": "kg",
+  "form.weight_placeholder": "70,0",
+  "form.submit": "Guardar peso",
+  "form.submitting": "Guardando…",
+  "feedback.saved": "Peso guardado correctamente."
+}

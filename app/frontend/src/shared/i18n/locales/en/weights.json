@@ -1,0 +1,13 @@
+{
+  "page.title": "Weight",
+  "page.description": "Record your weight and keep your progress up to date.",
+  "tracker.title": "Record weight",
+  "tracker.description": "Add your weight for a specific date. Recording the same date updates its value.",
+  "form.date_label": "Date",
+  "form.weight_label": "Weight",
+  "form.weight_unit": "kg",
+  "form.weight_placeholder": "70.0",
+  "form.submit": "Save weight",
+  "form.submitting": "Saving…",
+  "feedback.saved": "Weight saved successfully."
+}
