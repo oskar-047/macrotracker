@@ -49,11 +49,11 @@ export function FoodForm({
   }
 
   return (
-    <form className="grid gap-layout-section" onSubmit={handleSubmit}>
-      <label className="grid gap-2 text-sm font-bold text-text-primary">
+    <form className="gap-layout-section grid" onSubmit={handleSubmit}>
+      <label className="text-text-primary grid gap-2 text-sm font-bold">
         {t("form.name_label")}
         <input
-          className="h-control-icon rounded-dashboard-control border border-border-subtle bg-surface-card px-3 font-normal text-text-primary outline-none transition focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
           placeholder={t("form.name_placeholder")}
           required
           value={values.name}
@@ -62,11 +62,11 @@ export function FoodForm({
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         {nutritionFields.map(({ field, max, unit }) => (
-          <label className="grid gap-2 text-sm font-bold text-text-primary" key={field}>
+          <label className="text-text-primary grid gap-2 text-sm font-bold" key={field}>
             {t(`form.${field}_label`)}
-            <div className="flex h-control-icon items-center rounded-dashboard-control border border-border-subtle bg-surface-card transition focus-within:border-accent focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+            <div className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
               <input
-                className="min-w-0 flex-1 bg-transparent px-3 font-normal text-text-primary outline-none"
+                className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none"
                 inputMode="decimal"
                 max={max}
                 min="0"
@@ -78,13 +78,13 @@ export function FoodForm({
                   setValues((current) => ({ ...current, [field]: event.target.value }))
                 }
               />
-              <span className="pr-3 font-bold text-text-muted">{unit}</span>
+              <span className="text-text-muted pr-3 font-bold">{unit}</span>
             </div>
           </label>
         ))}
       </div>
       <button
-        className="h-control-icon cursor-pointer rounded-dashboard-control bg-accent px-5 text-sm font-bold text-text-inverse transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+        className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         disabled={isSubmitting}
         type="submit"
       >

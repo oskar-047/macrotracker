@@ -22,26 +22,26 @@ export function WeightPage() {
 
   return (
     <main>
-      <section className="border-border-subtle rounded-dashboard-card border bg-surface-card p-layout-card">
-        <header className="border-b border-border-subtle pb-layout-section">
-          <h1 className="text-dashboard-title leading-none font-bold tracking-tight text-text-primary">
+      <section className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border">
+        <header className="border-border-subtle pb-layout-section border-b">
+          <h1 className="text-dashboard-title text-text-primary leading-none font-bold tracking-tight">
             {t("page.title")}
           </h1>
-          <p className="mt-3 text-sm leading-6 text-text-muted">{t("page.description")}</p>
+          <p className="text-text-muted mt-3 text-sm leading-6">{t("page.description")}</p>
         </header>
         <section aria-labelledby="weight-tracker-title" className="pt-layout-section">
-          <div className="mx-auto max-w-2xl rounded-dashboard-panel border border-border-subtle bg-surface-soft p-layout-card-compact">
+          <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact mx-auto max-w-2xl border">
             <h2
-              className="text-xl font-bold tracking-tight text-text-primary"
+              className="text-text-primary text-xl font-bold tracking-tight"
               id="weight-tracker-title"
             >
               {t("tracker.title")}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-text-muted">{t("tracker.description")}</p>
+            <p className="text-text-muted mt-2 text-sm leading-6">{t("tracker.description")}</p>
             <div className="mt-layout-section">
               <ApiErrorMessage error={mutation.error} />
               {isSaved ? (
-                <p className="mb-4 text-sm font-bold text-status-success" role="status">
+                <p className="text-status-success mb-4 text-sm font-bold" role="status">
                   {t("feedback.saved")}
                 </p>
               ) : null}

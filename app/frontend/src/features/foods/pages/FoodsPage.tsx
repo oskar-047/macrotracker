@@ -21,24 +21,24 @@ export function FoodsPage() {
 
   return (
     <main>
-      <section className="rounded-dashboard-card border border-border-subtle bg-surface-card p-layout-card">
-        <header className="border-b border-border-subtle pb-layout-section">
-          <h1 className="text-dashboard-title leading-none font-bold tracking-tight text-text-primary">
+      <section className="rounded-dashboard-card border-border-subtle bg-surface-card p-layout-card border">
+        <header className="border-border-subtle pb-layout-section border-b">
+          <h1 className="text-dashboard-title text-text-primary leading-none font-bold tracking-tight">
             {t("page.title")}
           </h1>
-          <p className="mt-3 text-sm leading-6 text-text-muted">{t("page.description")}</p>
+          <p className="text-text-muted mt-3 text-sm leading-6">{t("page.description")}</p>
         </header>
         <section aria-labelledby="food-create-title" className="pt-layout-section">
-          <div className="rounded-dashboard-panel border border-border-subtle bg-surface-soft p-layout-card-compact">
+          <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border">
             <button
               aria-controls="food-create-form"
               aria-expanded={isCreateFormOpen}
-              className="group flex w-full cursor-pointer items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="group focus-visible:outline-accent flex w-full cursor-pointer items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
               onClick={() => setIsCreateFormOpen((isOpen) => !isOpen)}
               type="button"
             >
               <span
-                className="block text-xl font-bold tracking-tight text-text-primary"
+                className="text-text-primary block text-xl font-bold tracking-tight"
                 id="food-create-title"
               >
                 {t("create.title")}
@@ -54,11 +54,11 @@ export function FoodsPage() {
               id="food-create-form"
             >
               <div className="min-h-0">
-                <div className="border-t border-border-subtle pt-4">
-                  <p className="mb-4 text-sm text-text-muted">{t("form.nutrition_description")}</p>
+                <div className="border-border-subtle border-t pt-4">
+                  <p className="text-text-muted mb-4 text-sm">{t("form.nutrition_description")}</p>
                   <ApiErrorMessage error={mutation.error} />
                   {isSaved ? (
-                    <p className="mb-4 text-sm font-bold text-status-success" role="status">
+                    <p className="text-status-success mb-4 text-sm font-bold" role="status">
                       {t("feedback.saved")}
                     </p>
                   ) : null}
@@ -82,7 +82,7 @@ function ChevronIcon({ isOpen }: { isOpen: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      className={`size-5 shrink-0 text-text-muted transition-transform duration-200 ${
+      className={`text-text-muted size-5 shrink-0 transition-transform duration-200 ${
         isOpen ? "rotate-90" : "rotate-0"
       }`}
       fill="none"

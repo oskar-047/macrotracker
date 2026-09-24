@@ -14,9 +14,8 @@ type WeightStatsSource = {
 const MAX_PAGE_SIZE = 100;
 
 export function useWeightStats(fromDate: string, toDate: string) {
-  const { data, error, isLoading } = useSWR(
-    weightsKeys.statistics(fromDate, toDate),
-    () => getWeightStatsSource(fromDate, toDate),
+  const { data, error, isLoading } = useSWR(weightsKeys.statistics(fromDate, toDate), () =>
+    getWeightStatsSource(fromDate, toDate),
   );
 
   return {
@@ -27,10 +26,7 @@ export function useWeightStats(fromDate: string, toDate: string) {
   };
 }
 
-async function getWeightStatsSource(
-  fromDate: string,
-  toDate: string,
-): Promise<WeightStatsSource> {
+async function getWeightStatsSource(fromDate: string, toDate: string): Promise<WeightStatsSource> {
   const [weights, previousResponse] = await Promise.all([
     getAllWeightsInRange(fromDate, toDate),
     getWeights({

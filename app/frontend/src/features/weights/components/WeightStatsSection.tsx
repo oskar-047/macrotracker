@@ -41,10 +41,7 @@ export function WeightStatsSection() {
   const [rangeSelection, setRangeSelection] = useState<RangeSelection>("30");
   const [customDays, setCustomDays] = useState("30");
   const [showKcal, setShowKcal] = useState(false);
-  const debouncedCustomDays = useDebouncedValue(
-    customDays,
-    CUSTOM_DAYS_DEBOUNCE_MILLISECONDS,
-  );
+  const debouncedCustomDays = useDebouncedValue(customDays, CUSTOM_DAYS_DEBOUNCE_MILLISECONDS);
   const language = i18n.resolvedLanguage ?? i18n.language;
   const rangeDays = getRangeDays(rangeSelection, debouncedCustomDays);
   const toDate = getLocalDateString();
@@ -82,22 +79,22 @@ export function WeightStatsSection() {
   return (
     <section
       aria-labelledby="weight-statistics-title"
-      className="mt-layout-section border-t border-border-subtle pt-layout-section"
+      className="mt-layout-section border-border-subtle pt-layout-section border-t"
     >
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <h2
-            className="text-xl font-bold tracking-tight text-text-primary"
+            className="text-text-primary text-xl font-bold tracking-tight"
             id="weight-statistics-title"
           >
             {t("statistics.title")}
           </h2>
         </div>
         <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-end md:w-auto">
-          <label className="grid w-full gap-2 text-xs font-bold text-text-muted sm:w-auto">
+          <label className="text-text-muted grid w-full gap-2 text-xs font-bold sm:w-auto">
             {t("statistics.range_label")}
             <select
-              className="h-control-icon w-full cursor-pointer rounded-dashboard-control border border-border-subtle bg-surface-soft px-3 text-sm text-text-primary outline-none transition focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-w-36"
+              className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full cursor-pointer border px-3 text-sm transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-w-36"
               onChange={(event) => setRangeSelection(event.target.value as RangeSelection)}
               value={rangeSelection}
             >
@@ -111,10 +108,10 @@ export function WeightStatsSection() {
             </select>
           </label>
           {rangeSelection === "custom" ? (
-            <label className="grid w-full gap-2 text-xs font-bold text-text-muted sm:w-auto">
+            <label className="text-text-muted grid w-full gap-2 text-xs font-bold sm:w-auto">
               {t("statistics.custom_days_label")}
               <input
-                className="h-control-icon w-full rounded-dashboard-control border border-border-subtle bg-surface-soft px-3 text-sm font-normal text-text-primary outline-none transition focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-28"
+                className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full border px-3 text-sm font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-28"
                 max={MAX_CUSTOM_DAYS}
                 min={MIN_CUSTOM_DAYS}
                 onChange={(event) => setCustomDays(event.target.value)}
@@ -128,9 +125,9 @@ export function WeightStatsSection() {
 
       <ApiErrorMessage error={weightStatsQuery.error ?? daySummariesQuery.error} />
 
-      <div className="mt-layout-section min-w-0 rounded-dashboard-panel border border-border-subtle bg-surface-soft p-layout-card-dense sm:p-layout-card-compact">
+      <div className="mt-layout-section rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-dense sm:p-layout-card-compact min-w-0 border">
         {weightStatsQuery.isLoading || daySummariesQuery.isLoading ? (
-          <div className="grid h-chart-weight place-items-center text-sm text-text-muted">
+          <div className="h-chart-weight text-text-muted grid place-items-center text-sm">
             {t("statistics.loading")}
           </div>
         ) : hasWeightData ? (
@@ -237,7 +234,7 @@ export function WeightStatsSection() {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="grid h-chart-weight place-items-center text-center text-sm text-text-muted">
+          <div className="h-chart-weight text-text-muted grid place-items-center text-center text-sm">
             {t("statistics.empty")}
           </div>
         )}
@@ -245,7 +242,7 @@ export function WeightStatsSection() {
 
       <button
         aria-pressed={showKcal}
-        className={`mt-4 h-control-icon w-full cursor-pointer rounded-dashboard-control border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto ${
+        className={`h-control-icon rounded-dashboard-control focus-visible:outline-accent mt-4 w-full cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto ${
           showKcal
             ? "border-accent bg-accent text-text-inverse"
             : "border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft"
@@ -321,9 +318,7 @@ function formatChartDate(date: string, language: string, compact: boolean): stri
   return new Intl.DateTimeFormat(language, {
     day: "2-digit",
     month: compact ? "2-digit" : "short",
-  }).format(
-    new Date(`${date}T12:00:00`),
-  );
+  }).format(new Date(`${date}T12:00:00`));
 }
 
 function formatWeightTick(weight: number, language: string, includeUnit: boolean): string {

@@ -25,7 +25,7 @@ export function AppShell() {
               {pathname !== "/home" ? (
                 <Link
                   aria-label={t("navigation.back_home")}
-                  className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary grid cursor-pointer place-items-center border transition hover:scale-[1.04] hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary hover:bg-surface-soft grid cursor-pointer place-items-center border transition hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2"
                   to="/home"
                 >
                   <ArrowLeftIcon />
