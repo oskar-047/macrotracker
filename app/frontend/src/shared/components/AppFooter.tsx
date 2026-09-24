@@ -33,7 +33,9 @@ export function AppFooter() {
         </NavLink>
         <button className={unavailableActionClassName} disabled type="button">
           <StatisticsIcon />
-          <span>{t("footer.statistics")}</span>
+          <span>
+            {t("footer.statistics")} <span className="text-xs font-normal">({t("footer.not_available")})</span>
+          </span>
         </button>
       </nav>
       <p className="text-text-muted pointer-events-none fixed bottom-1 left-2 text-xs leading-none opacity-70">

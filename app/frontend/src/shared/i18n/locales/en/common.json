@@ -28,6 +28,7 @@
   "footer.register_meal": "Record meal",
   "footer.register_weight": "Record weight",
   "footer.statistics": "Statistics",
+  "footer.not_available": "not available",
   "footer.made_by": "Made by {{name}}",
   "pagination.previous": "Previous",
   "pagination.next": "Next",

@@ -28,6 +28,7 @@
   "footer.register_meal": "Registrar comida",
   "footer.register_weight": "Registrar peso",
   "footer.statistics": "Estadísticas",
+  "footer.not_available": "no disponible",
   "footer.made_by": "Creado por {{name}}",
   "pagination.previous": "Anterior",
   "pagination.next": "Siguiente",
