@@ -6,7 +6,6 @@ import { AuthPage } from "@/features/auth/pages/AuthPage";
 import { SessionExpiredPage } from "@/features/auth/pages/SessionExpiredPage";
 import { HomePage } from "@/features/days/pages/HomePage";
 import { FoodsRouter } from "@/features/foods/router";
-import { MealsRouter } from "@/features/meals/router";
 import { SettingsPage } from "@/features/settings/pages/SettingsPage";
 import { WeightsRouter } from "@/features/weights/router";
 import { AppShell } from "@/shared/components/AppShell";
@@ -22,7 +21,6 @@ export function AppRouter() {
           <Route element={<Navigate replace to="/home" />} path="/" />
           <Route element={<HomePage />} path="/home" />
           <Route element={<FoodsRouter />} path="/foods/*" />
-          <Route element={<MealsRouter />} path="/meals/*" />
           <Route element={<WeightsRouter />} path="/weight/*" />
           <Route element={<SettingsPage />} path="/settings" />
         </Route>

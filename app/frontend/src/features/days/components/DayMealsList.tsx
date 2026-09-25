@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { getMealTypeTranslationKey } from "@/features/meals/model/mealTypes";
@@ -28,9 +27,6 @@ export function DayMealsList({ meals }: DayMealsListProps) {
             {formatNutritionValue(meal.nutrition.protein)} g protein ·{" "}
             {formatNutritionValue(meal.nutrition.carbs)} g carbs ·{" "}
             {formatNutritionValue(meal.nutrition.fat)} g fat
-          </div>
-          <div>
-            <Link to={`/meals/${meal.id}/edit`}>Edit meal</Link>
           </div>
         </li>
       ))}

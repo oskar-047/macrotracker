@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
@@ -17,7 +16,7 @@ type DailyMealsSummaryProps = {
 };
 
 export function DailyMealsSummary({ meals, isLoading }: DailyMealsSummaryProps) {
-  const { t } = useTranslation(["days", "common"]);
+  const { t } = useTranslation("days");
   const deleteMutation = useDeleteMeal();
   const mealSections = mealTypes
     .map((mealType) => ({
@@ -90,7 +89,7 @@ type MealCardProps = {
 };
 
 function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
-  const { i18n, t } = useTranslation(["days", "common"]);
+  const { i18n, t } = useTranslation("days");
   const language = i18n.resolvedLanguage ?? i18n.language;
 
   return (
@@ -106,12 +105,6 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
           </div>
         </div>
         <div className="flex shrink-0 gap-2">
-          <Link
-            className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2"
-            to={`/meals/${meal.id}/edit`}
-          >
-            {t("actions.edit", { ns: "common" })}
-          </Link>
           <button
             className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-status-danger hover:text-text-inverse cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isDeleting}
