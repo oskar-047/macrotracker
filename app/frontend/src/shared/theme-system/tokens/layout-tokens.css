@@ -10,6 +10,13 @@
   --spacing-layout-summary: var(--size-layout-summary);
   --spacing-control-date: var(--size-control-date);
   --spacing-control-icon: var(--size-control-icon);
+  --spacing-auth-google-button: var(--size-auth-google-button);
+  --spacing-auth-google-button-inline: var(--size-auth-google-button-inline);
+  --spacing-auth-google-icon: var(--size-auth-google-icon);
+  --spacing-auth-google-icon-gap: var(--size-auth-google-icon-gap);
+  --spacing-auth-title-description: var(--size-auth-title-description);
+  --spacing-auth-description-button: var(--size-auth-description-button);
+  --container-auth-google-button: var(--size-auth-google-button-max-width);
   --spacing-chart-calorie-ring: var(--size-chart-calorie-ring);
   --spacing-chart-weight: var(--size-chart-weight);
   --spacing-icon-macro: var(--size-icon-macro);
@@ -17,7 +24,12 @@
   --radius-dashboard-card: var(--radius-dashboard-card);
   --radius-dashboard-control: var(--radius-dashboard-control);
   --radius-dashboard-panel: var(--radius-dashboard-panel);
+  --radius-auth-google-button: var(--radius-auth-google-button);
+  --font-auth-google-button: var(--font-family-auth-google-button);
   --text-dashboard-title: var(--font-size-dashboard-title);
+  --text-auth-title: var(--font-size-auth-title);
+  --text-auth-description: var(--font-size-auth-description);
+  --text-auth-google-button: var(--font-size-auth-google-button);
   --text-dashboard-metric: var(--font-size-dashboard-metric);
   --text-dashboard-macro-metric: var(--font-size-dashboard-macro-metric);
 }
@@ -34,6 +46,13 @@
   --size-layout-summary: 1.5rem;
   --size-control-date: 2.5rem;
   --size-control-icon: 2.75rem;
+  --size-auth-google-button: 2.5rem;
+  --size-auth-google-button-inline: 0.8625rem;
+  --size-auth-google-button-max-width: 28.75rem;
+  --size-auth-google-icon: 1.4375rem;
+  --size-auth-google-icon-gap: 0.71875rem;
+  --size-auth-title-description: 1.15rem;
+  --size-auth-description-button: 1.725rem;
   --size-chart-calorie-ring: 11.25rem;
   --size-chart-weight: 18rem;
   --size-icon-macro: 2.375rem;
@@ -41,6 +60,11 @@
   --radius-dashboard-card: 1.375rem;
   --radius-dashboard-control: 0.875rem;
   --radius-dashboard-panel: 1.375rem;
+  --radius-auth-google-button: 1.4375rem;
+  --font-family-auth-google-button: Roboto, Arial, sans-serif;
+  --font-size-auth-title: 2.3rem;
+  --font-size-auth-description: 1.15rem;
+  --font-size-auth-google-button: 1.00625rem;
   --font-size-dashboard-title: 2rem;
   --font-size-dashboard-metric: 2.25rem;
   --font-size-dashboard-macro-metric: 1.8125rem;
@@ -58,7 +82,18 @@
     --size-layout-summary: 1.75rem;
     --size-chart-calorie-ring: 13.125rem;
     --size-chart-weight: 22rem;
+    --size-auth-google-button: 3rem;
+    --size-auth-google-button-inline: 0.9rem;
+    --size-auth-google-button-max-width: 30rem;
+    --size-auth-google-icon: 1.5rem;
+    --size-auth-google-icon-gap: 0.75rem;
+    --size-auth-title-description: 1.2rem;
+    --size-auth-description-button: 2.1rem;
     --radius-dashboard-card: 1.75rem;
+    --radius-auth-google-button: 1.5rem;
+    --font-size-auth-title: 3rem;
+    --font-size-auth-description: 1.2rem;
+    --font-size-auth-google-button: 1.05rem;
     --font-size-dashboard-title: 2.5rem;
     --font-size-dashboard-metric: 2.625rem;
   }

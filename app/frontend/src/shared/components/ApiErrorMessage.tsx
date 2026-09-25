@@ -17,7 +17,7 @@ export function ApiErrorMessage({ error }: ApiErrorMessageProps) {
   });
 
   return (
-    <p className="text-sm text-red-700" role="alert">
+    <p className="text-status-danger text-sm" role="alert">
       {message}
     </p>
   );

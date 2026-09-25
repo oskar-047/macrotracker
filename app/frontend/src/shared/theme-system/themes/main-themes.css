@@ -6,6 +6,9 @@
   --color-surface-floating: var(--surface-floating);
   --color-surface-navigation-active: var(--surface-navigation-active);
   --color-surface-navigation-active-hover: var(--surface-navigation-active-hover);
+  --color-surface-auth-google: var(--surface-auth-google);
+  --color-surface-auth-google-disabled: var(--surface-auth-google-disabled);
+  --color-surface-auth-google-state: var(--surface-auth-google-state);
   --color-surface-kcal-subtle: var(--surface-kcal-subtle);
   --color-surface-protein-subtle: var(--surface-protein-subtle);
   --color-surface-carbs-subtle: var(--surface-carbs-subtle);
@@ -14,9 +17,12 @@
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
   --color-text-navigation-active: var(--text-navigation-active);
+  --color-text-auth-google: var(--text-auth-google);
   --color-border-subtle: var(--border-subtle);
   --color-border-raised: var(--border-raised);
   --color-border-kcal-subtle: var(--border-kcal-subtle);
+  --color-border-auth-google: var(--border-auth-google);
+  --color-border-auth-google-disabled: var(--border-auth-google-disabled);
   --color-accent: var(--accent);
   --color-nutrient-kcal: var(--nutrient-kcal);
   --color-nutrient-protein: var(--nutrient-protein);
@@ -40,6 +46,9 @@
   --surface-floating: rgb(255 255 255 / 94%);
   --surface-navigation-active: #17202a;
   --surface-navigation-active-hover: #24313e;
+  --surface-auth-google: #ffffff;
+  --surface-auth-google-disabled: #ffffff61;
+  --surface-auth-google-state: #303030;
   --surface-kcal-subtle: #f4f7ff;
   --surface-protein-subtle: #e7f8f0;
   --surface-carbs-subtle: #fff5df;
@@ -49,10 +58,13 @@
   --text-muted: #7a8794;
   --text-inverse: #ffffff;
   --text-navigation-active: #ffffff;
+  --text-auth-google: #1f1f1f;
 
   --border-subtle: #e4e9ee;
   --border-raised: #dbe3eb;
   --border-kcal-subtle: #e3e9ff;
+  --border-auth-google: #747775;
+  --border-auth-google-disabled: #1f1f1f1f;
 
   --accent: #4f7cff;
   --nutrient-kcal: #4f7cff;
@@ -76,6 +88,9 @@
   --surface-floating: rgb(24 31 39 / 94%);
   --surface-navigation-active: #2c3a49;
   --surface-navigation-active-hover: #35475a;
+  --surface-auth-google: #131314;
+  --surface-auth-google-disabled: #13131461;
+  --surface-auth-google-state: #ffffff;
   --surface-kcal-subtle: #1c2944;
   --surface-protein-subtle: #17382d;
   --surface-carbs-subtle: #3b2e17;
@@ -85,10 +100,13 @@
   --text-muted: #9aa8b7;
   --text-inverse: #11161c;
   --text-navigation-active: #f4f7fb;
+  --text-auth-google: #e3e3e3;
 
   --border-subtle: #2d3844;
   --border-raised: #3a4858;
   --border-kcal-subtle: #304369;
+  --border-auth-google: #8e918f;
+  --border-auth-google-disabled: #8e918f1f;
 
   --accent: #6d91ff;
   --nutrient-kcal: #6d91ff;
