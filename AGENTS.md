@@ -1,0 +1,29 @@
+# Repository Guidelines
+
+## Project Structure
+
+This repository contains a full-stack nutrition tracker. The FastAPI backend lives in `app/backend/`; its application code is under `src/`, database migrations under `alembic/`, and unit and integration tests under `tests/`. The React and TypeScript frontend is in `app/frontend/src/`, organized into `app/`, feature folders, and shared components, with tests under `src/test/` and alongside features. Docker Compose files and the `Makefile` define local environments. General and component-specific documentation lives in `docs/`.
+
+## Build, Test, and Development
+
+- `make dev` starts the development Compose stack; `make dev-build` rebuilds images first.
+- `make test` runs the Compose test stack, including the backend test service.
+- `make check` runs Ruff and Black checks on the backend.
+- From `app/frontend/`, run `npm run dev` for Vite, `npm run build` for a TypeScript check and production build, `npm test` for Vitest, or `npm run lint` for ESLint.
+- Create and apply database migrations with `make alembic-dev-autogenerate MSG="describe change"` and `make alembic-dev-upgrade-head`.
+
+## Coding Style
+
+Use four spaces for Python indentation. Ruff targets Python 3.13 with an 88-character line length; Black is the formatter. Follow the existing TypeScript and React patterns, use ESLint, and keep frontend code within the relevant feature or shared folder. Use descriptive `snake_case` names for Python modules and tests (`test_*.py`); React components use `PascalCase` and hooks use the `use*` pattern.
+
+## Testing
+
+Backend tests use pytest, configured by `app/backend/pytest.ini`; integration tests require the PostgreSQL test environment. Frontend tests use Vitest and the Testing Library; follow [`docs/frontend/react-testing-library-selectors.md`](docs/frontend/react-testing-library-selectors.md) when choosing selectors. Unless the request explicitly says otherwise, the agent must neither add tests for a feature or change nor execute tests. When the request mentions tests, follow its instructions to add tests, execute them, or do both, as specified.
+
+## Git
+
+Use Conventional Commits for commit messages. Follow the format, allowed types, scopes, and examples in [`docs/general/conventional-commits.md`](docs/general/conventional-commits.md). For example: `feat(frontend): add food list`.
+
+## Configuration and Secrets
+
+Keep credentials and local environment values out of commits. Use the repository's environment configuration patterns and provide safe example values in documentation when configuration changes are needed.
