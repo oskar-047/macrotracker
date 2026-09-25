@@ -34,7 +34,8 @@ export function AppFooter() {
         <button className={unavailableActionClassName} disabled type="button">
           <StatisticsIcon />
           <span>
-            {t("footer.statistics")} <span className="text-xs font-normal">({t("footer.not_available")})</span>
+            {t("footer.statistics")}{" "}
+            <span className="text-xs font-normal">({t("footer.not_available")})</span>
           </span>
         </button>
       </nav>

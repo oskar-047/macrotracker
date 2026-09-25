@@ -35,16 +35,16 @@ export function AccountSettingsForm({
   }
 
   return (
-    <form className="grid gap-layout-section" onSubmit={handleSubmit}>
+    <form className="gap-layout-section grid" onSubmit={handleSubmit}>
       <label className="text-text-primary grid gap-2 text-sm font-bold">
         {t("profile.form.name_label")}
-          <input
-            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
-            required
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-        </label>
+        <input
+          className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+          required
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
+      </label>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <ObjectiveInput
           label={t("profile.form.kcal_label")}

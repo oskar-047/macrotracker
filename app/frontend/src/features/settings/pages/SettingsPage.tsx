@@ -16,7 +16,11 @@ import type { CurrentUserUpdateApiRequest } from "../api/settings.types";
 export function SettingsPage() {
   const { t } = useTranslation("settings");
   const navigate = useNavigate();
-  const { currentUser, error: currentUserError, isLoading: isCurrentUserLoading } = useCurrentSession();
+  const {
+    currentUser,
+    error: currentUserError,
+    isLoading: isCurrentUserLoading,
+  } = useCurrentSession();
   const accountsQuery = useOAuthAccounts();
   const patchMutation = usePatchCurrentUser();
   const deleteAccountMutation = useDeleteOAuthAccount();
@@ -62,7 +66,10 @@ export function SettingsPage() {
 
         <section aria-labelledby="settings-profile-title" className="pt-layout-section">
           <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border">
-            <h2 className="text-text-primary text-xl font-bold tracking-tight" id="settings-profile-title">
+            <h2
+              className="text-text-primary text-xl font-bold tracking-tight"
+              id="settings-profile-title"
+            >
               {t("profile.title")}
             </h2>
             <div className="mt-layout-section">
@@ -86,7 +93,7 @@ export function SettingsPage() {
           </div>
         </section>
 
-        <div className="mt-layout-section border-border-subtle grid gap-layout-section border-t pt-layout-section lg:grid-cols-2">
+        <div className="mt-layout-section border-border-subtle gap-layout-section pt-layout-section grid border-t lg:grid-cols-2">
           <section className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border">
             <h2 className="text-text-primary text-xl font-bold tracking-tight">
               {t("accounts.title")}
@@ -99,7 +106,7 @@ export function SettingsPage() {
               <ul className="mt-4 grid gap-3">
                 {accountsQuery.oauthAccounts.map((account) => (
                   <li
-                    className="rounded-dashboard-control border-border-raised bg-surface-raised flex flex-col gap-3 border p-layout-card-dense sm:flex-row sm:items-center sm:justify-between"
+                    className="rounded-dashboard-control border-border-raised bg-surface-raised p-layout-card-dense flex flex-col gap-3 border sm:flex-row sm:items-center sm:justify-between"
                     key={account.id}
                   >
                     <div className="min-w-0">
@@ -121,7 +128,9 @@ export function SettingsPage() {
           </section>
 
           <section className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border">
-            <h2 className="text-text-primary text-xl font-bold tracking-tight">{t("sessions.title")}</h2>
+            <h2 className="text-text-primary text-xl font-bold tracking-tight">
+              {t("sessions.title")}
+            </h2>
             <div className="mt-layout-section grid gap-3">
               <button
                 className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-raised focus-visible:outline-accent cursor-pointer border px-5 text-sm font-bold transition hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"

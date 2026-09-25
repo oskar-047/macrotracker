@@ -37,7 +37,7 @@ export function FoodList({ onEdit }: FoodListProps) {
     <section
       aria-busy={isLoading}
       aria-labelledby="food-list-title"
-      className="mt-layout-section border-border-subtle border-t pt-layout-section"
+      className="mt-layout-section border-border-subtle pt-layout-section border-t"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="text-text-primary text-xl font-bold tracking-tight" id="food-list-title">
@@ -121,13 +121,13 @@ function FoodCard({ food, isDeleting, onDelete, onEdit }: FoodCardProps) {
         <button
           aria-controls={trackerId}
           aria-expanded={isMealTrackerOpen}
-          className="focus-visible:outline-accent absolute inset-0 cursor-pointer rounded-dashboard-control focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="focus-visible:outline-accent rounded-dashboard-control absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
           onClick={() => setIsMealTrackerOpen((isOpen) => !isOpen)}
           type="button"
         >
           <span className="sr-only">{t("list.track_food", { name: food.name })}</span>
         </button>
-        <div className="pointer-events-none relative flex flex-col gap-3 p-layout-card-dense sm:flex-row sm:items-center sm:justify-between">
+        <div className="p-layout-card-dense pointer-events-none relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <h3 className="text-text-primary font-bold">{food.name}</h3>
             <FoodNutrition food={food} language={language} />
@@ -206,7 +206,7 @@ function FoodMealTracker({ foodId }: { foodId: number }) {
 
   return (
     <form
-      className="border-border-subtle grid gap-4 border-t px-layout-card-dense pt-4 pb-layout-card-dense"
+      className="border-border-subtle px-layout-card-dense pb-layout-card-dense grid gap-4 border-t pt-4"
       onSubmit={handleSubmit}
     >
       <p className="text-text-primary text-sm font-bold">{t("tracker.title")}</p>
