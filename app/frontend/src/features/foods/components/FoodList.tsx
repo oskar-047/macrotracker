@@ -174,7 +174,8 @@ function FoodNutrition({ food, language }: { food: FoodApiResponse; language: st
         <div className="flex items-baseline gap-1" key={field}>
           <dt>{t(`list.${field}`)}:</dt>
           <dd className="text-text-primary font-bold">
-            {formatNumber(Number(food[field]), language)} {unit}
+            {formatNumber(Number(food[field]), language)}{" "}
+            <span translate="no">{unit}</span>
           </dd>
         </div>
       ))}
@@ -235,7 +236,9 @@ function FoodMealTracker({ foodId }: { foodId: number }) {
               value={quantity}
               onChange={(event) => setQuantity(event.target.value)}
             />
-            <span className="text-text-muted pr-3 font-bold">g</span>
+            <span className="text-text-muted pr-3 font-bold" translate="no">
+              g
+            </span>
           </div>
         </label>
         <label className="text-text-primary grid gap-2 text-sm font-bold">

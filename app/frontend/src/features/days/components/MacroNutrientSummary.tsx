@@ -115,7 +115,7 @@ function MacroNutrientCard({
           {formatGrams(progress.consumed, language)}
         </strong>
         <span className="text-text-muted text-xs font-bold">
-          / {formatGrams(progress.objective, language)} g
+          / {formatGrams(progress.objective, language)} <span translate="no">g</span>
         </span>
       </p>
       <div

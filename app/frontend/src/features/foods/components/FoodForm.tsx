@@ -80,7 +80,9 @@ export function FoodForm({
                   setValues((current) => ({ ...current, [field]: event.target.value }))
                 }
               />
-              <span className="text-text-muted pr-3 font-bold">{unit}</span>
+              <span className="text-text-muted pr-3 font-bold" translate="no">
+                {unit}
+              </span>
             </div>
           </label>
         ))}

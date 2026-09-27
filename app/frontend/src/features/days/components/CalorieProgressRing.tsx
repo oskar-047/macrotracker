@@ -62,7 +62,7 @@ export function CalorieProgressRing({
             {consumedLabel}
           </strong>
           <span className="text-text-muted mt-2 block text-sm font-bold">
-            / {objectiveLabel} kcal
+            / {objectiveLabel} <span translate="no">kcal</span>
           </span>
         </div>
       </div>

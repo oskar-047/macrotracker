@@ -34,6 +34,10 @@ const resources = {
   },
 } as const;
 
+i18n.on("languageChanged", (language) => {
+  document.documentElement.lang = language;
+});
+
 void i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -54,6 +58,9 @@ void i18n
     interpolation: {
       escapeValue: false,
     },
+  })
+  .then(() => {
+    document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language;
   });
 
 export { i18n };

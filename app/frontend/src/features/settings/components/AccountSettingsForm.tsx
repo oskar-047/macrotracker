@@ -107,7 +107,9 @@ function ObjectiveInput({ label, max, onChange, unit = "g", value }: ObjectiveIn
           value={value}
           onChange={(event) => onChange(Number(event.target.value))}
         />
-        <span className="text-text-muted pr-3 font-bold">{unit}</span>
+        <span className="text-text-muted pr-3 font-bold" translate="no">
+          {unit}
+        </span>
       </div>
     </label>
   );

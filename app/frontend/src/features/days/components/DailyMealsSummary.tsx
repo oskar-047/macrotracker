@@ -140,7 +140,8 @@ function MealNutrition({
         <div className="flex items-baseline gap-1" key={name}>
           <dt className="text-text-muted font-bold">{t(`meals.nutrition.${name}`)}:</dt>
           <dd className="text-text-primary font-bold">
-            {formatNumber(Number(value), language)} {name === "kcal" ? "kcal" : "g"}
+            {formatNumber(Number(value), language)}{" "}
+            <span translate="no">{name === "kcal" ? "kcal" : "g"}</span>
           </dd>
         </div>
       ))}

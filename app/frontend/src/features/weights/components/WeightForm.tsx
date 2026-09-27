@@ -47,7 +47,9 @@ export function WeightForm({ initialDate, isSubmitting, onSubmit }: WeightFormPr
               value={weight}
               onChange={(event) => setWeight(event.target.value)}
             />
-            <span className="text-text-muted pr-3 font-bold">{t("form.weight_unit")}</span>
+            <span className="text-text-muted pr-3 font-bold" translate="no">
+              kg
+            </span>
           </div>
         </label>
       </div>
