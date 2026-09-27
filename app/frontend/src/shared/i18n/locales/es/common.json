@@ -1,4 +1,5 @@
 {
+  "app.title": "MacroTrack | Seguimiento nutricional",
   "poc_i18n.page_title": "Prueba de concepto de i18n",
   "poc_i18n.page_subtitle": "Esta página usa react-i18next para traducciones.",
   "poc_i18n.page_description": "Pulsa el botón para cambiar el idioma activo.",

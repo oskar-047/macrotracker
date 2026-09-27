@@ -34,9 +34,12 @@ const resources = {
   },
 } as const;
 
-i18n.on("languageChanged", (language) => {
+function updateDocumentLanguage(language: string) {
   document.documentElement.lang = language;
-});
+  document.title = i18n.t("app.title", { lng: language });
+}
+
+i18n.on("languageChanged", updateDocumentLanguage);
 
 void i18n
   .use(LanguageDetector)
@@ -60,7 +63,7 @@ void i18n
     },
   })
   .then(() => {
-    document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language;
+    updateDocumentLanguage(i18n.resolvedLanguage ?? i18n.language);
   });
 
 export { i18n };

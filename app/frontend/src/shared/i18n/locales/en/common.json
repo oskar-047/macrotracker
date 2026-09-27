@@ -1,4 +1,5 @@
 {
+  "app.title": "MacroTrack | Nutrition tracker",
   "poc_i18n.page_title": "i18n Proof of Concept",
   "poc_i18n.page_subtitle": "This page uses react-i18next for translations.",
   "poc_i18n.page_description": "Press the button to switch the active language.",
