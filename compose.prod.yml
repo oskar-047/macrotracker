@@ -12,12 +12,19 @@ services:
       context: .
       dockerfile: infra/nginx/Dockerfile
     ports:
-      - "80:80"
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
     depends_on:
       backend:
         condition: service_healthy
 
 # ===== BACKEND =====
   backend:
+    restart: unless-stopped
     environment:
       OAUTH_DEV: "false"
+      FORWARDED_ALLOW_IPS: "*"
+
+# ===== POSTGRES =====
+  db:
+    restart: unless-stopped

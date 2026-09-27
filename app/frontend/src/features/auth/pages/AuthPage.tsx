@@ -1,13 +1,22 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { startGoogleOAuthLogin } from "../api/auth.api";
+import { TrialNoticeDialog } from "../components/TrialNoticeDialog";
 
 export function AuthPage() {
   const { t } = useTranslation("common");
   const [isRedirectingToOAuth, setIsRedirectingToOAuth] = useState(false);
+  const [hasAcceptedNotice, setHasAcceptedNotice] = useState(false);
+  const googleButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (hasAcceptedNotice) googleButtonRef.current?.focus();
+  }, [hasAcceptedNotice]);
 
   function handleGoogleLogin(): void {
+    if (!hasAcceptedNotice) return;
+
     setIsRedirectingToOAuth(true);
     startGoogleOAuthLogin();
   }
@@ -23,8 +32,9 @@ export function AuthPage() {
         </p>
         <button
           className="group relative mt-auth-description-button inline-flex h-auth-google-button min-w-min max-w-auth-google-button cursor-pointer appearance-none items-center overflow-hidden rounded-auth-google-button border border-border-auth-google bg-surface-auth-google px-auth-google-button-inline text-center font-auth-google-button text-auth-google-button tracking-[0.015625rem] whitespace-nowrap text-text-auth-google transition-[background-color,border-color,box-shadow] duration-[218ms] hover:shadow-[0_1px_2px_0_rgb(60_64_67_/_0.30),0_1px_3px_1px_rgb(60_64_67_/_0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:cursor-default disabled:border-border-auth-google-disabled disabled:bg-surface-auth-google-disabled"
-          disabled={isRedirectingToOAuth}
+          disabled={isRedirectingToOAuth || !hasAcceptedNotice}
           onClick={handleGoogleLogin}
+          ref={googleButtonRef}
           type="button"
         >
           <div
@@ -67,6 +77,9 @@ export function AuthPage() {
           </div>
         </button>
       </section>
+      {!hasAcceptedNotice && (
+        <TrialNoticeDialog onAccept={() => setHasAcceptedNotice(true)} />
+      )}
     </main>
   );
 }

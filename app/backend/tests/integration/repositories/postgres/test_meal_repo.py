@@ -159,13 +159,15 @@ class TestCreateMeal:
         with pytest.raises(IntegrityError):
             meal_repo.create(persisted_user.id, data)
 
-    def test_raises_integrity_error_when_user_does_not_exist(
+    def test_raises_business_validation_when_user_does_not_exist(
         self,
         meal_repo: PostgresMealRepo,
         meal_data: MealCreateIn,
     ) -> None:
-        with pytest.raises(IntegrityError):
+        with pytest.raises(BusinessValidationError) as exc_info:
             meal_repo.create(999_999, meal_data)
+
+        assert exc_info.value.type == ProblemType.MEAL_FOOD_UNAVAILABLE
 
     def test_raises_business_validation_when_food_does_not_exist(
         self,
