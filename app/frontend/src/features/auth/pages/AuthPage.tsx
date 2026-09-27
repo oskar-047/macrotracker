@@ -22,7 +22,7 @@ export function AuthPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-surface-page px-layout-page-inline py-layout-page-block text-text-primary">
+    <main className="bg-surface-page px-layout-page-inline py-layout-page-block text-text-primary flex min-h-screen items-center justify-center">
       <section className="w-full max-w-md text-center" aria-labelledby="auth-title">
         <h1 className="text-auth-title font-bold tracking-tight" id="auth-title">
           {t("app.name")}
@@ -31,15 +31,13 @@ export function AuthPage() {
           {t("auth.description")}
         </p>
         <button
-          className="group relative mt-auth-description-button inline-flex h-auth-google-button min-w-min max-w-auth-google-button cursor-pointer appearance-none items-center overflow-hidden rounded-auth-google-button border border-border-auth-google bg-surface-auth-google px-auth-google-button-inline text-center font-auth-google-button text-auth-google-button tracking-[0.015625rem] whitespace-nowrap text-text-auth-google transition-[background-color,border-color,box-shadow] duration-[218ms] hover:shadow-[0_1px_2px_0_rgb(60_64_67_/_0.30),0_1px_3px_1px_rgb(60_64_67_/_0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:cursor-default disabled:border-border-auth-google-disabled disabled:bg-surface-auth-google-disabled"
+          className='group mt-auth-description-button h-auth-google-button max-w-auth-google-button rounded-auth-google-button border-border-auth-google bg-surface-auth-google px-auth-google-button-inline font-auth-google-button text-auth-google-button text-text-auth-google focus-visible:outline-accent disabled:border-border-auth-google-disabled disabled:bg-surface-auth-google-disabled relative inline-flex min-w-min cursor-pointer appearance-none items-center overflow-hidden border text-center tracking-[0.015625rem] whitespace-nowrap transition-[background-color,border-color,box-shadow] duration-218 hover:shadow-[0_1px_2px_0_rgb(60_64_67/0.30),0_1px_3px_1px_rgb(60_64_67/0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:cursor-default'
           disabled={isRedirectingToOAuth || !hasAcceptedNotice}
           onClick={handleGoogleLogin}
           ref={googleButtonRef}
           type="button"
         >
-          <div
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[218ms] group-hover:bg-surface-auth-google-state group-hover:opacity-[0.08] group-focus:bg-surface-auth-google-state group-focus:opacity-[0.12] group-active:bg-surface-auth-google-state group-active:opacity-[0.12]"
-          />
+          <div className="duration-218ms group-hover:bg-surface-auth-google-state group-focus:bg-surface-auth-google-state group-active:bg-surface-auth-google-state pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-[0.08] group-focus:opacity-[0.12] group-active:opacity-[0.12]" />
           <div className="relative flex size-full flex-nowrap items-center justify-between">
             <div
               className={`mr-auth-google-icon-gap size-auth-google-icon min-w-auth-google-icon ${
@@ -67,7 +65,7 @@ export function AuthPage() {
               </svg>
             </div>
             <span
-              className={`flex-grow overflow-hidden text-ellipsis align-top font-medium ${
+              className={`grow overflow-hidden align-top font-medium text-ellipsis ${
                 isRedirectingToOAuth ? "opacity-[0.38]" : ""
               }`}
             >
@@ -77,9 +75,7 @@ export function AuthPage() {
           </div>
         </button>
       </section>
-      {!hasAcceptedNotice && (
-        <TrialNoticeDialog onAccept={() => setHasAcceptedNotice(true)} />
-      )}
+      {!hasAcceptedNotice && <TrialNoticeDialog onAccept={() => setHasAcceptedNotice(true)} />}
     </main>
   );
 }

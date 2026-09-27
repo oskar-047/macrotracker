@@ -43,23 +43,23 @@ export function TrialNoticeDialog({ onAccept }: TrialNoticeDialogProps) {
     <dialog
       aria-describedby="trial-notice-description"
       aria-labelledby="trial-notice-title"
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md overflow-y-auto rounded-dashboard-card border border-border-subtle bg-surface-card p-layout-card text-text-primary backdrop:bg-surface-page/80 backdrop:backdrop-blur-sm"
+      className="rounded-dashboard-card border-border-subtle bg-surface-card p-layout-card text-text-primary backdrop:bg-surface-page/80 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md overflow-y-auto border backdrop:backdrop-blur-sm"
       onCancel={(event) => event.preventDefault()}
       ref={dialogRef}
     >
       <h2 className="text-xl font-bold" id="trial-notice-title">
         {t("auth.trial_notice.title")}
       </h2>
-      <p className="mt-4 text-base leading-relaxed text-text-muted" id="trial-notice-description">
+      <p className="text-text-muted mt-4 text-base leading-relaxed" id="trial-notice-description">
         {t("auth.trial_notice.description")}
       </p>
-      <p aria-live="polite" className="mt-5 text-sm text-text-muted" role="status">
+      <p aria-live="polite" className="text-text-muted mt-5 text-sm" role="status">
         {remainingSeconds > 0
           ? t("auth.trial_notice.wait", { count: remainingSeconds })
           : t("auth.trial_notice.ready")}
       </p>
       <button
-        className="mt-3 w-full rounded-dashboard-control bg-accent px-4 py-3 font-semibold text-text-inverse transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent mt-3 w-full px-4 py-3 font-semibold transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         disabled={remainingSeconds > 0}
         onClick={handleAccept}
         type="button"

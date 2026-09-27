@@ -10,7 +10,7 @@ export function ProtectedRoute() {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-surface-page px-layout-page-inline py-layout-page-block text-auth-description text-text-muted">
+      <main className="bg-surface-page px-layout-page-inline py-layout-page-block text-auth-description text-text-muted flex min-h-screen items-center justify-center">
         <p>{t("auth.checking_session")}</p>
       </main>
     );
@@ -18,7 +18,7 @@ export function ProtectedRoute() {
 
   if (error) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-surface-page px-layout-page-inline py-layout-page-block text-auth-description text-status-danger">
+      <main className="bg-surface-page px-layout-page-inline py-layout-page-block text-auth-description text-status-danger flex min-h-screen items-center justify-center">
         <p role="alert">{t("auth.session_check_error")}</p>
       </main>
     );
