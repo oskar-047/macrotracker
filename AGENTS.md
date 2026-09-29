@@ -16,6 +16,8 @@ This repository contains a full-stack nutrition tracker. The FastAPI backend liv
 
 Use four spaces for Python indentation. Ruff targets Python 3.13 with an 88-character line length; Black is the formatter. Follow the existing TypeScript and React patterns, use ESLint, and keep frontend code within the relevant feature or shared folder. Use descriptive `snake_case` names for Python modules and tests (`test_*.py`); React components use `PascalCase` and hooks use the `use*` pattern.
 
+Prefer the simplest solution that meets the current requirements and preserves repository conventions and architecture. Add complexity to prevent clear future problems or meaningful rework, but avoid abstractions for speculative issues that would take a trivial change to fix if they arise.
+
 ## Testing
 
 Backend tests use pytest, configured by `app/backend/pytest.ini`; integration tests require the PostgreSQL test environment. Frontend tests use Vitest and the Testing Library; follow [`docs/frontend/react-testing-library-selectors.md`](docs/frontend/react-testing-library-selectors.md) when choosing selectors. Unless the request explicitly says otherwise, the agent must neither add tests for a feature or change nor execute tests. When the request mentions tests, follow its instructions to add tests, execute them, or do both, as specified.

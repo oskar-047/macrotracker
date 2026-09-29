@@ -1,0 +1,168 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { useCreateMeal } from "@/features/meals/hooks/useCreateMeal";
+import { useMealTypeOptions } from "@/features/meals/hooks/useMealTypeOptions";
+import type { MealCreateApiRequest, MealApiResponse } from "@/features/meals/api/meals.types";
+
+import { food } from "../food.fixtures";
+import { useDeleteFood } from "../hooks/useDeleteFood";
+import { useFoods } from "../hooks/useFoods";
+import { FoodList } from "./FoodList";
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (key: string, options?: { name?: string }) =>
+      options?.name ? `${key}: ${options.name}` : key,
+    i18n: { language: "en", resolvedLanguage: "en" },
+  }),
+}));
+vi.mock("../hooks/useFoods", () => ({ useFoods: vi.fn() }));
+vi.mock("../hooks/useDeleteFood", () => ({ useDeleteFood: vi.fn() }));
+vi.mock("@/features/meals/hooks/useCreateMeal", () => ({ useCreateMeal: vi.fn() }));
+vi.mock("@/features/meals/hooks/useMealTypeOptions", () => ({ useMealTypeOptions: vi.fn() }));
+
+const deleteFood = vi.fn(async (_foodId: number) => {});
+const createMeal = vi.fn(async (data: MealCreateApiRequest): Promise<MealApiResponse> => ({
+  id: 1,
+  food_id: data.food_id,
+  quantity: data.quantity,
+  meal_date: data.meal_date,
+  meal_type: data.meal_type,
+  consumed: false,
+}));
+
+beforeEach(() => {
+  deleteFood.mockClear();
+  createMeal.mockClear();
+  vi.mocked(useFoods).mockReset();
+  vi.mocked(useFoods).mockReturnValue({
+    foods: [food],
+    pagination: null,
+    error: undefined,
+    isError: false,
+    isLoading: false,
+  });
+  vi.mocked(useDeleteFood).mockReturnValue({ deleteFood, error: undefined, isDeleting: false });
+  vi.mocked(useCreateMeal).mockReturnValue({ createMeal, error: undefined, isCreating: false });
+  vi.mocked(useMealTypeOptions).mockReturnValue([
+    { value: "breakfast", label: "Breakfast" },
+    { value: "lunch", label: "Lunch" },
+  ]);
+});
+
+describe("FoodList", () => {
+  it("shows a loading message while foods are loading", () => {
+    vi.mocked(useFoods).mockReturnValue({
+      foods: [],
+      pagination: null,
+      error: undefined,
+      isError: false,
+      isLoading: true,
+    });
+
+    render(<FoodList onEdit={vi.fn()} />);
+
+    expect(screen.getByText("list.loading")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "list.title" })).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("shows an empty message when no foods are available", () => {
+    vi.mocked(useFoods).mockReturnValue({
+      foods: [],
+      pagination: null,
+      error: undefined,
+      isError: false,
+      isLoading: false,
+    });
+
+    render(<FoodList onEdit={vi.fn()} />);
+
+    expect(screen.getByText("list.empty")).toBeInTheDocument();
+  });
+
+  it("shows a request error", () => {
+    vi.mocked(useFoods).mockReturnValue({
+      foods: [],
+      pagination: null,
+      error: new Error("Request failed"),
+      isError: true,
+      isLoading: false,
+    });
+
+    render(<FoodList onEdit={vi.fn()} />);
+
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
+
+  it("shows food details and forwards edit and delete actions", async () => {
+    const user = userEvent.setup();
+    const onEdit = vi.fn();
+    render(<FoodList onEdit={onEdit} />);
+
+    expect(screen.getByRole("heading", { name: food.name })).toBeInTheDocument();
+    expect(screen.getByText("list.kcal:").nextElementSibling).toHaveTextContent("389 kcal");
+
+    await user.click(screen.getByRole("button", { name: "actions.edit" }));
+    expect(onEdit).toHaveBeenCalledWith(food);
+
+    await user.click(screen.getByRole("button", { name: "actions.delete" }));
+    expect(deleteFood).toHaveBeenCalledWith(food.id);
+  });
+
+  it("updates filters and resets the page when sorting changes", async () => {
+    const user = userEvent.setup();
+    vi.mocked(useFoods).mockReturnValue({
+      foods: [food],
+      pagination: { page: 1, perPage: 10, total: 20 },
+      error: undefined,
+      isError: false,
+      isLoading: false,
+    });
+    render(<FoodList onEdit={vi.fn()} />);
+
+    await user.click(screen.getByRole("button", { name: "pagination.next" }));
+    expect(useFoods).toHaveBeenLastCalledWith({
+      page: 2,
+      sort_by: undefined,
+      direction: undefined,
+    });
+
+    await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "kcal");
+    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "kcal", direction: "desc" });
+
+    await user.selectOptions(screen.getByRole("combobox", { name: "list.direction_label" }), "asc");
+    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "kcal", direction: "asc" });
+  });
+
+  it("opens the meal tracker and submits its values", async () => {
+    const user = userEvent.setup();
+    render(<FoodList onEdit={vi.fn()} />);
+
+    const trackerButton = screen.getByRole("button", { name: `list.track_food: ${food.name}` });
+    expect(trackerButton).toHaveAttribute("aria-expanded", "false");
+    await user.click(trackerButton);
+    expect(trackerButton).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.change(screen.getByLabelText("tracker.date_label"), {
+      target: { value: "2026-09-25" },
+    });
+    const quantity = screen.getByRole("spinbutton", { name: /tracker\.quantity_label/ });
+    await user.clear(quantity);
+    await user.type(quantity, "150");
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "tracker.meal_type_label" }),
+      "lunch",
+    );
+    await user.click(screen.getByRole("button", { name: "tracker.submit" }));
+
+    expect(createMeal).toHaveBeenCalledWith({
+      food_id: food.id,
+      quantity: 150,
+      meal_date: "2026-09-25",
+      meal_type: "lunch",
+    });
+    expect(await screen.findByRole("status")).toHaveTextContent("tracker.saved");
+  });
+});
