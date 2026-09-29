@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { useDeleteMeal } from "@/features/meals/hooks/useDeleteMeal";
+import { MealEditForm } from "@/features/meals/components/MealEditForm";
 import {
   getMealTypeTranslationKey,
   mealTypes,
@@ -91,6 +93,10 @@ type MealCardProps = {
 function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
   const { i18n, t } = useTranslation("days");
   const language = i18n.resolvedLanguage ?? i18n.language;
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [editSession, setEditSession] = useState(0);
+  const editorId = `meal-editor-${meal.id}`;
 
   return (
     <article className="border-border-raised rounded-dashboard-control bg-surface-raised p-layout-card-dense border">
@@ -106,13 +112,52 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
         </div>
         <div className="flex shrink-0 gap-2">
           <button
-            className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-status-danger hover:text-text-inverse cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            aria-controls={editorId}
+            aria-expanded={isEditing}
+            className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isDeleting}
+            onClick={() => {
+              if (!isEditing && !isSaving) {
+                setEditSession((session) => session + 1);
+              }
+              setIsEditing((isOpen) => !isOpen);
+            }}
+            type="button"
+          >
+            {t("actions.edit", { ns: "common" })}
+          </button>
+          <button
+            className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-status-danger hover:text-text-inverse cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={isDeleting || isSaving}
             onClick={() => onDelete(meal.id)}
             type="button"
           >
             {t("actions.delete", { ns: "common" })}
           </button>
+        </div>
+      </div>
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+          isEditing ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+        id={editorId}
+        inert={!isEditing}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div
+            className={`transition-transform duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none ${
+              isEditing ? "translate-y-0" : "-translate-y-2"
+            }`}
+          >
+            <MealEditForm
+              key={editSession}
+              mealId={meal.id}
+              mealType={meal.meal_type}
+              onClose={() => setIsEditing(false)}
+              onSavingChange={setIsSaving}
+              quantity={meal.quantity}
+            />
+          </div>
         </div>
       </div>
     </article>

@@ -3,5 +3,8 @@
   "types.mid_morning": "Media mañana",
   "types.lunch": "Comida",
   "types.snack": "Merienda",
-  "types.dinner": "Cena"
+  "types.dinner": "Cena",
+  "edit.quantity_label": "Cantidad registrada",
+  "edit.meal_type_label": "Tipo de comida",
+  "edit.saving": "Guardando..."
 }

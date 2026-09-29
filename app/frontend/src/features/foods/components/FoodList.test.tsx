@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useCreateMeal } from "@/features/meals/hooks/useCreateMeal";
-import { useMealTypeOptions } from "@/features/meals/hooks/useMealTypeOptions";
 import type { MealCreateApiRequest, MealApiResponse } from "@/features/meals/api/meals.types";
 
 import { food } from "../food.fixtures";
@@ -21,9 +20,8 @@ vi.mock("react-i18next", () => ({
 vi.mock("../hooks/useFoods", () => ({ useFoods: vi.fn() }));
 vi.mock("../hooks/useDeleteFood", () => ({ useDeleteFood: vi.fn() }));
 vi.mock("@/features/meals/hooks/useCreateMeal", () => ({ useCreateMeal: vi.fn() }));
-vi.mock("@/features/meals/hooks/useMealTypeOptions", () => ({ useMealTypeOptions: vi.fn() }));
 
-const deleteFood = vi.fn(async (_foodId: number) => {});
+const deleteFood = vi.fn<(foodId: number) => Promise<void>>().mockResolvedValue(undefined);
 const createMeal = vi.fn(async (data: MealCreateApiRequest): Promise<MealApiResponse> => ({
   id: 1,
   food_id: data.food_id,
@@ -46,10 +44,6 @@ beforeEach(() => {
   });
   vi.mocked(useDeleteFood).mockReturnValue({ deleteFood, error: undefined, isDeleting: false });
   vi.mocked(useCreateMeal).mockReturnValue({ createMeal, error: undefined, isCreating: false });
-  vi.mocked(useMealTypeOptions).mockReturnValue([
-    { value: "breakfast", label: "Breakfast" },
-    { value: "lunch", label: "Lunch" },
-  ]);
 });
 
 describe("FoodList", () => {

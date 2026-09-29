@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useCreateMeal } from "@/features/meals/hooks/useCreateMeal";
-import { useMealTypeOptions } from "@/features/meals/hooks/useMealTypeOptions";
+import { MealTypeSelect } from "@/features/meals/components/MealTypeSelect";
 import { defaultMealType, type MealType } from "@/features/meals/model/mealTypes";
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { PaginationControls } from "@/shared/components/PaginationControls";
@@ -185,7 +185,6 @@ function FoodNutrition({ food, language }: { food: FoodApiResponse; language: st
 
 function FoodMealTracker({ foodId }: { foodId: number }) {
   const { t } = useTranslation("foods");
-  const mealTypeOptions = useMealTypeOptions();
   const mutation = useCreateMeal();
   const [date, setDate] = useState(getLocalDateString());
   const [quantity, setQuantity] = useState("100");
@@ -242,17 +241,7 @@ function FoodMealTracker({ foodId }: { foodId: number }) {
         </label>
         <label className="text-text-primary grid gap-2 text-sm font-bold">
           {t("tracker.meal_type_label")}
-          <select
-            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent w-full cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
-            value={mealType}
-            onChange={(event) => setMealType(event.target.value as MealType)}
-          >
-            {mealTypeOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+          <MealTypeSelect value={mealType} onChange={setMealType} />
         </label>
       </div>
       <ApiErrorMessage error={mutation.error} />
