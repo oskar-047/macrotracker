@@ -19,7 +19,7 @@
   "feedback.updated": "Alimento actualizado correctamente.",
   "list.title": "Tus alimentos",
   "list.sort_label": "Ordenar por",
-  "list.sort_default": "Predeterminado",
+  "list.sort_name": "Nombre",
   "list.sort_kcal": "Calorías",
   "list.sort_protein": "Proteína",
   "list.sort_carbs": "Carbohidratos",

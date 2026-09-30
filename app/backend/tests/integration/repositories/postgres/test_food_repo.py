@@ -208,15 +208,15 @@ class TestGetFoodById:
 
 
 class TestListFoods:
-    def test_returns_only_active_foods_owned_by_user_by_default(
+    def test_returns_only_active_foods_owned_by_user_sorted_by_name_by_default(
         self,
         food_repo: PostgresFoodRepo,
         food_factory: Callable[..., OrmFood],
         persisted_user: OrmUser,
         persisted_other_user: OrmUser,
     ) -> None:
-        food_factory(user_id=persisted_user.id, name="First")
         food_factory(user_id=persisted_user.id, name="Second")
+        food_factory(user_id=persisted_user.id, name="First")
         food_factory(user_id=persisted_user.id, name="Deleted", deleted_at=DELETED_AT)
         food_factory(user_id=persisted_other_user.id, name="Other user")
 
@@ -248,6 +248,7 @@ class TestListFoods:
     @pytest.mark.parametrize(
         ("sort_by", "expected_names"),
         [
+            (FoodSortField.NAME, ["Third", "Second", "First"]),
             (FoodSortField.KCAL, ["First", "Third", "Second"]),
             (FoodSortField.PROTEIN, ["Second", "Third", "First"]),
             (FoodSortField.CARBS, ["Third", "First", "Second"]),

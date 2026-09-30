@@ -19,7 +19,7 @@
   "feedback.updated": "Food updated successfully.",
   "list.title": "Your foods",
   "list.sort_label": "Sort by",
-  "list.sort_default": "Default",
+  "list.sort_name": "Name",
   "list.sort_kcal": "Calories",
   "list.sort_protein": "Protein",
   "list.sort_carbs": "Carbohydrates",

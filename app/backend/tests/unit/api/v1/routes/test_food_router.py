@@ -175,12 +175,17 @@ class TestListFoods:
         assert response.json()["per_page"] == 20
         assert response.json()["total"] == 1
         assert_food_response(response.json()["items"][0], food)
-        food_service.list_foods.assert_called_once_with(USER_ID, FoodFilters())
+        food_service.list_foods.assert_called_once_with(
+            USER_ID,
+            FoodFilters(sort_by=FoodSortField.NAME, direction=SortDirection.ASC),
+        )
 
+    @pytest.mark.parametrize("sort_by", [FoodSortField.PROTEIN, FoodSortField.NAME])
     def test_maps_custom_filters(
         self,
         client: TestClient,
         food_service: Mock,
+        sort_by: FoodSortField,
     ) -> None:
         food_service.list_foods.return_value = FoodListOut(
             items=[],
@@ -194,7 +199,7 @@ class TestListFoods:
             params={
                 "page": 2,
                 "per_page": 10,
-                "sort_by": "protein",
+                "sort_by": sort_by.value,
                 "direction": "desc",
                 "include_deleted": "true",
             },
@@ -212,7 +217,7 @@ class TestListFoods:
             FoodFilters(
                 page=2,
                 per_page=10,
-                sort_by=FoodSortField.PROTEIN,
+                sort_by=sort_by,
                 direction=SortDirection.DESC,
                 include_deleted=True,
             ),

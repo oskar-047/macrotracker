@@ -48,14 +48,13 @@ class PostgresFoodRepo(FoodRepo):
         total = self._db.execute(count_stmt).scalar_one()
 
         sort_columns = {
+            FoodSortField.NAME: OrmFood.name,
             FoodSortField.KCAL: OrmFood.kcal,
             FoodSortField.PROTEIN: OrmFood.protein,
             FoodSortField.CARBS: OrmFood.carbs,
             FoodSortField.FAT: OrmFood.fat,
         }
-        sort_column = (
-            OrmFood.id if filters.sort_by is None else sort_columns[filters.sort_by]
-        )
+        sort_column = sort_columns[filters.sort_by]
         order_by = (
             sort_column.desc()
             if filters.direction == SortDirection.DESC

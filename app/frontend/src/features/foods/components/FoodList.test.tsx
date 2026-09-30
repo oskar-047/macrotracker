@@ -116,18 +116,29 @@ describe("FoodList", () => {
     });
     render(<FoodList onEdit={vi.fn()} />);
 
+    expect(screen.getByRole("combobox", { name: "list.sort_label" })).toHaveValue("name");
+    expect(screen.getByRole("combobox", { name: "list.direction_label" })).toHaveValue("asc");
+    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "name", direction: "asc" });
+
     await user.click(screen.getByRole("button", { name: "pagination.next" }));
     expect(useFoods).toHaveBeenLastCalledWith({
       page: 2,
-      sort_by: undefined,
-      direction: undefined,
+      sort_by: "name",
+      direction: "asc",
     });
 
     await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "kcal");
+    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "kcal", direction: "asc" });
+
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "list.direction_label" }),
+      "desc",
+    );
     expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "kcal", direction: "desc" });
 
-    await user.selectOptions(screen.getByRole("combobox", { name: "list.direction_label" }), "asc");
-    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "kcal", direction: "asc" });
+    await user.click(screen.getByRole("button", { name: "pagination.next" }));
+    await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "name");
+    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "name", direction: "desc" });
   });
 
   it("opens the meal tracker and submits its values", async () => {

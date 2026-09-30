@@ -1,4 +1,4 @@
-export type FoodSortField = "kcal" | "protein" | "carbs" | "fat";
+export type FoodSortField = "name" | "kcal" | "protein" | "carbs" | "fat";
 export type SortDirection = "asc" | "desc";
 
 export type FoodCreateApiRequest = {

@@ -6,6 +6,7 @@ from enum import Enum
 
 
 class FoodSortField(str, Enum):
+    NAME = "name"
     KCAL = "kcal"
     PROTEIN = "protein"
     CARBS = "carbs"
@@ -50,7 +51,7 @@ class FoodUpdateIn:
 class FoodFilters:
     page: int = 1
     per_page: int = 20
-    sort_by: FoodSortField | None = None
+    sort_by: FoodSortField = FoodSortField.NAME
     direction: SortDirection = SortDirection.ASC
     include_deleted: bool = False
 

@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class FoodSortField(str, Enum):
+    NAME = "name"
     KCAL = "kcal"
     PROTEIN = "protein"
     CARBS = "carbs"
@@ -59,6 +60,6 @@ class FoodListFilters(BaseModel):
 
     page: Annotated[int, Field(ge=1)] = 1
     per_page: Annotated[int, Field(ge=1, le=100)] = 20
-    sort_by: FoodSortField | None = None
+    sort_by: FoodSortField = FoodSortField.NAME
     direction: SortDirection = SortDirection.ASC
     include_deleted: bool = False

@@ -127,11 +127,7 @@ def map_list_query_to_domain(filters: FoodListFilters) -> FoodFilters:
     return FoodFilters(
         page=filters.page,
         per_page=filters.per_page,
-        sort_by=(
-            FoodSortField(filters.sort_by.value)
-            if filters.sort_by is not None
-            else None
-        ),
+        sort_by=FoodSortField(filters.sort_by.value),
         direction=SortDirection(filters.direction.value),
         include_deleted=filters.include_deleted,
     )

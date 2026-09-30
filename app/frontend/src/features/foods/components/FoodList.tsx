@@ -19,18 +19,18 @@ type FoodListProps = {
 export function FoodList({ onEdit }: FoodListProps) {
   const { t } = useTranslation("foods");
   const [page, setPage] = useState(1);
-  const [sortBy, setSortBy] = useState<FoodSortField | undefined>();
-  const [direction, setDirection] = useState<SortDirection>("desc");
+  const [sortBy, setSortBy] = useState<FoodSortField>("name");
+  const [direction, setDirection] = useState<SortDirection>("asc");
   const { foods, pagination, error, isLoading } = useFoods({
     page,
     sort_by: sortBy,
-    direction: sortBy ? direction : undefined,
+    direction,
   });
   const deleteMutation = useDeleteFood();
 
-  function handleSortChange(value: string) {
+  function handleSortChange(value: FoodSortField) {
     setPage(1);
-    setSortBy(value === "" ? undefined : (value as FoodSortField));
+    setSortBy(value);
   }
 
   return (
@@ -48,10 +48,9 @@ export function FoodList({ onEdit }: FoodListProps) {
             {t("list.sort_label")}
             <select
               className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full cursor-pointer border px-3 text-sm transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
-              value={sortBy ?? ""}
-              onChange={(event) => handleSortChange(event.target.value)}
+              value={sortBy}
+              onChange={(event) => handleSortChange(event.target.value as FoodSortField)}
             >
-              <option value="">{t("list.sort_default")}</option>
               {foodSortFields.map((field) => (
                 <option key={field} value={field}>
                   {t(`list.sort_${field}`)}
@@ -261,7 +260,7 @@ function FoodMealTracker({ foodId }: { foodId: number }) {
   );
 }
 
-const foodSortFields = ["kcal", "protein", "carbs", "fat"] as const;
+const foodSortFields = ["name", "kcal", "protein", "carbs", "fat"] as const;
 const foodNutritionFields = [
   { field: "kcal", unit: "kcal" },
   { field: "protein", unit: "g" },
