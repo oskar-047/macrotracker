@@ -37,6 +37,8 @@
   "list.fat": "Grasas",
   "list.per_100g": "por 100 g",
   "tracker.title": "Registrar comida",
+  "tracker.default_date_label": "Fecha predeterminada de registro",
+  "tracker.default_date_tooltip": "Esta fecha se usará por defecto al registrar un alimento. Puedes cambiarla para cada registro.",
   "tracker.date_label": "Fecha",
   "tracker.quantity_label": "Cantidad",
   "tracker.meal_type_label": "Momento del día",

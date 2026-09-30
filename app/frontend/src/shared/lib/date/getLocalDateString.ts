@@ -11,3 +11,14 @@ export function getLocalDateString(date = new Date()): string {
 
   return `${year}-${month}-${day}`;
 }
+
+export function getDateOrToday(value: string | null): string {
+  if (value && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const date = new Date(`${value}T12:00:00`);
+    if (date.getFullYear() > 0 && getLocalDateString(date) === value) {
+      return value;
+    }
+  }
+
+  return getLocalDateString();
+}

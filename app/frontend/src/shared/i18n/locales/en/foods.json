@@ -37,6 +37,8 @@
   "list.fat": "Fat",
   "list.per_100g": "per 100 g",
   "tracker.title": "Record meal",
+  "tracker.default_date_label": "Default recording date",
+  "tracker.default_date_tooltip": "This date will be used by default when recording a food. You can change it for each record.",
   "tracker.date_label": "Date",
   "tracker.quantity_label": "Quantity",
   "tracker.meal_type_label": "Meal type",

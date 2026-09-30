@@ -14,10 +14,11 @@ import { useDeleteFood } from "../hooks/useDeleteFood";
 import { useFoods } from "../hooks/useFoods";
 
 type FoodListProps = {
+  defaultDate?: string;
   onEdit: (food: FoodApiResponse) => void;
 };
 
-export function FoodList({ onEdit }: FoodListProps) {
+export function FoodList({ defaultDate = getLocalDateString(), onEdit }: FoodListProps) {
   const { t } = useTranslation("foods");
   const [page, setPage] = useState(1);
   const [sortBy, setSortBy] = useState<FoodSortField>("name");
@@ -88,6 +89,7 @@ export function FoodList({ onEdit }: FoodListProps) {
           {foods.map((food) => (
             <li key={food.id}>
               <FoodCard
+                defaultDate={defaultDate}
                 food={food}
                 isDeleting={deleteMutation.isDeleting}
                 onDelete={() => setFoodToDelete(food)}
@@ -116,16 +118,18 @@ export function FoodList({ onEdit }: FoodListProps) {
 }
 
 type FoodCardProps = {
+  defaultDate: string;
   food: FoodApiResponse;
   isDeleting: boolean;
   onDelete: () => void;
   onEdit: () => void;
 };
 
-function FoodCard({ food, isDeleting, onDelete, onEdit }: FoodCardProps) {
+function FoodCard({ defaultDate, food, isDeleting, onDelete, onEdit }: FoodCardProps) {
   const { i18n, t } = useTranslation(["foods", "common"]);
   const language = i18n.resolvedLanguage ?? i18n.language;
   const [isMealTrackerOpen, setIsMealTrackerOpen] = useState(false);
+  const [date, setDate] = useState(defaultDate);
   const trackerId = `food-meal-tracker-${food.id}`;
 
   return (
@@ -135,7 +139,12 @@ function FoodCard({ food, isDeleting, onDelete, onEdit }: FoodCardProps) {
           aria-controls={trackerId}
           aria-expanded={isMealTrackerOpen}
           className="focus-visible:outline-accent rounded-dashboard-control absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
-          onClick={() => setIsMealTrackerOpen((isOpen) => !isOpen)}
+          onClick={() => {
+            if (!isMealTrackerOpen) {
+              setDate(defaultDate);
+            }
+            setIsMealTrackerOpen((isOpen) => !isOpen);
+          }}
           type="button"
         >
           <span className="sr-only">{t("list.track_food", { name: food.name })}</span>
@@ -171,7 +180,7 @@ function FoodCard({ food, isDeleting, onDelete, onEdit }: FoodCardProps) {
         id={trackerId}
       >
         <div className="min-h-0">
-          <FoodMealTracker foodId={food.id} />
+          <FoodMealTracker date={date} foodId={food.id} onDateChange={setDate} />
         </div>
       </div>
     </article>
@@ -196,10 +205,15 @@ function FoodNutrition({ food, language }: { food: FoodApiResponse; language: st
   );
 }
 
-function FoodMealTracker({ foodId }: { foodId: number }) {
+type FoodMealTrackerProps = {
+  date: string;
+  foodId: number;
+  onDateChange: (date: string) => void;
+};
+
+function FoodMealTracker({ date, foodId, onDateChange }: FoodMealTrackerProps) {
   const { t } = useTranslation("foods");
   const mutation = useCreateMeal();
-  const [date, setDate] = useState(getLocalDateString());
   const [quantity, setQuantity] = useState("100");
   const [mealType, setMealType] = useState<MealType>(defaultMealType);
   const [isSaved, setIsSaved] = useState(false);
@@ -230,7 +244,7 @@ function FoodMealTracker({ foodId }: { foodId: number }) {
             required
             type="date"
             value={date}
-            onChange={(event) => setDate(event.target.value)}
+            onChange={(event) => onDateChange(event.target.value)}
           />
         </label>
         <label className="text-text-primary grid gap-2 text-sm font-bold">

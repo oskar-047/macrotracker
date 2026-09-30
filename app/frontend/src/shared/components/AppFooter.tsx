@@ -1,5 +1,7 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+
+import { getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 
 const actionLayoutClassName =
   "flex min-h-control-icon items-center justify-center gap-2 rounded-dashboard-control px-2 text-xs font-bold sm:text-sm";
@@ -16,6 +18,11 @@ function getActionClassName(isActive: boolean): string {
 
 export function AppFooter() {
   const { t } = useTranslation("common");
+  const { pathname, search } = useLocation();
+  const foodsLink =
+    pathname === "/home" || pathname === "/foods"
+      ? `/foods?date=${getDateOrToday(new URLSearchParams(search).get("date"))}`
+      : "/foods";
 
   return (
     <footer className="max-w-layout-content px-layout-page-inline pb-layout-page-block fixed inset-x-0 bottom-0 z-20 mx-auto w-full">
@@ -23,7 +30,7 @@ export function AppFooter() {
         aria-label={t("footer.navigation_label")}
         className="border-border-subtle rounded-dashboard-card bg-surface-floating grid grid-cols-3 gap-1 border p-2 backdrop-blur-sm"
       >
-        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/foods">
+        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to={foodsLink}>
           <PlusIcon />
           <span>{t("footer.register_meal")}</span>
         </NavLink>

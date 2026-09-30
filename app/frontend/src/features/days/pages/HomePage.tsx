@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { useCurrentSession } from "@/features/auth/hooks/useCurrentSession";
-import { addDays, getLocalDateString } from "@/shared/lib/date/getLocalDateString";
+import { addDays, getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 
 import { DailyCalorieSummary } from "../components/DailyCalorieSummary";
 import { DailyMealsSummary } from "../components/DailyMealsSummary";
@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next";
 export function HomePage() {
   const { t } = useTranslation("days");
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedDate = searchParams.get("date") ?? getLocalDateString();
+  const selectedDate = getDateOrToday(searchParams.get("date"));
   const summaryQuery = useDaySummary(selectedDate);
   const dayMealsQuery = useDayMeals(selectedDate);
   const sessionQuery = useCurrentSession();

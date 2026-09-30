@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
+import { getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 
 import type { FoodApiResponse, FoodCreateApiRequest } from "../api/foods.types";
 import { FoodForm } from "../components/FoodForm";
@@ -11,6 +13,8 @@ import { usePatchFood } from "../hooks/usePatchFood";
 
 export function FoodsPage() {
   const { t } = useTranslation("foods");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const defaultDate = getDateOrToday(searchParams.get("date"));
   const createMutation = useCreateFood();
   const patchMutation = usePatchFood();
   const foodFormSectionRef = useRef<HTMLElement>(null);
@@ -57,6 +61,23 @@ export function FoodsPage() {
             {t("page.title")}
           </h1>
           <p className="text-text-muted mt-3 text-sm leading-6">{t("page.description")}</p>
+          <label className="text-text-primary mt-4 grid gap-2 text-sm font-bold sm:w-64">
+            {t("tracker.default_date_label")}
+            <input
+              className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full min-w-0 cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+              type="date"
+              title={t("tracker.default_date_tooltip")}
+              value={defaultDate}
+              onChange={(event) => {
+                if (event.target.value) {
+                  setSearchParams((params) => {
+                    params.set("date", getDateOrToday(event.target.value));
+                    return params;
+                  });
+                }
+              }}
+            />
+          </label>
         </header>
         <section
           aria-labelledby="food-create-title"
@@ -110,7 +131,7 @@ export function FoodsPage() {
             </div>
           </div>
         </section>
-        <FoodList onEdit={handleEdit} />
+        <FoodList defaultDate={defaultDate} onEdit={handleEdit} />
       </section>
     </main>
   );
