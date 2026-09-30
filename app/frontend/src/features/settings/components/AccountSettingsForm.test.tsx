@@ -5,7 +5,10 @@ import { describe, expect, it, vi } from "vitest";
 import { AccountSettingsForm } from "./AccountSettingsForm";
 
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { language: "en", resolvedLanguage: "en" },
+  }),
 }));
 
 vi.mock("./EnergyCalculator", () => ({
@@ -62,8 +65,8 @@ describe("AccountSettingsForm", () => {
             ...currentUser,
             kcal_objective: "1000",
             protein_objective: protein,
-            carbs_objective: "150",
-            fat_objective: "0",
+            carbs_objective: "60",
+            fat_objective: "40",
           }}
           isSubmitting={false}
           onSubmit={onSubmit}
@@ -77,8 +80,8 @@ describe("AccountSettingsForm", () => {
         name: currentUser.name,
         kcal_objective: 1000,
         protein_objective: Number(protein),
-        carbs_objective: 150,
-        fat_objective: 0,
+        carbs_objective: 60,
+        fat_objective: 40,
       });
     },
   );
@@ -94,8 +97,8 @@ describe("AccountSettingsForm", () => {
             ...currentUser,
             kcal_objective: "1000",
             protein_objective: protein,
-            carbs_objective: "150",
-            fat_objective: "0",
+            carbs_objective: "60",
+            fat_objective: "40",
           }}
           isSubmitting={false}
           onSubmit={onSubmit}

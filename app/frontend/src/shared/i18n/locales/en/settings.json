@@ -10,6 +10,7 @@
   "profile.form.protein_label": "Protein goal",
   "profile.form.carbs_label": "Carbohydrate goal",
   "profile.form.fat_label": "Fat goal",
+  "profile.form.macro_total": "Your macros total {{kcal}} kcal.",
   "profile.form.submit": "Save settings",
   "profile.form.submitting": "Saving…",
   "profile.form.macro_warning": "The total kcal from your macros differs significantly from your kcal goal. Do you want to continue anyway?",

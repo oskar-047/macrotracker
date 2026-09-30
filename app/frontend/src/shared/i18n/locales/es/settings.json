@@ -10,6 +10,7 @@
   "profile.form.protein_label": "Objetivo de proteína",
   "profile.form.carbs_label": "Objetivo de carbohidratos",
   "profile.form.fat_label": "Objetivo de grasas",
+  "profile.form.macro_total": "Tus macros suman {{kcal}} kcal.",
   "profile.form.submit": "Guardar ajustes",
   "profile.form.submitting": "Guardando…",
   "profile.form.macro_warning": "La suma de kcal de tus macros difiere mucho de tu objetivo de kcal. ¿Quieres continuar igualmente?",

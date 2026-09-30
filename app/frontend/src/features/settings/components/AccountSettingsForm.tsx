@@ -17,7 +17,7 @@ export function AccountSettingsForm({
   isSubmitting,
   onSubmit,
 }: AccountSettingsFormProps) {
-  const { t } = useTranslation("settings");
+  const { t, i18n } = useTranslation("settings");
   const [name, setName] = useState(currentUser.name);
   const [kcalObjective, setKcalObjective] = useState(Number(currentUser.kcal_objective));
   const [proteinObjective, setProteinObjective] = useState(Number(currentUser.protein_objective));
@@ -98,6 +98,13 @@ export function AccountSettingsForm({
             onChange={setFatObjective}
           />
         </div>
+        <p className="text-text-muted text-sm">
+          {t("profile.form.macro_total", {
+            kcal: new Intl.NumberFormat(i18n.resolvedLanguage ?? i18n.language).format(
+              macroKcalTenths / 10,
+            ),
+          })}
+        </p>
         <div className="flex flex-wrap gap-3">
           <button
             className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
