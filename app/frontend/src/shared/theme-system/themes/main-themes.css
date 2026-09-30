@@ -3,6 +3,7 @@
   --color-surface-card: var(--surface-card);
   --color-surface-soft: var(--surface-soft);
   --color-surface-raised: var(--surface-raised);
+  --color-surface-meal-consumed: var(--surface-meal-consumed);
   --color-surface-floating: var(--surface-floating);
   --color-surface-navigation-active: var(--surface-navigation-active);
   --color-surface-navigation-active-hover: var(--surface-navigation-active-hover);
@@ -43,6 +44,7 @@
   --surface-card: #ffffff;
   --surface-soft: #f8fafb;
   --surface-raised: #ffffff;
+  --surface-meal-consumed: #e7f8f0;
   --surface-floating: rgb(255 255 255 / 94%);
   --surface-navigation-active: #17202a;
   --surface-navigation-active-hover: #24313e;
@@ -85,6 +87,7 @@
   --surface-card: #181f27;
   --surface-soft: #202933;
   --surface-raised: #27323e;
+  --surface-meal-consumed: #17382d;
   --surface-floating: rgb(24 31 39 / 94%);
   --surface-navigation-active: #2c3a49;
   --surface-navigation-active-hover: #35475a;

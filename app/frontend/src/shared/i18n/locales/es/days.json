@@ -19,6 +19,7 @@
   "meals.loading": "Cargando comidas…",
   "meals.empty_day": "No hay comidas registradas hoy.",
   "meals.quantity": "{{amount}} g",
+  "meals.consumed_error": "No se pudo actualizar el estado de la comida. Inténtalo de nuevo.",
   "meals.nutrition.kcal": "Calorías",
   "meals.nutrition.protein": "Proteínas",
   "meals.nutrition.carbs": "Carbohidratos",

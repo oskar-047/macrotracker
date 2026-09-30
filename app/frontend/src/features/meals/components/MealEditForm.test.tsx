@@ -16,7 +16,6 @@ const onClose = vi.fn();
 function renderForm(isPatching = false) {
   return render(
     <MealEditForm
-      error={undefined}
       isPatching={isPatching}
       mealId={meal.id}
       mealType={meal.meal_type}
@@ -125,11 +124,11 @@ describe("MealEditForm", () => {
     expect(screen.getByRole("button", { name: "actions.cancel" })).toBeDisabled();
   });
 
-  it("keeps entered values after a failed save, shows the error and allows retry", async () => {
+  it("keeps entered values after a failed save and allows retry", async () => {
     const user = userEvent.setup();
     const error = new Error("Request failed");
     patchMeal.mockRejectedValueOnce(error);
-    const { rerender } = renderForm();
+    renderForm();
 
     const quantity = screen.getByRole("spinbutton", { name: /edit\.quantity_label/ });
     await user.clear(quantity);
@@ -141,19 +140,6 @@ describe("MealEditForm", () => {
     await user.click(screen.getByRole("button", { name: "actions.save" }));
     await waitFor(() => expect(patchMeal).toHaveBeenCalledOnce());
 
-    rerender(
-      <MealEditForm
-        error={error}
-        isPatching={false}
-        mealId={meal.id}
-        mealType={meal.meal_type}
-        onClose={onClose}
-        patchMeal={patchMeal}
-        quantity={meal.quantity}
-      />,
-    );
-
-    expect(screen.getByRole("alert")).toBeInTheDocument();
     expect(quantity).toHaveValue(250);
     expect(screen.getByRole("combobox", { name: "edit.meal_type_label" })).toHaveValue("breakfast");
     expect(onClose).not.toHaveBeenCalled();

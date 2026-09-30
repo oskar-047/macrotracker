@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
-
 import type { MealApiResponse, MealUpdateMutation } from "../api/meals.types";
 import type { MealType } from "../model/mealTypes";
 import { MealTypeSelect } from "./MealTypeSelect";
@@ -14,7 +12,6 @@ type MealEditFormProps = {
   onClose: () => void;
   patchMeal: (data: MealUpdateMutation) => Promise<MealApiResponse>;
   isPatching: boolean;
-  error: unknown;
 };
 
 export function MealEditForm({
@@ -24,7 +21,6 @@ export function MealEditForm({
   onClose,
   patchMeal,
   isPatching,
-  error,
 }: MealEditFormProps) {
   const { t } = useTranslation("meals");
   const [amount, setAmount] = useState(String(quantity));
@@ -45,7 +41,7 @@ export function MealEditForm({
       });
       onClose();
     } catch {
-      // The mutation error is displayed below; keep the entered values for retry.
+      // The parent displays the mutation error; keep the entered values for retry.
     }
   }
 
@@ -102,7 +98,6 @@ export function MealEditForm({
           {t("actions.cancel", { ns: "common" })}
         </button>
       </div>
-      <ApiErrorMessage error={error} />
     </form>
   );
 }

@@ -100,7 +100,28 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
   const editorId = `meal-editor-${meal.id}`;
 
   return (
-    <article className="border-border-raised rounded-dashboard-control bg-surface-raised p-layout-card-dense border">
+    <article
+      aria-busy={mealMutation.isPatching}
+      className={`rounded-dashboard-control p-layout-card-dense cursor-pointer border transition-colors motion-reduce:transition-none ${
+        meal.consumed
+          ? "border-status-success bg-surface-meal-consumed"
+          : "border-border-raised bg-surface-raised"
+      }`}
+      onClick={(event) => {
+        if (
+          (event.target as HTMLElement).closest("button, form") ||
+          isDeleting ||
+          mealMutation.isPatching
+        ) {
+          return;
+        }
+        void mealMutation
+          .patchMeal({ mealId: meal.id, data: { consumed: !meal.consumed } })
+          .catch(() => {
+            // The mutation error is displayed below.
+          });
+      }}
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h4 className="text-text-primary font-bold">{meal.food.name}</h4>
@@ -151,7 +172,6 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
             }`}
           >
             <MealEditForm
-              error={mealMutation.error}
               isPatching={mealMutation.isPatching}
               key={editSession}
               mealId={meal.id}
@@ -163,6 +183,11 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
           </div>
         </div>
       </div>
+      {mealMutation.error && !mealMutation.isPatching && (
+        <div className="mt-3">
+          <ApiErrorMessage error={mealMutation.error} />
+        </div>
+      )}
     </article>
   );
 }
