@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { LanguageSelect } from "@/shared/i18n/components/LanguageSelect";
+import { getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 import { ThemeSelect } from "@/shared/theme-system/components/ThemeSelect";
 
 import { AppFooter } from "./AppFooter";
@@ -11,7 +12,12 @@ const headerSelectClassName =
 
 export function AppShell() {
   const { t } = useTranslation("common");
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const selectedDate = new URLSearchParams(search).get("date");
+  const homeLink =
+    (pathname === "/foods" || pathname === "/home") && selectedDate
+      ? `/home?date=${getDateOrToday(selectedDate)}`
+      : "/home";
 
   return (
     <div className="bg-surface-page text-text-primary min-h-screen">
@@ -26,12 +32,12 @@ export function AppShell() {
                 <Link
                   aria-label={t("navigation.back_home")}
                   className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary hover:bg-surface-soft grid cursor-pointer place-items-center border transition hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2"
-                  to="/home"
+                  to={homeLink}
                 >
                   <ArrowLeftIcon />
                 </Link>
               ) : null}
-              <Link className="text-text-primary text-2xl font-bold tracking-tight" to="/home">
+              <Link className="text-text-primary text-2xl font-bold tracking-tight" to={homeLink}>
                 {t("app.name")}
               </Link>
             </div>
