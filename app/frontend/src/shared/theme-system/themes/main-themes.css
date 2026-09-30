@@ -1,5 +1,6 @@
 @theme inline {
   --color-surface-page: var(--surface-page);
+  --color-surface-overlay: var(--surface-overlay);
   --color-surface-card: var(--surface-card);
   --color-surface-soft: var(--surface-soft);
   --color-surface-raised: var(--surface-raised);
@@ -41,6 +42,7 @@
 :root,
 [data-theme="light"] {
   --surface-page: #f4f6f8;
+  --surface-overlay: rgb(0 0 0 / 30%);
   --surface-card: #ffffff;
   --surface-soft: #f8fafb;
   --surface-raised: #ffffff;
@@ -84,6 +86,7 @@
 
 [data-theme="dark"] {
   --surface-page: #11161c;
+  --surface-overlay: rgb(0 0 0 / 30%);
   --surface-card: #181f27;
   --surface-soft: #202933;
   --surface-raised: #27323e;

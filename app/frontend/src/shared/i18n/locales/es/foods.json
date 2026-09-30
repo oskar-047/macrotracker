@@ -1,5 +1,6 @@
 {
   "page.title": "Alimentos",
+  "delete.confirmation": "¿Quieres eliminar el alimento \"{{name}}\"?",
   "page.description": "Crea alimentos con sus valores nutricionales para usarlos al registrar comidas.",
   "create.title": "Crear alimento",
   "edit.title": "Editar alimento",

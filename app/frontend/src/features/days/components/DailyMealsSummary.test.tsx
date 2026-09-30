@@ -68,13 +68,34 @@ describe("DailyMealsSummary", () => {
     }
   });
 
-  it("deletes the selected meal", async () => {
+  it("deletes the selected meal only after confirmation", async () => {
     const user = userEvent.setup();
-    render(<DailyMealsSummary meals={[dayMeal]} isLoading={false} />);
+    const otherMeal = {
+      ...dayMeal,
+      id: 4,
+      quantity: 300,
+      food: { ...dayMeal.food, name: "Rice" },
+    };
+    render(<DailyMealsSummary meals={[dayMeal, otherMeal]} isLoading={false} />);
+    const [, secondCard] = screen.getAllByRole("article");
+    const remove = within(secondCard).getByRole("button", { name: "actions.delete" });
 
-    await user.click(screen.getByRole("button", { name: "actions.delete" }));
+    await user.click(remove);
+    const dialog = screen.getByRole("dialog", { name: "delete_confirmation.title" });
+    expect(dialog).toHaveAccessibleDescription("meals.delete_confirmation");
+    expect(deleteMeal).not.toHaveBeenCalled();
+    expect(patchMeal).not.toHaveBeenCalled();
 
-    expect(deleteMeal).toHaveBeenCalledWith(dayMeal.id);
+    await user.click(within(dialog).getByRole("button", { name: "actions.cancel" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(deleteMeal).not.toHaveBeenCalled();
+
+    await user.click(remove);
+    await user.click(
+      within(screen.getByRole("dialog")).getByRole("button", { name: "actions.delete" }),
+    );
+    expect(deleteMeal).toHaveBeenCalledExactlyOnceWith(otherMeal.id);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("shows deletion errors", () => {

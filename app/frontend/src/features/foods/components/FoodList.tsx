@@ -5,6 +5,7 @@ import { useCreateMeal } from "@/features/meals/hooks/useCreateMeal";
 import { MealTypeSelect } from "@/features/meals/components/MealTypeSelect";
 import { defaultMealType, type MealType } from "@/features/meals/model/mealTypes";
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
+import { DeleteConfirmationDialog } from "@/shared/components/DeleteConfirmationDialog";
 import { PaginationControls } from "@/shared/components/PaginationControls";
 import { getLocalDateString } from "@/shared/lib/date/getLocalDateString";
 
@@ -27,6 +28,7 @@ export function FoodList({ onEdit }: FoodListProps) {
     direction,
   });
   const deleteMutation = useDeleteFood();
+  const [foodToDelete, setFoodToDelete] = useState<FoodApiResponse | null>(null);
 
   function handleSortChange(value: FoodSortField) {
     setPage(1);
@@ -88,7 +90,7 @@ export function FoodList({ onEdit }: FoodListProps) {
               <FoodCard
                 food={food}
                 isDeleting={deleteMutation.isDeleting}
-                onDelete={() => void deleteMutation.deleteFood(food.id)}
+                onDelete={() => setFoodToDelete(food)}
                 onEdit={() => onEdit(food)}
               />
             </li>
@@ -97,6 +99,18 @@ export function FoodList({ onEdit }: FoodListProps) {
       )}
 
       {pagination ? <PaginationControls {...pagination} onPageChange={setPage} /> : null}
+      {foodToDelete && (
+        <DeleteConfirmationDialog
+          message={t("delete.confirmation", { name: foodToDelete.name })}
+          onCancel={() => setFoodToDelete(null)}
+          onConfirm={() => {
+            setFoodToDelete(null);
+            void deleteMutation.deleteFood(foodToDelete.id).catch(() => {
+              // The mutation error is displayed above.
+            });
+          }}
+        />
+      )}
     </section>
   );
 }

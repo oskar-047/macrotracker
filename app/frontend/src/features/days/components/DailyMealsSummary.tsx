@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
+import { DeleteConfirmationDialog } from "@/shared/components/DeleteConfirmationDialog";
 import { useDeleteMeal } from "@/features/meals/hooks/useDeleteMeal";
 import { usePatchMeal } from "@/features/meals/hooks/usePatchMeal";
 import { MealEditForm } from "@/features/meals/components/MealEditForm";
@@ -19,8 +20,9 @@ type DailyMealsSummaryProps = {
 };
 
 export function DailyMealsSummary({ meals, isLoading }: DailyMealsSummaryProps) {
-  const { t } = useTranslation("days");
+  const { i18n, t } = useTranslation("days");
   const deleteMutation = useDeleteMeal();
+  const [mealToDelete, setMealToDelete] = useState<DayMealApiResponse | null>(null);
   const mealSections = mealTypes
     .map((mealType) => ({
       mealType,
@@ -49,12 +51,29 @@ export function DailyMealsSummary({ meals, isLoading }: DailyMealsSummaryProps) 
               key={mealType}
               meals={mealsForType}
               mealType={mealType}
-              onDelete={(mealId) => void deleteMutation.deleteMeal(mealId)}
+              onDelete={(mealId) => {
+                setMealToDelete(meals.find((meal) => meal.id === mealId) ?? null);
+              }}
             />
           ))}
         </div>
       )}
       <ApiErrorMessage error={deleteMutation.error} />
+      {mealToDelete && (
+        <DeleteConfirmationDialog
+          message={t("meals.delete_confirmation", {
+            name: mealToDelete.food.name,
+            amount: formatNumber(mealToDelete.quantity, i18n.resolvedLanguage ?? i18n.language),
+          })}
+          onCancel={() => setMealToDelete(null)}
+          onConfirm={() => {
+            setMealToDelete(null);
+            void deleteMutation.deleteMeal(mealToDelete.id).catch(() => {
+              // The mutation error is displayed above.
+            });
+          }}
+        />
+      )}
     </section>
   );
 }

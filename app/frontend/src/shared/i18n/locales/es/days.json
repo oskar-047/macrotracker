@@ -16,6 +16,7 @@
   "calories.loading": "Cargando resumen calórico…",
   "calories.goal_missing": "Objetivo calórico no configurado",
   "meals.title": "Comidas de hoy",
+  "meals.delete_confirmation": "¿Quieres eliminar la comida registrada de {{amount}} g de \"{{name}}\"?",
   "meals.loading": "Cargando comidas…",
   "meals.empty_day": "No hay comidas registradas hoy.",
   "meals.quantity": "{{amount}} g",

@@ -9,6 +9,7 @@
   "actions.cancel": "Cancel",
   "actions.create": "Create",
   "actions.delete": "Delete",
+  "delete_confirmation.title": "Confirm deletion",
   "actions.edit": "Edit",
   "actions.save": "Save",
   "errors.403": "You do not have permission to perform this action.",

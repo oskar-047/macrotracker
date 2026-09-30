@@ -16,6 +16,7 @@
   "calories.loading": "Loading calorie summary…",
   "calories.goal_missing": "Calorie goal is not configured",
   "meals.title": "Today's meals",
+  "meals.delete_confirmation": "Do you want to delete the meal recorded with {{amount}} g of \"{{name}}\"?",
   "meals.loading": "Loading meals…",
   "meals.empty_day": "No meals recorded today.",
   "meals.quantity": "{{amount}} g",

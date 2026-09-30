@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -90,19 +90,41 @@ describe("FoodList", () => {
     expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 
-  it("shows food details and forwards edit and delete actions", async () => {
+  it("shows food details", () => {
+    render(<FoodList onEdit={vi.fn()} />);
+
+    expect(screen.getByRole("heading", { name: food.name })).toBeInTheDocument();
+    expect(screen.getByText("list.kcal:").nextElementSibling).toHaveTextContent("389 kcal");
+  });
+
+  it("forwards editing of the selected food", async () => {
     const user = userEvent.setup();
     const onEdit = vi.fn();
     render(<FoodList onEdit={onEdit} />);
 
-    expect(screen.getByRole("heading", { name: food.name })).toBeInTheDocument();
-    expect(screen.getByText("list.kcal:").nextElementSibling).toHaveTextContent("389 kcal");
-
     await user.click(screen.getByRole("button", { name: "actions.edit" }));
     expect(onEdit).toHaveBeenCalledWith(food);
+  });
+
+  it("deletes only after confirmation", async () => {
+    const user = userEvent.setup();
+    render(<FoodList onEdit={vi.fn()} />);
 
     await user.click(screen.getByRole("button", { name: "actions.delete" }));
-    expect(deleteFood).toHaveBeenCalledWith(food.id);
+    const dialog = screen.getByRole("dialog", { name: "delete_confirmation.title" });
+    expect(dialog).toHaveAccessibleDescription(`delete.confirmation: ${food.name}`);
+    expect(deleteFood).not.toHaveBeenCalled();
+
+    await user.click(within(dialog).getByRole("button", { name: "actions.cancel" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(deleteFood).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "actions.delete" }));
+    await user.click(
+      within(screen.getByRole("dialog")).getByRole("button", { name: "actions.delete" }),
+    );
+    expect(deleteFood).toHaveBeenCalledExactlyOnceWith(food.id);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("updates filters and resets the page when sorting changes", async () => {

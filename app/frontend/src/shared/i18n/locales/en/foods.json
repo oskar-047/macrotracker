@@ -1,5 +1,6 @@
 {
   "page.title": "Foods",
+  "delete.confirmation": "Do you want to delete the food \"{{name}}\"?",
   "page.description": "Create foods with their nutritional values to use when recording meals.",
   "create.title": "Create food",
   "edit.title": "Edit food",
