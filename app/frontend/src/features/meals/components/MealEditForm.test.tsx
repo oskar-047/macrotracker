@@ -3,24 +3,25 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { MealApiResponse, MealUpdateMutation } from "../api/meals.types";
-import { usePatchMeal } from "../hooks/usePatchMeal";
 import { meal } from "../meal.fixtures";
 import { MealEditForm } from "./MealEditForm";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
-vi.mock("../hooks/usePatchMeal", () => ({ usePatchMeal: vi.fn() }));
 
 const patchMeal = vi.fn<(data: MealUpdateMutation) => Promise<MealApiResponse>>();
 const onClose = vi.fn();
 
-function renderForm() {
+function renderForm(isPatching = false) {
   return render(
     <MealEditForm
+      error={undefined}
+      isPatching={isPatching}
       mealId={meal.id}
       mealType={meal.meal_type}
       onClose={onClose}
+      patchMeal={patchMeal}
       quantity={meal.quantity}
     />,
   );
@@ -30,11 +31,6 @@ beforeEach(() => {
   patchMeal.mockReset();
   patchMeal.mockResolvedValue(meal);
   onClose.mockReset();
-  vi.mocked(usePatchMeal).mockReturnValue({
-    patchMeal,
-    error: undefined,
-    isPatching: false,
-  });
 });
 
 describe("MealEditForm", () => {
@@ -121,8 +117,7 @@ describe("MealEditForm", () => {
   });
 
   it("disables form controls while saving", () => {
-    vi.mocked(usePatchMeal).mockReturnValue({ patchMeal, error: undefined, isPatching: true });
-    renderForm();
+    renderForm(true);
 
     expect(screen.getByRole("spinbutton", { name: /edit\.quantity_label/ })).toBeDisabled();
     expect(screen.getByRole("combobox", { name: "edit.meal_type_label" })).toBeDisabled();
@@ -146,12 +141,14 @@ describe("MealEditForm", () => {
     await user.click(screen.getByRole("button", { name: "actions.save" }));
     await waitFor(() => expect(patchMeal).toHaveBeenCalledOnce());
 
-    vi.mocked(usePatchMeal).mockReturnValue({ patchMeal, error, isPatching: false });
     rerender(
       <MealEditForm
+        error={error}
+        isPatching={false}
         mealId={meal.id}
         mealType={meal.meal_type}
         onClose={onClose}
+        patchMeal={patchMeal}
         quantity={meal.quantity}
       />,
     );

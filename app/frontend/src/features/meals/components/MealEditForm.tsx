@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 
-import { usePatchMeal } from "../hooks/usePatchMeal";
+import type { MealApiResponse, MealUpdateMutation } from "../api/meals.types";
 import type { MealType } from "../model/mealTypes";
 import { MealTypeSelect } from "./MealTypeSelect";
 
@@ -12,7 +12,9 @@ type MealEditFormProps = {
   quantity: number;
   mealType: MealType;
   onClose: () => void;
-  onSavingChange?: (isSaving: boolean) => void;
+  patchMeal: (data: MealUpdateMutation) => Promise<MealApiResponse>;
+  isPatching: boolean;
+  error: unknown;
 };
 
 export function MealEditForm({
@@ -20,10 +22,11 @@ export function MealEditForm({
   quantity,
   mealType,
   onClose,
-  onSavingChange,
+  patchMeal,
+  isPatching,
+  error,
 }: MealEditFormProps) {
   const { t } = useTranslation("meals");
-  const mutation = usePatchMeal();
   const [amount, setAmount] = useState(String(quantity));
   const [selectedMealType, setSelectedMealType] = useState<MealType>(mealType);
   const numericAmount = Number(amount);
@@ -31,27 +34,24 @@ export function MealEditForm({
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!isValid || mutation.isPatching) {
+    if (!isValid || isPatching) {
       return;
     }
 
-    onSavingChange?.(true);
     try {
-      await mutation.patchMeal({
+      await patchMeal({
         mealId,
         data: { quantity: numericAmount, meal_type: selectedMealType },
       });
       onClose();
     } catch {
       // The mutation error is displayed below; keep the entered values for retry.
-    } finally {
-      onSavingChange?.(false);
     }
   }
 
   return (
     <form
-      aria-busy={mutation.isPatching}
+      aria-busy={isPatching}
       className="border-border-subtle mt-4 grid gap-3 border-t pt-4"
       onSubmit={handleSubmit}
     >
@@ -61,7 +61,7 @@ export function MealEditForm({
           <div className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
             <input
               className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none disabled:opacity-50"
-              disabled={mutation.isPatching}
+              disabled={isPatching}
               inputMode="numeric"
               max="10000"
               min="1"
@@ -79,7 +79,7 @@ export function MealEditForm({
         <label className="text-text-primary grid min-w-0 gap-2 text-sm font-bold">
           {t("edit.meal_type_label")}
           <MealTypeSelect
-            disabled={mutation.isPatching}
+            disabled={isPatching}
             onChange={setSelectedMealType}
             value={selectedMealType}
           />
@@ -88,21 +88,21 @@ export function MealEditForm({
       <div className="flex gap-2">
         <button
           className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-          disabled={mutation.isPatching || !isValid}
+          disabled={isPatching || !isValid}
           type="submit"
         >
-          {mutation.isPatching ? t("edit.saving") : t("actions.save", { ns: "common" })}
+          {isPatching ? t("edit.saving") : t("actions.save", { ns: "common" })}
         </button>
         <button
           className="h-control-icon rounded-dashboard-control border-border-subtle text-text-primary focus-visible:outline-accent hover:bg-surface-soft cursor-pointer border px-5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-          disabled={mutation.isPatching}
+          disabled={isPatching}
           onClick={onClose}
           type="button"
         >
           {t("actions.cancel", { ns: "common" })}
         </button>
       </div>
-      <ApiErrorMessage error={mutation.error} />
+      <ApiErrorMessage error={error} />
     </form>
   );
 }

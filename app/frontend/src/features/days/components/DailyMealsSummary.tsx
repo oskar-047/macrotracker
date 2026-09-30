@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { useDeleteMeal } from "@/features/meals/hooks/useDeleteMeal";
+import { usePatchMeal } from "@/features/meals/hooks/usePatchMeal";
 import { MealEditForm } from "@/features/meals/components/MealEditForm";
 import {
   getMealTypeTranslationKey,
@@ -94,7 +95,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
   const { i18n, t } = useTranslation("days");
   const language = i18n.resolvedLanguage ?? i18n.language;
   const [isEditing, setIsEditing] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
+  const mealMutation = usePatchMeal();
   const [editSession, setEditSession] = useState(0);
   const editorId = `meal-editor-${meal.id}`;
 
@@ -117,7 +118,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
             className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isDeleting}
             onClick={() => {
-              if (!isEditing && !isSaving) {
+              if (!isEditing && !mealMutation.isPatching) {
                 setEditSession((session) => session + 1);
               }
               setIsEditing((isOpen) => !isOpen);
@@ -128,7 +129,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
           </button>
           <button
             className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-status-danger hover:text-text-inverse cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled={isDeleting || isSaving}
+            disabled={isDeleting || mealMutation.isPatching}
             onClick={() => onDelete(meal.id)}
             type="button"
           >
@@ -150,11 +151,13 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
             }`}
           >
             <MealEditForm
+              error={mealMutation.error}
+              isPatching={mealMutation.isPatching}
               key={editSession}
               mealId={meal.id}
               mealType={meal.meal_type}
               onClose={() => setIsEditing(false)}
-              onSavingChange={setIsSaving}
+              patchMeal={mealMutation.patchMeal}
               quantity={meal.quantity}
             />
           </div>
