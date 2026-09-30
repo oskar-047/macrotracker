@@ -18,9 +18,6 @@ class PostgresWeightRepo(WeightRepo):
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def _map_orm_to_domain(self, model: OrmWeight) -> Weight:
-        return Weight(id=model.id, date=model.date, weight=model.weight)
-
     def upsert(self, user_id: int, data: WeightCreateIn) -> Weight:
         stmt = (
             insert(OrmWeight)
@@ -101,3 +98,6 @@ class PostgresWeightRepo(WeightRepo):
         self._db.delete(model)
         self._db.flush()
         return True
+
+    def _map_orm_to_domain(self, model: OrmWeight) -> Weight:
+        return Weight(id=model.id, date=model.date, weight=model.weight)

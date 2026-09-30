@@ -17,43 +17,6 @@ class PostgresMealRepo(MealRepo):
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def _map_create_in_to_orm(
-        self,
-        user_id: int,
-        data: MealCreateIn,
-    ) -> OrmMeal:
-        return OrmMeal(
-            user_id=user_id,
-            food_id=data.food_id,
-            quantity=data.quantity,
-            meal_date=data.meal_date,
-            meal_type=data.meal_type.value,
-        )
-
-    def _map_orm_to_domain(self, model: OrmMeal) -> Meal:
-        return Meal(
-            id=model.id,
-            food_id=model.food_id,
-            quantity=model.quantity,
-            meal_date=model.meal_date,
-            meal_type=MealType(model.meal_type),
-            consumed=model.consumed,
-        )
-
-    def _apply_update_in_to_orm(
-        self,
-        model: OrmMeal,
-        data: MealUpdateIn,
-    ) -> None:
-        if data.quantity is not None:
-            model.quantity = data.quantity
-        if data.meal_date is not None:
-            model.meal_date = data.meal_date
-        if data.meal_type is not None:
-            model.meal_type = data.meal_type.value
-        if data.consumed is not None:
-            model.consumed = data.consumed
-
     def create(self, user_id: int, data: MealCreateIn) -> Meal:
         model = self._map_create_in_to_orm(user_id, data)
         self._db.add(model)
@@ -129,3 +92,40 @@ class PostgresMealRepo(MealRepo):
         self._db.delete(model)
         self._db.flush()
         return True
+
+    def _map_create_in_to_orm(
+        self,
+        user_id: int,
+        data: MealCreateIn,
+    ) -> OrmMeal:
+        return OrmMeal(
+            user_id=user_id,
+            food_id=data.food_id,
+            quantity=data.quantity,
+            meal_date=data.meal_date,
+            meal_type=data.meal_type.value,
+        )
+
+    def _map_orm_to_domain(self, model: OrmMeal) -> Meal:
+        return Meal(
+            id=model.id,
+            food_id=model.food_id,
+            quantity=model.quantity,
+            meal_date=model.meal_date,
+            meal_type=MealType(model.meal_type),
+            consumed=model.consumed,
+        )
+
+    def _apply_update_in_to_orm(
+        self,
+        model: OrmMeal,
+        data: MealUpdateIn,
+    ) -> None:
+        if data.quantity is not None:
+            model.quantity = data.quantity
+        if data.meal_date is not None:
+            model.meal_date = data.meal_date
+        if data.meal_type is not None:
+            model.meal_type = data.meal_type.value
+        if data.consumed is not None:
+            model.consumed = data.consumed

@@ -10,25 +10,6 @@ class PostgresOAuthAccountRepo(OAuthAccountRepo):
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def _map_create_in_to_orm(
-        self,
-        user_id: int,
-        data: OAuthAccountCreateIn,
-    ) -> OrmOAuthAccount:
-        return OrmOAuthAccount(
-            user_id=user_id,
-            provider=data.provider,
-            subject=data.subject,
-            email=data.email,
-        )
-
-    def _map_orm_to_domain(self, model: OrmOAuthAccount) -> OAuthAccount:
-        return OAuthAccount(
-            id=model.id,
-            provider=model.provider,
-            email=model.email,
-        )
-
     def create(self, user_id: int, data: OAuthAccountCreateIn) -> OAuthAccount:
         model = self._map_create_in_to_orm(user_id, data)
         self._db.add(model)
@@ -79,3 +60,22 @@ class PostgresOAuthAccountRepo(OAuthAccountRepo):
         self._db.delete(model)
         self._db.flush()
         return True
+
+    def _map_create_in_to_orm(
+        self,
+        user_id: int,
+        data: OAuthAccountCreateIn,
+    ) -> OrmOAuthAccount:
+        return OrmOAuthAccount(
+            user_id=user_id,
+            provider=data.provider,
+            subject=data.subject,
+            email=data.email,
+        )
+
+    def _map_orm_to_domain(self, model: OrmOAuthAccount) -> OAuthAccount:
+        return OAuthAccount(
+            id=model.id,
+            provider=model.provider,
+            email=model.email,
+        )

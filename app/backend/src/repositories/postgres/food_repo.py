@@ -20,47 +20,6 @@ class PostgresFoodRepo(FoodRepo):
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def _map_create_in_to_orm(
-        self,
-        user_id: int,
-        data: FoodCreateIn,
-    ) -> OrmFood:
-        return OrmFood(
-            user_id=user_id,
-            name=data.name,
-            kcal=data.kcal,
-            protein=data.protein,
-            carbs=data.carbs,
-            fat=data.fat,
-        )
-
-    def _map_orm_to_domain(self, model: OrmFood) -> Food:
-        return Food(
-            id=model.id,
-            name=model.name,
-            kcal=model.kcal,
-            protein=model.protein,
-            carbs=model.carbs,
-            fat=model.fat,
-            is_deleted=model.deleted_at is not None,
-        )
-
-    def _apply_update_in_to_orm(
-        self,
-        model: OrmFood,
-        data: FoodUpdateIn,
-    ) -> None:
-        if data.name is not None:
-            model.name = data.name
-        if data.kcal is not None:
-            model.kcal = data.kcal
-        if data.protein is not None:
-            model.protein = data.protein
-        if data.carbs is not None:
-            model.carbs = data.carbs
-        if data.fat is not None:
-            model.fat = data.fat
-
     def create(self, user_id: int, data: FoodCreateIn) -> Food:
         model = self._map_create_in_to_orm(user_id, data)
         self._db.add(model)
@@ -152,3 +111,44 @@ class PostgresFoodRepo(FoodRepo):
         model.deleted_at = datetime.now(timezone.utc)
         self._db.flush()
         return True
+
+    def _map_create_in_to_orm(
+        self,
+        user_id: int,
+        data: FoodCreateIn,
+    ) -> OrmFood:
+        return OrmFood(
+            user_id=user_id,
+            name=data.name,
+            kcal=data.kcal,
+            protein=data.protein,
+            carbs=data.carbs,
+            fat=data.fat,
+        )
+
+    def _map_orm_to_domain(self, model: OrmFood) -> Food:
+        return Food(
+            id=model.id,
+            name=model.name,
+            kcal=model.kcal,
+            protein=model.protein,
+            carbs=model.carbs,
+            fat=model.fat,
+            is_deleted=model.deleted_at is not None,
+        )
+
+    def _apply_update_in_to_orm(
+        self,
+        model: OrmFood,
+        data: FoodUpdateIn,
+    ) -> None:
+        if data.name is not None:
+            model.name = data.name
+        if data.kcal is not None:
+            model.kcal = data.kcal
+        if data.protein is not None:
+            model.protein = data.protein
+        if data.carbs is not None:
+            model.carbs = data.carbs
+        if data.fat is not None:
+            model.fat = data.fat

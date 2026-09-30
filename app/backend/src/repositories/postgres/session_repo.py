@@ -15,26 +15,6 @@ class PostgresSessionRepo(SessionRepo):
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def _map_create_in_to_orm(
-        self,
-        user_id: int,
-        data: SessionCreateIn,
-    ) -> OrmSession:
-        return OrmSession(
-            user_id=user_id,
-            token_hash=data.token_hash,
-            expires_at=data.expires_at,
-        )
-
-    def _map_orm_to_domain(self, model: OrmSession) -> DomainSession:
-        return DomainSession(
-            id=model.id,
-            user_id=model.user_id,
-            token_hash=model.token_hash,
-            expires_at=model.expires_at,
-            revoked_at=model.revoked_at,
-        )
-
     def create(self, user_id: int, data: SessionCreateIn) -> DomainSession:
         model = self._map_create_in_to_orm(user_id, data)
         self._db.add(model)
@@ -74,6 +54,26 @@ class PostgresSessionRepo(SessionRepo):
         result = cast(CursorResult[Any], self._db.execute(stmt))
         self._db.flush()
         return result.rowcount
+
+    def _map_create_in_to_orm(
+        self,
+        user_id: int,
+        data: SessionCreateIn,
+    ) -> OrmSession:
+        return OrmSession(
+            user_id=user_id,
+            token_hash=data.token_hash,
+            expires_at=data.expires_at,
+        )
+
+    def _map_orm_to_domain(self, model: OrmSession) -> DomainSession:
+        return DomainSession(
+            id=model.id,
+            user_id=model.user_id,
+            token_hash=model.token_hash,
+            expires_at=model.expires_at,
+            revoked_at=model.revoked_at,
+        )
 
     def delete_expired(self, before: datetime) -> int:
         stmt = delete(OrmSession).where(OrmSession.expires_at < before)

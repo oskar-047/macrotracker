@@ -20,35 +20,6 @@ class PostgresDayRepo(DayRepo):
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def _map_food_to_domain(self, model: OrmFood) -> Food:
-        return Food(
-            id=model.id,
-            name=model.name,
-            kcal=model.kcal,
-            protein=model.protein,
-            carbs=model.carbs,
-            fat=model.fat,
-            is_deleted=model.deleted_at is not None,
-        )
-
-    def _map_meal_to_domain(self, meal: OrmMeal, food: OrmFood) -> DayMeal:
-        quantity_factor = Decimal(meal.quantity) / Decimal("100")
-        nutrition = Nutrition(
-            kcal=food.kcal * quantity_factor,
-            protein=food.protein * quantity_factor,
-            carbs=food.carbs * quantity_factor,
-            fat=food.fat * quantity_factor,
-        )
-        return DayMeal(
-            id=meal.id,
-            quantity=meal.quantity,
-            meal_date=meal.meal_date,
-            meal_type=MealType(meal.meal_type),
-            consumed=meal.consumed,
-            food=self._map_food_to_domain(food),
-            nutrition=nutrition,
-        )
-
     def _join_food(self):
         return and_(
             OrmFood.id == OrmMeal.food_id,
@@ -144,3 +115,32 @@ class PostgresDayRepo(DayRepo):
             )
             for meal_date, kcal, protein, carbs, fat in rows
         ]
+
+    def _map_food_to_domain(self, model: OrmFood) -> Food:
+        return Food(
+            id=model.id,
+            name=model.name,
+            kcal=model.kcal,
+            protein=model.protein,
+            carbs=model.carbs,
+            fat=model.fat,
+            is_deleted=model.deleted_at is not None,
+        )
+
+    def _map_meal_to_domain(self, meal: OrmMeal, food: OrmFood) -> DayMeal:
+        quantity_factor = Decimal(meal.quantity) / Decimal("100")
+        nutrition = Nutrition(
+            kcal=food.kcal * quantity_factor,
+            protein=food.protein * quantity_factor,
+            carbs=food.carbs * quantity_factor,
+            fat=food.fat * quantity_factor,
+        )
+        return DayMeal(
+            id=meal.id,
+            quantity=meal.quantity,
+            meal_date=meal.meal_date,
+            meal_type=MealType(meal.meal_type),
+            consumed=meal.consumed,
+            food=self._map_food_to_domain(food),
+            nutrition=nutrition,
+        )
