@@ -36,8 +36,7 @@ describe("auth API", () => {
 
     startGoogleOAuthLogin();
 
-    expect(assign).toHaveBeenCalledOnce();
-    expect(assign).toHaveBeenCalledWith("/auth/google/login");
+    expect(assign).toHaveBeenCalledExactlyOnceWith("/auth/google/login");
   });
 
   it("revokes the current session", async () => {

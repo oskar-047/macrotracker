@@ -83,7 +83,6 @@ describe("LanguageSelect", () => {
       "es",
     );
 
-    expect(changeLanguage).toHaveBeenCalledOnce();
-    expect(changeLanguage).toHaveBeenCalledWith("es");
+    expect(changeLanguage).toHaveBeenCalledExactlyOnceWith("es");
   });
 });

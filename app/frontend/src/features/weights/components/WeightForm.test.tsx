@@ -25,8 +25,7 @@ describe("WeightForm", () => {
     expect(submitButton).toBeEnabled();
     await user.click(submitButton);
 
-    expect(onSubmit).toHaveBeenCalledOnce();
-    expect(onSubmit).toHaveBeenCalledWith({ date: "2026-09-25", weight: 80.5 });
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ date: "2026-09-25", weight: 80.5 });
   });
 
   it("disables submission while saving", () => {

@@ -13,10 +13,8 @@ describe("handleSWRGlobalError", () => {
 
     await handleSWRGlobalError(new HttpError(401, null), navigate, mutate, currentUserKey);
 
-    expect(mutate).toHaveBeenCalledOnce();
-    expect(mutate).toHaveBeenCalledWith(currentUserKey, null, { revalidate: false });
-    expect(navigate).toHaveBeenCalledOnce();
-    expect(navigate).toHaveBeenCalledWith("/session-expired", { replace: true });
+    expect(mutate).toHaveBeenCalledExactlyOnceWith(currentUserKey, null, { revalidate: false });
+    expect(navigate).toHaveBeenCalledExactlyOnceWith("/session-expired", { replace: true });
   });
 
   it.each([new Error("Network error"), new HttpError(403, null), new HttpError(500, null), null])(

@@ -28,10 +28,10 @@ describe("auth mutation hooks", () => {
     const { result } = renderHook(() => useLogout());
 
     await expect(result.current.trigger()).resolves.toBeUndefined();
-    expect(trigger).toHaveBeenCalledOnce();
-    expect(trigger).toHaveBeenCalledWith();
-    expect(mutate).toHaveBeenCalledOnce();
-    expect(mutate).toHaveBeenCalledWith("/api/v1/users/me", null, { revalidate: false });
+    expect(trigger).toHaveBeenCalledExactlyOnceWith();
+    expect(mutate).toHaveBeenCalledExactlyOnceWith("/api/v1/users/me", null, {
+      revalidate: false,
+    });
   });
 
   it("does not clear the current user when logout fails", async () => {

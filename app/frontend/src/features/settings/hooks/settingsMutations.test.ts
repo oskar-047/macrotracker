@@ -40,8 +40,9 @@ describe("settings mutation hooks", () => {
 
     await expect(result.current.patchCurrentUser(data)).resolves.toEqual(user);
     expect(trigger).toHaveBeenCalledWith(data);
-    expect(mutate).toHaveBeenCalledOnce();
-    expect(mutate).toHaveBeenCalledWith("/api/v1/users/me", user, { revalidate: false });
+    expect(mutate).toHaveBeenCalledExactlyOnceWith("/api/v1/users/me", user, {
+      revalidate: false,
+    });
   });
 
   it("deletes the selected OAuth account and invalidates the account list", async () => {
@@ -50,8 +51,7 @@ describe("settings mutation hooks", () => {
 
     await expect(result.current.deleteOAuthAccount(7)).resolves.toBeUndefined();
     expect(trigger).toHaveBeenCalledWith(7);
-    expect(mutate).toHaveBeenCalledOnce();
-    expect(mutate).toHaveBeenCalledWith("/api/v1/oauth-accounts");
+    expect(mutate).toHaveBeenCalledExactlyOnceWith("/api/v1/oauth-accounts");
   });
 
   it("revokes all sessions and clears the cached current user", async () => {
@@ -60,8 +60,9 @@ describe("settings mutation hooks", () => {
 
     await expect(result.current.revokeAllSessions()).resolves.toBeUndefined();
     expect(trigger).toHaveBeenCalledWith(undefined);
-    expect(mutate).toHaveBeenCalledOnce();
-    expect(mutate).toHaveBeenCalledWith("/api/v1/users/me", null, { revalidate: false });
+    expect(mutate).toHaveBeenCalledExactlyOnceWith("/api/v1/users/me", null, {
+      revalidate: false,
+    });
   });
 
   it("does not update caches when a mutation fails", async () => {

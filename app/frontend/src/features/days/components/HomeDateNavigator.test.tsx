@@ -44,7 +44,6 @@ describe("HomeDateNavigator", () => {
     fireEvent.change(date, { target: { value: "2026-09-24" } });
     fireEvent.change(date, { target: { value: "" } });
 
-    expect(onDateChange).toHaveBeenCalledOnce();
-    expect(onDateChange).toHaveBeenCalledWith("2026-09-24");
+    expect(onDateChange).toHaveBeenCalledExactlyOnceWith("2026-09-24");
   });
 });

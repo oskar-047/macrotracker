@@ -34,8 +34,7 @@ describe("AccountSettingsForm", () => {
     fireEvent.change(proteinInput, { target: { value: "125.5" } });
     await user.click(screen.getByRole("button", { name: "profile.form.submit" }));
 
-    expect(onSubmit).toHaveBeenCalledOnce();
-    expect(onSubmit).toHaveBeenCalledWith({
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
       name: "Alex Smith",
       kcal_objective: 2000,
       protein_objective: 125.5,
