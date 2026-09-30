@@ -172,7 +172,7 @@ function ObjectiveInput({ label, max, onChange, unit = "g", value }: ObjectiveIn
           className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none"
           inputMode="decimal"
           max={max}
-          min="0"
+          min="0.1"
           required
           step="0.1"
           type="number"
