@@ -214,7 +214,7 @@ export function WeightStatsSection() {
                   name={t("statistics.weight_series")}
                   stroke="var(--chart-weight-line)"
                   strokeWidth={3}
-                  type="stepAfter"
+                  type="linear"
                   yAxisId="weight"
                 />
                 {showKcal ? (

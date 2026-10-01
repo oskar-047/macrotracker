@@ -5,14 +5,21 @@ import type { WeightUpsertApiRequest } from "../api/weights.types";
 
 type WeightFormProps = {
   initialDate: string;
+  initialWeight?: string;
   isSubmitting: boolean;
   onSubmit: (data: WeightUpsertApiRequest) => Promise<void>;
 };
 
-export function WeightForm({ initialDate, isSubmitting, onSubmit }: WeightFormProps) {
+export function WeightForm({
+  initialDate,
+  initialWeight,
+  isSubmitting,
+  onSubmit,
+}: WeightFormProps) {
   const { t } = useTranslation("weights");
   const [date, setDate] = useState(initialDate);
-  const [weight, setWeight] = useState("");
+  const [editedWeight, setEditedWeight] = useState<string | null>(null);
+  const weight = editedWeight ?? initialWeight ?? "";
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -45,7 +52,7 @@ export function WeightForm({ initialDate, isSubmitting, onSubmit }: WeightFormPr
               step="0.001"
               type="number"
               value={weight}
-              onChange={(event) => setWeight(event.target.value)}
+              onChange={(event) => setEditedWeight(event.target.value)}
             />
             <span className="text-text-muted pr-3 font-bold" translate="no">
               kg

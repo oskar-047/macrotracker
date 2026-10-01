@@ -8,10 +8,12 @@ import type { WeightUpsertApiRequest } from "../api/weights.types";
 import { WeightForm } from "../components/WeightForm";
 import { WeightStatsSection } from "../components/WeightStatsSection";
 import { useUpsertWeight } from "../hooks/useUpsertWeight";
+import { useWeights } from "../hooks/useWeights";
 
 export function WeightPage() {
   const { t } = useTranslation("weights");
   const mutation = useUpsertWeight();
+  const latestWeightQuery = useWeights({ page: 1, per_page: 1 });
   const [isSaved, setIsSaved] = useState(false);
 
   async function handleSubmit(data: WeightUpsertApiRequest) {
@@ -39,7 +41,7 @@ export function WeightPage() {
             </h2>
             <p className="text-text-muted mt-2 text-sm leading-6">{t("tracker.description")}</p>
             <div className="mt-layout-section">
-              <ApiErrorMessage error={mutation.error} />
+              <ApiErrorMessage error={mutation.error ?? latestWeightQuery.error} />
               {isSaved ? (
                 <p className="text-status-success mb-4 text-sm font-bold" role="status">
                   {t("feedback.saved")}
@@ -47,6 +49,7 @@ export function WeightPage() {
               ) : null}
               <WeightForm
                 initialDate={getLocalDateString()}
+                initialWeight={latestWeightQuery.weights[0]?.weight}
                 isSubmitting={mutation.isUpserting}
                 onSubmit={handleSubmit}
               />
