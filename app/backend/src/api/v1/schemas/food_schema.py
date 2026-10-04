@@ -2,7 +2,7 @@ from decimal import Decimal
 from enum import Enum
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
 class FoodSortField(str, Enum):
@@ -58,6 +58,10 @@ class FoodListResponse(BaseModel):
 class FoodListFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    name: (
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)] | None
+    ) = None
+    min_word_similarity: Annotated[float, Field(ge=0, le=1)] = 0.3
     page: Annotated[int, Field(ge=1)] = 1
     per_page: Annotated[int, Field(ge=1, le=100)] = 20
     sort_by: FoodSortField = FoodSortField.NAME

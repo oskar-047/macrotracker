@@ -130,6 +130,8 @@ def map_list_query_to_domain(filters: FoodListFilters) -> FoodFilters:
         sort_by=FoodSortField(filters.sort_by.value),
         direction=SortDirection(filters.direction.value),
         include_deleted=filters.include_deleted,
+        name=filters.name,
+        min_word_similarity=filters.min_word_similarity,
     )
 
 

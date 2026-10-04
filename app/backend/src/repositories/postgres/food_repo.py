@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from sqlalchemy.sql.elements import ColumnElement
 from src.db.models.food_orm import Food as OrmFood
 from src.domain.models.food_model import (
     Food,
@@ -43,6 +44,10 @@ class PostgresFoodRepo(FoodRepo):
         conditions = [OrmFood.user_id == user_id]
         if not filters.include_deleted:
             conditions.append(OrmFood.deleted_at.is_(None))
+        score: ColumnElement[float] | None = None
+        if filters.name is not None:
+            score = func.word_similarity(filters.name, OrmFood.name)
+            conditions.append(score >= filters.min_word_similarity)
 
         count_stmt = select(func.count()).select_from(OrmFood).where(*conditions)
         total = self._db.execute(count_stmt).scalar_one()
@@ -55,16 +60,19 @@ class PostgresFoodRepo(FoodRepo):
             FoodSortField.FAT: OrmFood.fat,
         }
         sort_column = sort_columns[filters.sort_by]
-        order_by = (
+        secondary_order = (
             sort_column.desc()
             if filters.direction == SortDirection.DESC
             else sort_column.asc()
         )
+        order_by = [secondary_order, OrmFood.id.asc()]
+        if score is not None:
+            order_by.insert(0, score.desc())
         offset = (filters.page - 1) * filters.per_page
         items_stmt = (
             select(OrmFood)
             .where(*conditions)
-            .order_by(order_by, OrmFood.id.asc())
+            .order_by(*order_by)
             .offset(offset)
             .limit(filters.per_page)
         )

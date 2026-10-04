@@ -54,6 +54,8 @@ class FoodFilters:
     sort_by: FoodSortField = FoodSortField.NAME
     direction: SortDirection = SortDirection.ASC
     include_deleted: bool = False
+    name: str | None = None
+    min_word_similarity: float = 0.3
 
 
 @dataclass(frozen=True, slots=True)
