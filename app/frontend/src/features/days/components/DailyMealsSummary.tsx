@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
@@ -17,9 +17,10 @@ import type { DayMealApiResponse, NutritionApiResponse } from "../api/days.types
 type DailyMealsSummaryProps = {
   meals: DayMealApiResponse[];
   isLoading: boolean;
+  dateNavigator?: ReactNode;
 };
 
-export function DailyMealsSummary({ meals, isLoading }: DailyMealsSummaryProps) {
+export function DailyMealsSummary({ meals, isLoading, dateNavigator }: DailyMealsSummaryProps) {
   const { i18n, t } = useTranslation("days");
   const deleteMutation = useDeleteMeal();
   const [mealToDelete, setMealToDelete] = useState<DayMealApiResponse | null>(null);
@@ -31,34 +32,37 @@ export function DailyMealsSummary({ meals, isLoading }: DailyMealsSummaryProps) 
     .filter(({ meals: mealsForType }) => mealsForType.length > 0);
 
   return (
-    <section
-      aria-busy={isLoading}
-      aria-labelledby="daily-meals-title"
-      className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border"
-    >
+    <section aria-busy={isLoading} aria-labelledby="daily-meals-title" className="grid gap-4">
       <h2 className="text-text-primary text-xl font-bold tracking-tight" id="daily-meals-title">
         {t("meals.title")}
       </h2>
-      {isLoading ? (
-        <p className="text-text-muted mt-4 text-sm">{t("meals.loading")}</p>
-      ) : mealSections.length === 0 ? (
-        <p className="text-text-muted mt-4 text-sm">{t("meals.empty_day")}</p>
-      ) : (
-        <div className="mt-5 grid gap-4">
-          {mealSections.map(({ mealType, meals: mealsForType }) => (
-            <MealTypeSection
-              isDeleting={deleteMutation.isDeleting}
-              key={mealType}
-              meals={mealsForType}
-              mealType={mealType}
-              onDelete={(mealId) => {
-                setMealToDelete(meals.find((meal) => meal.id === mealId) ?? null);
-              }}
-            />
-          ))}
+      {dateNavigator ? (
+        <div className="border-border-subtle rounded-dashboard-panel bg-surface-card p-layout-card-dense border">
+          {dateNavigator}
         </div>
-      )}
-      <ApiErrorMessage error={deleteMutation.error} />
+      ) : null}
+      <div className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border">
+        {isLoading ? (
+          <p className="text-text-muted text-sm">{t("meals.loading")}</p>
+        ) : mealSections.length === 0 ? (
+          <p className="text-text-muted text-sm">{t("meals.empty_day")}</p>
+        ) : (
+          <div className="grid gap-4">
+            {mealSections.map(({ mealType, meals: mealsForType }) => (
+              <MealTypeSection
+                isDeleting={deleteMutation.isDeleting}
+                key={mealType}
+                meals={mealsForType}
+                mealType={mealType}
+                onDelete={(mealId) => {
+                  setMealToDelete(meals.find((meal) => meal.id === mealId) ?? null);
+                }}
+              />
+            ))}
+          </div>
+        )}
+        <ApiErrorMessage error={deleteMutation.error} />
+      </div>
       {mealToDelete && (
         <DeleteConfirmationDialog
           message={t("meals.delete_confirmation", {

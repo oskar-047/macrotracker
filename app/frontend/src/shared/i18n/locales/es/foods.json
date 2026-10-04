@@ -4,7 +4,6 @@
   "page.description": "Crea alimentos con sus valores nutricionales para usarlos al registrar comidas.",
   "create.title": "Crear alimento",
   "edit.title": "Editar alimento",
-  "create.description": "Añade un alimento y sus valores nutricionales por cada 100 g.",
   "form.name_label": "Nombre",
   "form.name_placeholder": "Introduce el nombre del alimento",
   "form.nutrition_description": "Introduce los valores nutricionales por cada 100 g.",

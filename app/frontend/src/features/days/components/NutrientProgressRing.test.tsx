@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { CalorieProgressRing } from "./CalorieProgressRing";
+import { NutrientProgressRing } from "./NutrientProgressRing";
 
 function visiblePercentage(circle: Element): number {
   const circumference = Number(circle.getAttribute("stroke-dasharray"));
@@ -9,15 +9,18 @@ function visiblePercentage(circle: Element): number {
   return 100 * (1 - offset / circumference);
 }
 
-describe("CalorieProgressRing", () => {
+describe("NutrientProgressRing", () => {
   it("shows calorie values and 60% progress without an overage ring", () => {
     render(
-      <CalorieProgressRing
+      <NutrientProgressRing
         ariaLabel="Calorie progress"
         consumedLabel="1,200"
         objectiveLabel="2,000"
         progress={60}
         overageProgress={0}
+        size="large"
+        nutrient="kcal"
+        unit="kcal"
       />,
     );
 
@@ -32,12 +35,15 @@ describe("CalorieProgressRing", () => {
 
   it("shows the overage ring at 25% after reaching the calorie objective", () => {
     render(
-      <CalorieProgressRing
+      <NutrientProgressRing
         ariaLabel="Calorie progress"
         consumedLabel="2,500"
         objectiveLabel="2,000"
         progress={100}
         overageProgress={25}
+        size="large"
+        nutrient="kcal"
+        unit="kcal"
       />,
     );
 

@@ -11,10 +11,6 @@
   --color-surface-auth-google: var(--surface-auth-google);
   --color-surface-auth-google-disabled: var(--surface-auth-google-disabled);
   --color-surface-auth-google-state: var(--surface-auth-google-state);
-  --color-surface-kcal-subtle: var(--surface-kcal-subtle);
-  --color-surface-protein-subtle: var(--surface-protein-subtle);
-  --color-surface-carbs-subtle: var(--surface-carbs-subtle);
-  --color-surface-fat-subtle: var(--surface-fat-subtle);
   --color-text-primary: var(--text-primary);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
@@ -22,7 +18,6 @@
   --color-text-auth-google: var(--text-auth-google);
   --color-border-subtle: var(--border-subtle);
   --color-border-raised: var(--border-raised);
-  --color-border-kcal-subtle: var(--border-kcal-subtle);
   --color-border-auth-google: var(--border-auth-google);
   --color-border-auth-google-disabled: var(--border-auth-google-disabled);
   --color-accent: var(--accent);
@@ -53,10 +48,6 @@
   --surface-auth-google: #ffffff;
   --surface-auth-google-disabled: #ffffff61;
   --surface-auth-google-state: #303030;
-  --surface-kcal-subtle: #f4f7ff;
-  --surface-protein-subtle: #e7f8f0;
-  --surface-carbs-subtle: #fff5df;
-  --surface-fat-subtle: #f4eaff;
 
   --text-primary: #17202a;
   --text-muted: #7a8794;
@@ -66,15 +57,14 @@
 
   --border-subtle: #e4e9ee;
   --border-raised: #dbe3eb;
-  --border-kcal-subtle: #e3e9ff;
   --border-auth-google: #747775;
   --border-auth-google-disabled: #1f1f1f1f;
 
   --accent: #4f7cff;
-  --nutrient-kcal: #4f7cff;
-  --nutrient-protein: #22b573;
-  --nutrient-carbs: #f5a623;
-  --nutrient-fat: #9b51e0;
+  --nutrient-kcal: #3b82f6;
+  --nutrient-protein: #22c55e;
+  --nutrient-carbs: #f59e0b;
+  --nutrient-fat: #a855f7;
   --progress-track: #e6ebef;
   --chart-grid: #e4e9ee;
   --chart-axis: #7a8794;
@@ -97,10 +87,6 @@
   --surface-auth-google: #131314;
   --surface-auth-google-disabled: #13131461;
   --surface-auth-google-state: #ffffff;
-  --surface-kcal-subtle: #1c2944;
-  --surface-protein-subtle: #17382d;
-  --surface-carbs-subtle: #3b2e17;
-  --surface-fat-subtle: #302044;
 
   --text-primary: #f4f7fb;
   --text-muted: #9aa8b7;
@@ -110,15 +96,14 @@
 
   --border-subtle: #2d3844;
   --border-raised: #3a4858;
-  --border-kcal-subtle: #304369;
   --border-auth-google: #8e918f;
   --border-auth-google-disabled: #8e918f1f;
 
   --accent: #6d91ff;
-  --nutrient-kcal: #6d91ff;
-  --nutrient-protein: #40c98a;
-  --nutrient-carbs: #ffbb4d;
-  --nutrient-fat: #bb79f0;
+  --nutrient-kcal: #3b82f6;
+  --nutrient-protein: #22c55e;
+  --nutrient-carbs: #f59e0b;
+  --nutrient-fat: #a855f7;
   --progress-track: #2c3742;
   --chart-grid: #2d3844;
   --chart-axis: #9aa8b7;

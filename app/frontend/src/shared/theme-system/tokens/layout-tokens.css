@@ -7,7 +7,6 @@
   --spacing-layout-card: var(--size-layout-card);
   --spacing-layout-card-compact: var(--size-layout-card-compact);
   --spacing-layout-card-dense: var(--size-layout-card-dense);
-  --spacing-layout-summary: var(--size-layout-summary);
   --spacing-control-date: var(--size-control-date);
   --spacing-control-icon: var(--size-control-icon);
   --spacing-auth-google-button: var(--size-auth-google-button);
@@ -17,10 +16,13 @@
   --spacing-auth-title-description: var(--size-auth-title-description);
   --spacing-auth-description-button: var(--size-auth-description-button);
   --container-auth-google-button: var(--size-auth-google-button-max-width);
-  --spacing-chart-calorie-ring: var(--size-chart-calorie-ring);
+  --spacing-chart-nutrition-calorie-ring: var(--size-chart-nutrition-calorie-ring);
+  --container-chart-nutrition-macro-ring: var(--size-chart-nutrition-macro-ring);
+  --container-chart-nutrition-macro-row: var(--size-chart-nutrition-macro-row);
+  --spacing-chart-nutrition-row-gap: var(--size-chart-nutrition-row-gap);
+  --spacing-chart-nutrition-section-gap: var(--size-chart-nutrition-section-gap);
+  --spacing-layout-nutrition-card-inline: var(--size-layout-nutrition-card-inline);
   --spacing-chart-weight: var(--size-chart-weight);
-  --spacing-icon-macro: var(--size-icon-macro);
-  --spacing-progress-macro-track: var(--size-progress-macro-track);
   --radius-dashboard-card: var(--radius-dashboard-card);
   --radius-dashboard-control: var(--radius-dashboard-control);
   --radius-dashboard-panel: var(--radius-dashboard-panel);
@@ -31,7 +33,13 @@
   --text-auth-description: var(--font-size-auth-description);
   --text-auth-google-button: var(--font-size-auth-google-button);
   --text-dashboard-metric: var(--font-size-dashboard-metric);
-  --text-dashboard-macro-metric: var(--font-size-dashboard-macro-metric);
+  --text-nutrition-calorie-title: var(--font-size-nutrition-calorie-title);
+  --text-nutrition-macro-title: var(--font-size-nutrition-macro-title);
+  --text-nutrition-calorie-status: var(--font-size-nutrition-calorie-status);
+  --text-nutrition-macro-status: var(--font-size-nutrition-macro-status);
+  --text-nutrition-ring-small-consumed: var(--font-size-nutrition-ring-small-consumed);
+  --text-nutrition-ring-large-objective: var(--font-size-nutrition-ring-large-objective);
+  --text-nutrition-ring-small-objective: var(--font-size-nutrition-ring-small-objective);
 }
 
 :root {
@@ -43,7 +51,6 @@
   --size-layout-card: 1.375rem;
   --size-layout-card-compact: 1.25rem;
   --size-layout-card-dense: 0.875rem;
-  --size-layout-summary: 1.5rem;
   --size-control-date: 2.5rem;
   --size-control-icon: 2.75rem;
   --size-auth-google-button: 2.5rem;
@@ -53,10 +60,13 @@
   --size-auth-google-icon-gap: 0.71875rem;
   --size-auth-title-description: 1.15rem;
   --size-auth-description-button: 1.725rem;
-  --size-chart-calorie-ring: 11.25rem;
+  --size-chart-nutrition-calorie-ring: 11.25rem;
+  --size-chart-nutrition-macro-ring: 10rem;
+  --size-chart-nutrition-macro-row: 42rem;
+  --size-chart-nutrition-row-gap: 0.5rem;
+  --size-chart-nutrition-section-gap: 2rem;
+  --size-layout-nutrition-card-inline: 0.75rem;
   --size-chart-weight: 18rem;
-  --size-icon-macro: 2.375rem;
-  --size-progress-macro-track: 0.5rem;
   --radius-dashboard-card: 1.375rem;
   --radius-dashboard-control: 0.875rem;
   --radius-dashboard-panel: 1.375rem;
@@ -67,7 +77,20 @@
   --font-size-auth-google-button: 1.00625rem;
   --font-size-dashboard-title: 2rem;
   --font-size-dashboard-metric: 2.25rem;
-  --font-size-dashboard-macro-metric: 1.8125rem;
+  --font-size-nutrition-calorie-title: 2.05rem;
+  --font-size-nutrition-macro-title: clamp(0.8rem, 3.25vw, 1.45rem);
+  --font-size-nutrition-calorie-status: 1.25rem;
+  --font-size-nutrition-macro-status: clamp(0.8rem, 3.1vw, 1.1rem);
+  --font-size-nutrition-ring-small-consumed: clamp(0.875rem, 4vw, 1.75rem);
+  --font-size-nutrition-ring-large-objective: 1.25rem;
+  --font-size-nutrition-ring-small-objective: clamp(0.7rem, 3vw, 1.125rem);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --size-chart-nutrition-row-gap: 1.5rem;
+    --size-chart-nutrition-section-gap: 2.5rem;
+  }
 }
 
 @media (min-width: 48rem) {
@@ -77,10 +100,10 @@
     --size-layout-footer-offset: 6.5rem;
     --size-layout-section: 1.75rem;
     --size-layout-card: 2.125rem;
+    --size-layout-nutrition-card-inline: var(--size-layout-card);
     --size-layout-card-compact: 1.625rem;
     --size-layout-card-dense: 1rem;
-    --size-layout-summary: 1.75rem;
-    --size-chart-calorie-ring: 13.125rem;
+    --size-chart-nutrition-calorie-ring: 13.125rem;
     --size-chart-weight: 22rem;
     --size-auth-google-button: 3rem;
     --size-auth-google-button-inline: 0.9rem;
@@ -99,8 +122,18 @@
   }
 }
 
+@media (min-width: 64rem) {
+  :root {
+    --size-chart-nutrition-calorie-ring: 15rem;
+    --size-chart-nutrition-macro-ring: 11rem;
+    --size-chart-nutrition-macro-row: 42rem;
+    --size-chart-nutrition-row-gap: 0rem;
+    --size-chart-nutrition-section-gap: 1.5rem;
+  }
+}
+
 @media (min-width: 80rem) {
   :root {
-    --size-layout-content: 72rem;
+    --size-layout-content: 60rem;
   }
 }

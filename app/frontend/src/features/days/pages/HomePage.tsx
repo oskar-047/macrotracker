@@ -4,10 +4,9 @@ import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { useCurrentSession } from "@/features/auth/hooks/useCurrentSession";
 import { addDays, getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 
-import { DailyCalorieSummary } from "../components/DailyCalorieSummary";
+import { NutritionRingsSummary } from "../components/NutritionRingsSummary";
 import { DailyMealsSummary } from "../components/DailyMealsSummary";
 import { HomeDateNavigator } from "../components/HomeDateNavigator";
-import { MacroNutrientSummary } from "../components/MacroNutrientSummary";
 import { useDayMeals } from "../hooks/useDayMeals";
 import { useDaySummary } from "../hooks/useDaySummary";
 import { useTranslation } from "react-i18next";
@@ -26,45 +25,35 @@ export function HomePage() {
 
   return (
     <main className="gap-layout-section grid">
-      <section className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border">
-        <div className="border-border-subtle pb-layout-section flex flex-col gap-6 border-b lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <h1 className="text-dashboard-title text-text-primary leading-none font-bold tracking-tight">
-              {t("home.summary_title")}
-            </h1>
-            {/* <p className="mt-3 text-sm text-text-muted">{t("home.summary_description")}</p> */}
-          </div>
+      <section className="border-border-subtle rounded-dashboard-card bg-surface-card px-layout-nutrition-card-inline py-layout-card border">
+        <h1 className="sr-only">{t("home.summary_title")}</h1>
+        <NutritionRingsSummary
+          isLoading={summaryQuery.isLoading || sessionQuery.isLoading}
+          nutrition={summaryQuery.summary?.nutrition}
+          objectives={
+            sessionQuery.currentUser
+              ? {
+                  kcal: sessionQuery.currentUser.kcal_objective,
+                  protein: sessionQuery.currentUser.protein_objective,
+                  carbs: sessionQuery.currentUser.carbs_objective,
+                  fat: sessionQuery.currentUser.fat_objective,
+                }
+              : undefined
+          }
+        />
+      </section>
+      <DailyMealsSummary
+        dateNavigator={
           <HomeDateNavigator
             onDateChange={selectDate}
             onNextDay={() => selectDate(addDays(selectedDate, 1))}
             onPreviousDay={() => selectDate(addDays(selectedDate, -1))}
             selectedDate={selectedDate}
           />
-        </div>
-        <div className="pt-layout-section">
-          <DailyCalorieSummary
-            consumedKcal={summaryQuery.summary?.nutrition.kcal}
-            isLoading={summaryQuery.isLoading || sessionQuery.isLoading}
-            objectiveKcal={sessionQuery.currentUser?.kcal_objective}
-          />
-        </div>
-        <div className="mt-layout-section border-border-subtle pt-layout-section border-t">
-          <MacroNutrientSummary
-            isLoading={summaryQuery.isLoading || sessionQuery.isLoading}
-            nutrition={summaryQuery.summary?.nutrition}
-            objectives={
-              sessionQuery.currentUser
-                ? {
-                    protein: sessionQuery.currentUser.protein_objective,
-                    carbs: sessionQuery.currentUser.carbs_objective,
-                    fat: sessionQuery.currentUser.fat_objective,
-                  }
-                : undefined
-            }
-          />
-        </div>
-      </section>
-      <DailyMealsSummary isLoading={dayMealsQuery.isLoading} meals={dayMealsQuery.meals} />
+        }
+        isLoading={dayMealsQuery.isLoading}
+        meals={dayMealsQuery.meals}
+      />
       <ApiErrorMessage error={summaryQuery.error ?? sessionQuery.error ?? dayMealsQuery.error} />
     </main>
   );

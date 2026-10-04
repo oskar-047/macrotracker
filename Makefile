@@ -23,7 +23,7 @@ fmt: fix format
 DC=sudo docker compose
 YML-DEV=-f compose.yml -f compose.dev.yml
 YML-PROD=-f compose.yml -f compose.prod.yml
-YML-TEST=-f compose.test.yml
+YML-TEST=-p kcal_tracker_test -f compose.test.yml
 
 dev:
 	$(DC) ${YML-DEV} up -d

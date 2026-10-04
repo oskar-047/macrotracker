@@ -4,7 +4,6 @@
   "page.description": "Create foods with their nutritional values to use when recording meals.",
   "create.title": "Create food",
   "edit.title": "Edit food",
-  "create.description": "Add a food and its nutritional values per 100 g.",
   "form.name_label": "Name",
   "form.name_placeholder": "Enter the food name",
   "form.nutrition_description": "Enter nutritional values per 100 g.",
