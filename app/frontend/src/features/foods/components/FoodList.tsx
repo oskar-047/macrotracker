@@ -7,11 +7,15 @@ import { defaultMealType, type MealType } from "@/features/meals/model/mealTypes
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { DeleteConfirmationDialog } from "@/shared/components/DeleteConfirmationDialog";
 import { PaginationControls } from "@/shared/components/PaginationControls";
+import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { getLocalDateString } from "@/shared/lib/date/getLocalDateString";
 
 import type { FoodApiResponse, FoodSortField, SortDirection } from "../api/foods.types";
 import { useDeleteFood } from "../hooks/useDeleteFood";
 import { useFoods } from "../hooks/useFoods";
+import { FoodSearchBar } from "./FoodSearchBar";
+
+const FOOD_SEARCH_DEBOUNCE_MILLISECONDS = 300;
 
 type FoodListProps = {
   defaultDate?: string;
@@ -21,9 +25,15 @@ type FoodListProps = {
 export function FoodList({ defaultDate = getLocalDateString(), onEdit }: FoodListProps) {
   const { t } = useTranslation("foods");
   const [page, setPage] = useState(1);
+  const [searchName, setSearchName] = useState("");
+  const debouncedSearchName = useDebouncedValue(
+    searchName.trim(),
+    FOOD_SEARCH_DEBOUNCE_MILLISECONDS,
+  );
   const [sortBy, setSortBy] = useState<FoodSortField>("name");
   const [direction, setDirection] = useState<SortDirection>("asc");
   const { foods, pagination, error, isLoading } = useFoods({
+    name: debouncedSearchName || undefined,
     page,
     sort_by: sortBy,
     direction,
@@ -34,6 +44,11 @@ export function FoodList({ defaultDate = getLocalDateString(), onEdit }: FoodLis
   function handleSortChange(value: FoodSortField) {
     setPage(1);
     setSortBy(value);
+  }
+
+  function handleSearchChange(value: string) {
+    setPage(1);
+    setSearchName(value);
   }
 
   return (
@@ -78,12 +93,18 @@ export function FoodList({ defaultDate = getLocalDateString(), onEdit }: FoodLis
         </div>
       </div>
 
+      <div className="mt-4">
+        <FoodSearchBar onChange={handleSearchChange} value={searchName} />
+      </div>
+
       <ApiErrorMessage error={error ?? deleteMutation.error} />
 
       {isLoading ? (
         <p className="text-text-muted mt-5 text-sm">{t("list.loading")}</p>
       ) : foods.length === 0 ? (
-        <p className="text-text-muted mt-5 text-sm">{t("list.empty")}</p>
+        <p className="text-text-muted mt-5 text-sm">
+          {t(debouncedSearchName ? "list.no_results" : "list.empty")}
+        </p>
       ) : (
         <ul className="mt-5 grid gap-3">
           {foods.map((food) => (

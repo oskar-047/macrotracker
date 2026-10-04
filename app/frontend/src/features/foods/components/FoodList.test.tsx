@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -161,6 +161,87 @@ describe("FoodList", () => {
     await user.click(screen.getByRole("button", { name: "pagination.next" }));
     await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "name");
     expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "name", direction: "desc" });
+  });
+
+  it("passes the trimmed search name and removes the filter when cleared", async () => {
+    const user = userEvent.setup();
+    render(<FoodList onEdit={vi.fn()} />);
+    const search = screen.getByRole("searchbox", { name: "list.search_label" });
+
+    await user.type(search, "  rice  ");
+
+    await waitFor(() =>
+      expect(useFoods).toHaveBeenLastCalledWith({
+        name: "rice",
+        page: 1,
+        sort_by: "name",
+        direction: "asc",
+      }),
+    );
+
+    await user.clear(search);
+
+    await waitFor(() =>
+      expect(useFoods).toHaveBeenLastCalledWith({
+        name: undefined,
+        page: 1,
+        sort_by: "name",
+        direction: "asc",
+      }),
+    );
+  });
+
+  it("resets the page and preserves sorting when searching", async () => {
+    const user = userEvent.setup();
+    vi.mocked(useFoods).mockReturnValue({
+      foods: [food],
+      pagination: { page: 1, perPage: 10, total: 20 },
+      error: undefined,
+      isError: false,
+      isLoading: false,
+    });
+    render(<FoodList onEdit={vi.fn()} />);
+
+    await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "kcal");
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "list.direction_label" }),
+      "desc",
+    );
+    await user.click(screen.getByRole("button", { name: "pagination.next" }));
+    expect(useFoods).toHaveBeenLastCalledWith({
+      name: undefined,
+      page: 2,
+      sort_by: "kcal",
+      direction: "desc",
+    });
+
+    await user.type(screen.getByRole("searchbox", { name: "list.search_label" }), "rice");
+
+    await waitFor(() =>
+      expect(useFoods).toHaveBeenLastCalledWith({
+        name: "rice",
+        page: 1,
+        sort_by: "kcal",
+        direction: "desc",
+      }),
+    );
+  });
+
+  it("shows a no-results message for an empty search result", async () => {
+    const user = userEvent.setup();
+    vi.mocked(useFoods).mockReturnValue({
+      foods: [],
+      pagination: null,
+      error: undefined,
+      isError: false,
+      isLoading: false,
+    });
+    render(<FoodList onEdit={vi.fn()} />);
+
+    await user.type(screen.getByRole("searchbox", { name: "list.search_label" }), "rice");
+
+    expect(await screen.findByText("list.no_results")).toBeInTheDocument();
+    expect(screen.queryByText("list.empty")).not.toBeInTheDocument();
   });
 
   it("opens the meal tracker and submits its values", async () => {

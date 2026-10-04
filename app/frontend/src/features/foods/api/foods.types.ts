@@ -29,6 +29,7 @@ export type FoodListApiResponse = {
 };
 
 export type FoodListApiFilters = {
+  name?: string;
   page?: number;
   per_page?: number;
   sort_by?: FoodSortField;
