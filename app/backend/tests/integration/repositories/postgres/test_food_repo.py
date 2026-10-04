@@ -331,6 +331,126 @@ class TestListFoods:
         assert result.total == 3
 
 
+    @pytest.mark.parametrize(
+        ("name", "threshold", "expected_names"),
+        [
+            ("ARROZ", 1.0, ["Arroz integral cocido"]),
+            ("arro", 0.79, ["Arroz integral cocido"]),
+            ("arro", 0.81, []),
+            ("pechga", 0.3, ["Pechuga de pollo"]),
+            ("unknown", 0.9, []),
+        ],
+    )
+    def test_filters_by_word_similarity(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+        name: str,
+        threshold: float,
+        expected_names: list[str],
+    ) -> None:
+        food_factory(user_id=persisted_user.id, name="Arroz integral cocido")
+        food_factory(user_id=persisted_user.id, name="Pechuga de pollo")
+        food_factory(user_id=persisted_user.id, name="Manzana")
+
+        result = food_repo.list_foods(
+            persisted_user.id,
+            FoodFilters(name=name, min_word_similarity=threshold),
+        )
+
+        assert [food.name for food in result.items] == expected_names
+        assert result.total == len(expected_names)
+
+    @pytest.mark.parametrize("include_deleted", [False, True])
+    def test_search_respects_ownership_and_deleted_filter(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+        persisted_other_user: OrmUser,
+        include_deleted: bool,
+    ) -> None:
+        active = food_factory(user_id=persisted_user.id, name="Rice")
+        deleted = food_factory(
+            user_id=persisted_user.id, name="Rice", deleted_at=DELETED_AT
+        )
+        food_factory(user_id=persisted_other_user.id, name="Rice")
+        food_factory(user_id=persisted_user.id, name="Apple")
+
+        result = food_repo.list_foods(
+            persisted_user.id,
+            FoodFilters(
+                name="rice", min_word_similarity=1, include_deleted=include_deleted
+            ),
+        )
+
+        expected_ids = [active.id, deleted.id] if include_deleted else [active.id]
+        assert [food.id for food in result.items] == expected_ids
+        assert result.total == len(expected_ids)
+
+    @pytest.mark.parametrize("direction", [SortDirection.ASC, SortDirection.DESC])
+    def test_orders_by_relevance_then_requested_sort_and_id(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+        direction: SortDirection,
+    ) -> None:
+        partial = food_factory(
+            user_id=persisted_user.id, name="Arro", kcal=Decimal("200")
+        )
+        high = food_factory(
+            user_id=persisted_user.id, name="Arroz", kcal=Decimal("300")
+        )
+        low = food_factory(
+            user_id=persisted_user.id, name="Arroz integral", kcal=Decimal("100")
+        )
+        same_kcal = food_factory(
+            user_id=persisted_user.id, name="Arroz cocido", kcal=Decimal("100")
+        )
+
+        result = food_repo.list_foods(
+            persisted_user.id,
+            FoodFilters(name="arroz", sort_by=FoodSortField.KCAL, direction=direction),
+        )
+
+        exact_ids = (
+            [low.id, same_kcal.id, high.id]
+            if direction == SortDirection.ASC
+            else [high.id, low.id, same_kcal.id]
+        )
+        assert [food.id for food in result.items] == [*exact_ids, partial.id]
+
+    def test_paginates_search_results_with_filtered_total(
+        self,
+        food_repo: PostgresFoodRepo,
+        food_factory: Callable[..., OrmFood],
+        persisted_user: OrmUser,
+    ) -> None:
+        food_factory(user_id=persisted_user.id, name="Rice", kcal=Decimal("100"))
+        second = food_factory(
+            user_id=persisted_user.id, name="Brown rice", kcal=Decimal("200")
+        )
+        food_factory(user_id=persisted_user.id, name="Apple")
+
+        result = food_repo.list_foods(
+            persisted_user.id,
+            FoodFilters(
+                name="rice",
+                min_word_similarity=1,
+                sort_by=FoodSortField.KCAL,
+                page=2,
+                per_page=1,
+            ),
+        )
+
+        assert [food.id for food in result.items] == [second.id]
+        assert result.page == 2
+        assert result.per_page == 1
+        assert result.total == 2
+
+
 # === UPDATE ===
 
 

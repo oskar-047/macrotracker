@@ -202,6 +202,8 @@ class TestListFoods:
                 "sort_by": sort_by.value,
                 "direction": "desc",
                 "include_deleted": "true",
+                "name": "  rice  ",
+                "min_word_similarity": 0.8,
             },
         )
 
@@ -220,15 +222,53 @@ class TestListFoods:
                 sort_by=sort_by,
                 direction=SortDirection.DESC,
                 include_deleted=True,
+                name="rice",
+                min_word_similarity=0.8,
             ),
         )
 
-    def test_rejects_invalid_page_size(
+    @pytest.mark.parametrize("threshold", [None, 0.0, 1.0])
+    def test_maps_search_threshold_default_and_boundaries(
         self,
         client: TestClient,
         food_service: Mock,
+        threshold: float | None,
     ) -> None:
-        response = client.get("/api/v1/foods", params={"per_page": 101})
+        food_service.list_foods.return_value = FoodListOut(
+            items=[], page=1, per_page=20, total=0
+        )
+        params = {"name": "rice"}
+        if threshold is not None:
+            params["min_word_similarity"] = str(threshold)
+
+        response = client.get("/api/v1/foods", params=params)
+
+        assert response.status_code == 200
+        food_service.list_foods.assert_called_once_with(
+            USER_ID,
+            FoodFilters(
+                name="rice",
+                min_word_similarity=0.3 if threshold is None else threshold,
+            ),
+        )
+
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {"per_page": 101},
+            {"name": ""},
+            {"name": "   "},
+            {"min_word_similarity": -0.1},
+            {"min_word_similarity": 1.1},
+        ],
+    )
+    def test_rejects_invalid_filters(
+        self,
+        client: TestClient,
+        food_service: Mock,
+        params: dict[str, str | int | float],
+    ) -> None:
+        response = client.get("/api/v1/foods", params=params)
 
         assert response.status_code == 422
         food_service.list_foods.assert_not_called()
