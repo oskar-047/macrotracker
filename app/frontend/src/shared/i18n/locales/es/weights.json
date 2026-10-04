@@ -19,6 +19,10 @@
   "statistics.empty": "No hay datos de peso disponibles para este periodo.",
   "statistics.chart_label": "Gráfica de evolución diaria del peso",
   "statistics.weight_series": "Peso (kg)",
+  "statistics.interpolate_weight": "Interpolar días sin mediciones",
+  "statistics.weight_recorded": "Peso medido",
+  "statistics.weight_interpolated": "Peso estimado (interpolado)",
+  "statistics.weight_carried_forward": "Último peso conocido (sin nueva medición)",
   "statistics.kcal_series": "Calorías (kcal)",
   "statistics.show_kcal": "Mostrar kcal",
   "statistics.hide_kcal": "Ocultar kcal"

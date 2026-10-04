@@ -26,6 +26,7 @@ type RangeSelection = "7" | "14" | "30" | "90" | "custom";
 type WeightChartPoint = {
   date: string;
   weight: number | null;
+  weightSource: "recorded" | "interpolated" | "carried_forward" | null;
   kcal: number | null;
 };
 
@@ -41,6 +42,7 @@ export function WeightStatsSection() {
   const [rangeSelection, setRangeSelection] = useState<RangeSelection>("30");
   const [customDays, setCustomDays] = useState("30");
   const [showKcal, setShowKcal] = useState(false);
+  const [interpolateWeight, setInterpolateWeight] = useState(true);
   const debouncedCustomDays = useDebouncedValue(customDays, CUSTOM_DAYS_DEBOUNCE_MILLISECONDS);
   const language = i18n.resolvedLanguage ?? i18n.language;
   const rangeDays = getRangeDays(rangeSelection, debouncedCustomDays);
@@ -56,10 +58,12 @@ export function WeightStatsSection() {
         weightStatsQuery.weights,
         weightStatsQuery.previousWeight,
         daySummariesQuery.summaries,
+        interpolateWeight,
       ),
     [
       daySummariesQuery.summaries,
       fromDate,
+      interpolateWeight,
       rangeDays,
       weightStatsQuery.previousWeight,
       weightStatsQuery.weights,
@@ -197,6 +201,17 @@ export function WeightStatsSection() {
                     borderRadius: "var(--radius-dashboard-control)",
                     color: "var(--text-primary)",
                   }}
+                  formatter={(value, name, item) => {
+                    if (item.dataKey === "weight") {
+                      const point = item.payload as WeightChartPoint;
+                      return [
+                        formatWeightTick(Number(value), language, true),
+                        t(`statistics.weight_${point.weightSource}`),
+                      ];
+                    }
+
+                    return [formatKcalTick(Number(value), language, false), name];
+                  }}
                   labelFormatter={(value) => formatChartDate(String(value), language, false)}
                 />
                 <Legend
@@ -209,7 +224,7 @@ export function WeightStatsSection() {
                 <Line
                   connectNulls={false}
                   dataKey="weight"
-                  dot={false}
+                  dot={interpolateWeight ? false : { r: 3 }}
                   isAnimationActive={false}
                   name={t("statistics.weight_series")}
                   stroke="var(--chart-weight-line)"
@@ -240,18 +255,29 @@ export function WeightStatsSection() {
         )}
       </div>
 
-      <button
-        aria-pressed={showKcal}
-        className={`h-control-icon rounded-dashboard-control focus-visible:outline-accent mt-4 w-full cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.02] sm:w-auto ${
-          showKcal
-            ? "border-accent bg-accent text-text-inverse"
-            : "border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft"
-        }`}
-        onClick={() => setShowKcal((currentValue) => !currentValue)}
-        type="button"
-      >
-        {showKcal ? t("statistics.hide_kcal") : t("statistics.show_kcal")}
-      </button>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <label className="text-text-primary flex cursor-pointer items-center gap-2 text-sm">
+          <input
+            checked={interpolateWeight}
+            className="accent-accent focus-visible:outline-accent h-4 w-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
+            onChange={(event) => setInterpolateWeight(event.target.checked)}
+            type="checkbox"
+          />
+          {t("statistics.interpolate_weight")}
+        </label>
+        <button
+          aria-pressed={showKcal}
+          className={`h-control-icon rounded-dashboard-control focus-visible:outline-accent w-full cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.02] sm:w-auto ${
+            showKcal
+              ? "border-accent bg-accent text-text-inverse"
+              : "border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft"
+          }`}
+          onClick={() => setShowKcal((currentValue) => !currentValue)}
+          type="button"
+        >
+          {showKcal ? t("statistics.hide_kcal") : t("statistics.show_kcal")}
+        </button>
+      </div>
     </section>
   );
 }
@@ -275,24 +301,54 @@ function buildChartData(
   weights: WeightApiResponse[],
   previousWeight: WeightApiResponse | null,
   daySummaries: DaySummaryApiResponse[],
+  interpolateWeight: boolean,
 ): WeightChartPoint[] {
-  const weightsByDate = new Map(weights.map((weight) => [weight.date, Number(weight.weight)]));
+  const measurements = [...(previousWeight ? [previousWeight] : []), ...weights]
+    .sort((first, second) => first.date.localeCompare(second.date))
+    .map((measurement) => ({
+      date: measurement.date,
+      day: Date.parse(measurement.date) / 86_400_000,
+      weight: Number(measurement.weight),
+    }));
   const kcalByDate = new Map(
     daySummaries.map((summary) => [summary.date, Number(summary.nutrition.kcal)]),
   );
-  let currentWeight = previousWeight ? Number(previousWeight.weight) : null;
+  let nextMeasurementIndex = 0;
 
   return Array.from({ length: rangeDays }, (_, index) => {
     const date = addDays(fromDate, index);
-    const recordedWeight = weightsByDate.get(date);
+    const day = Date.parse(date) / 86_400_000;
 
-    if (recordedWeight !== undefined) {
-      currentWeight = recordedWeight;
+    while (
+      nextMeasurementIndex < measurements.length &&
+      measurements[nextMeasurementIndex].date <= date
+    ) {
+      nextMeasurementIndex += 1;
+    }
+
+    const previous = measurements[nextMeasurementIndex - 1];
+    const next = measurements[nextMeasurementIndex];
+    let weight: number | null = null;
+    let weightSource: WeightChartPoint["weightSource"] = null;
+
+    if (previous?.date === date) {
+      weight = previous.weight;
+      weightSource = "recorded";
+    } else if (interpolateWeight && previous) {
+      if (next) {
+        const fraction = (day - previous.day) / (next.day - previous.day);
+        weight = previous.weight + (next.weight - previous.weight) * fraction;
+        weightSource = "interpolated";
+      } else {
+        weight = previous.weight;
+        weightSource = "carried_forward";
+      }
     }
 
     return {
       date,
-      weight: currentWeight,
+      weight,
+      weightSource,
       kcal: kcalByDate.get(date) ?? null,
     };
   });

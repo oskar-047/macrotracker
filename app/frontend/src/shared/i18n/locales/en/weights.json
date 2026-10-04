@@ -19,6 +19,10 @@
   "statistics.empty": "No weight data is available for this period.",
   "statistics.chart_label": "Daily weight progress chart",
   "statistics.weight_series": "Weight (kg)",
+  "statistics.interpolate_weight": "Interpolate days without measurements",
+  "statistics.weight_recorded": "Measured weight",
+  "statistics.weight_interpolated": "Estimated weight (interpolated)",
+  "statistics.weight_carried_forward": "Last known weight (no new measurement)",
   "statistics.kcal_series": "Calories (kcal)",
   "statistics.show_kcal": "Show kcal",
   "statistics.hide_kcal": "Hide kcal"
