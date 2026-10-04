@@ -121,7 +121,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
   return (
     <article
       aria-busy={mealMutation.isPatching}
-      className={`rounded-dashboard-control p-layout-card-dense cursor-pointer border transition-colors motion-reduce:transition-none ${
+      className={`rounded-dashboard-control p-layout-card-dense cursor-pointer border transition hover:scale-[1.01] active:scale-[1.01] motion-reduce:transition-none ${
         meal.consumed
           ? "border-status-success bg-surface-meal-consumed"
           : "border-border-raised bg-surface-raised"
@@ -155,7 +155,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
           <button
             aria-controls={editorId}
             aria-expanded={isEditing}
-            className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isDeleting}
             onClick={() => {
               if (!isEditing && !mealMutation.isPatching) {
@@ -168,7 +168,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
             {t("actions.edit", { ns: "common" })}
           </button>
           <button
-            className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-status-danger hover:text-text-inverse cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-status-danger active:bg-status-danger hover:text-text-inverse active:text-text-inverse cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isDeleting || mealMutation.isPatching}
             onClick={() => onDelete(meal.id)}
             type="button"

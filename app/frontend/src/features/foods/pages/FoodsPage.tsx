@@ -84,11 +84,11 @@ export function FoodsPage() {
           className="pt-layout-section"
           ref={foodFormSectionRef}
         >
-          <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border">
+          <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft overflow-hidden border">
             <button
               aria-controls="food-create-form"
               aria-expanded={isCreateFormOpen}
-              className="group focus-visible:outline-accent flex w-full cursor-pointer items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="group rounded-dashboard-panel p-layout-card-compact focus-visible:outline-accent hover:bg-surface-raised active:bg-surface-raised flex w-full cursor-pointer items-center justify-between gap-4 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
               onClick={toggleFoodForm}
               type="button"
             >
@@ -101,15 +101,13 @@ export function FoodsPage() {
               <ChevronIcon isOpen={isCreateFormOpen} />
             </button>
             <div
-              className={`grid overflow-hidden transition-[grid-template-rows,margin,opacity] duration-200 ease-out ${
-                isCreateFormOpen
-                  ? "mt-4 grid-rows-[1fr] opacity-100"
-                  : "mt-0 grid-rows-[0fr] opacity-0"
+              className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                isCreateFormOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
               id="food-create-form"
             >
               <div className="min-h-0">
-                <div className="border-border-subtle border-t pt-4">
+                <div className="mx-layout-card-compact border-border-subtle mb-layout-card-compact border-t pt-4">
                   <p className="text-text-muted mb-4 text-sm">{t("form.nutrition_description")}</p>
                   <ApiErrorMessage error={createMutation.error ?? patchMutation.error} />
                   {feedback ? (

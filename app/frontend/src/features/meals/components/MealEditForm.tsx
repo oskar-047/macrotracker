@@ -83,14 +83,14 @@ export function MealEditForm({
       </div>
       <div className="flex gap-2">
         <button
-          className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={isPatching || !isValid}
           type="submit"
         >
           {isPatching ? t("edit.saving") : t("actions.save", { ns: "common" })}
         </button>
         <button
-          className="h-control-icon rounded-dashboard-control border-border-subtle text-text-primary focus-visible:outline-accent hover:bg-surface-soft cursor-pointer border px-5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-control-icon rounded-dashboard-control border-border-subtle text-text-primary focus-visible:outline-accent hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={isPatching}
           onClick={onClose}
           type="button"

@@ -47,14 +47,14 @@ export function DeleteConfirmationDialog({
       </p>
       <div className="mt-5 flex flex-wrap justify-end gap-2">
         <button
-          className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft cursor-pointer border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           onClick={onCancel}
           type="button"
         >
           {t("actions.cancel")}
         </button>
         <button
-          className="bg-status-danger text-text-inverse focus-visible:outline-status-danger rounded-dashboard-control cursor-pointer px-4 py-2 text-sm font-bold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="bg-status-danger text-text-inverse focus-visible:outline-status-danger rounded-dashboard-control cursor-pointer px-4 py-2 text-sm font-bold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-90"
           onClick={onConfirm}
           type="button"
         >

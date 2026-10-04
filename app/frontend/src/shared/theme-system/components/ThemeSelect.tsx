@@ -21,7 +21,7 @@ export function ThemeSelect({ className, labelClassName, selectClassName }: Them
       <span className={labelClassName}>{t("theme.select_label")}</span>
       <select
         className={[
-          "border-border-subtle bg-surface-card text-text-primary focus:border-accent w-full rounded-md border px-3 py-2 transition outline-none",
+          "border-border-subtle bg-surface-card text-text-primary focus:border-accent w-full cursor-pointer rounded-md border px-3 py-2 transition outline-none",
           selectClassName,
         ]
           .filter(Boolean)

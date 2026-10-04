@@ -242,10 +242,10 @@ export function WeightStatsSection() {
 
       <button
         aria-pressed={showKcal}
-        className={`h-control-icon rounded-dashboard-control focus-visible:outline-accent mt-4 w-full cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto ${
+        className={`h-control-icon rounded-dashboard-control focus-visible:outline-accent mt-4 w-full cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.02] sm:w-auto ${
           showKcal
             ? "border-accent bg-accent text-text-inverse"
-            : "border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft"
+            : "border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft"
         }`}
         onClick={() => setShowKcal((currentValue) => !currentValue)}
         type="button"

@@ -114,7 +114,7 @@ export function SettingsPage() {
                       <p className="text-text-muted truncate text-sm">{account.email}</p>
                     </div>
                     <button
-                      className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-surface-card cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-surface-card active:bg-surface-card cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
                       disabled={deleteAccountMutation.isDeleting}
                       onClick={() => void deleteAccountMutation.deleteOAuthAccount(account.id)}
                       type="button"
@@ -133,7 +133,7 @@ export function SettingsPage() {
             </h2>
             <div className="mt-layout-section grid gap-3">
               <button
-                className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-raised focus-visible:outline-accent cursor-pointer border px-5 text-sm font-bold transition hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-raised active:bg-surface-raised focus-visible:outline-accent cursor-pointer border px-5 text-sm font-bold transition hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={logoutMutation.isMutating}
                 onClick={() => void handleLogout()}
                 type="button"
@@ -141,7 +141,7 @@ export function SettingsPage() {
                 {logoutMutation.isMutating ? t("sessions.signing_out") : t("sessions.sign_out")}
               </button>
               <button
-                className="border-status-danger text-status-danger focus-visible:outline-status-danger h-control-icon rounded-dashboard-control hover:bg-status-danger hover:text-text-inverse cursor-pointer border px-5 text-sm font-bold transition hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="border-status-danger text-status-danger focus-visible:outline-status-danger h-control-icon rounded-dashboard-control hover:bg-status-danger active:bg-status-danger hover:text-text-inverse active:text-text-inverse cursor-pointer border px-5 text-sm font-bold transition hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={revokeAllMutation.isRevoking}
                 onClick={() => void handleRevokeAllSessions()}
                 type="button"

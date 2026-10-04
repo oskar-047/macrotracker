@@ -54,7 +54,7 @@ export function LanguageSelect({
         value={selectedLanguage}
         onChange={handleLanguageChange}
         className={[
-          "border-border-subtle bg-surface-card text-text-primary focus:border-accent rounded border px-3 py-2 transition outline-none",
+          "border-border-subtle bg-surface-card text-text-primary focus:border-accent cursor-pointer rounded border px-3 py-2 transition outline-none",
           selectClassName,
         ]
           .filter(Boolean)

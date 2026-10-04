@@ -12,7 +12,7 @@ export function SessionExpiredPage() {
           {t("session_expired.description")}
         </p>
         <Link
-          className="mt-layout-section h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent inline-flex w-full items-center justify-center px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="mt-layout-section h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent inline-flex w-full items-center justify-center px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90"
           to="/login"
         >
           {t("session_expired.login_action")}

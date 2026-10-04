@@ -31,13 +31,16 @@ export function AppShell() {
               {pathname !== "/home" ? (
                 <Link
                   aria-label={t("navigation.back_home")}
-                  className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary hover:bg-surface-soft grid cursor-pointer place-items-center border transition hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft grid cursor-pointer place-items-center border transition hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.04]"
                   to={homeLink}
                 >
                   <ArrowLeftIcon />
                 </Link>
               ) : null}
-              <Link className="text-text-primary text-2xl font-bold tracking-tight" to={homeLink}>
+              <Link
+                className="text-text-primary cursor-pointer text-2xl font-bold tracking-tight transition-transform hover:scale-[1.02] active:scale-[1.02]"
+                to={homeLink}
+              >
                 {t("app.name")}
               </Link>
             </div>
@@ -46,7 +49,7 @@ export function AppShell() {
               <ThemeSelect labelClassName="sr-only" selectClassName={headerSelectClassName} />
               <Link
                 aria-label={t("navigation.settings")}
-                className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary grid place-items-center border focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft grid cursor-pointer place-items-center border transition hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.04]"
                 to="/settings"
               >
                 <SettingsIcon />

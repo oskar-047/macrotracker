@@ -107,7 +107,7 @@ export function AccountSettingsForm({
         </p>
         <div className="flex flex-wrap gap-3">
           <button
-            className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isSubmitting}
             type="submit"
           >
@@ -116,7 +116,7 @@ export function AccountSettingsForm({
           <button
             aria-controls={calculatorId}
             aria-expanded={isCalculatorOpen}
-            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isSubmitting}
             onClick={() => setIsCalculatorOpen((isOpen) => !isOpen)}
             type="button"
@@ -131,14 +131,14 @@ export function AccountSettingsForm({
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <button
-                className="rounded-dashboard-control border-border-subtle text-text-primary hover:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="rounded-dashboard-control border-border-subtle text-text-primary hover:bg-surface-soft active:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 py-2 text-sm font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
                 onClick={() => setShowMacroWarning(false)}
                 type="button"
               >
                 {t("profile.form.review")}
               </button>
               <button
-                className="rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-4 py-2 text-sm font-bold hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-4 py-2 text-sm font-bold transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={isSubmitting}
                 type="submit"
                 value="save-anyway"

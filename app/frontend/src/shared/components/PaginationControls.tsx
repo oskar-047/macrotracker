@@ -19,7 +19,7 @@ export function PaginationControls({
   return (
     <div className="mt-layout-section flex flex-wrap items-center justify-between gap-3">
       <button
-        className="h-control-date rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        className="h-control-date rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
         type="button"
@@ -30,7 +30,7 @@ export function PaginationControls({
         {t("pagination.status", { page, total: totalPages })}
       </span>
       <button
-        className="h-control-date rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        className="h-control-date rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft focus-visible:outline-accent cursor-pointer border px-4 text-sm font-bold transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
         type="button"

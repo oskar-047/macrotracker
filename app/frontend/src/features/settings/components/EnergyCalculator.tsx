@@ -119,7 +119,7 @@ export function EnergyCalculator({ id, onEstimate }: EnergyCalculatorProps) {
           </label>
         </div>
         <button
-          className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 sm:justify-self-start"
+          className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-90 sm:justify-self-start"
           type="submit"
         >
           {t("calculator.calculate")}

@@ -5,13 +5,13 @@ import { getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 
 const actionLayoutClassName =
   "flex min-h-control-icon items-center justify-center gap-2 rounded-dashboard-control px-2 text-xs font-bold sm:text-sm";
-const interactiveActionClassName = `${actionLayoutClassName} focus-visible:outline-accent cursor-pointer transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2`;
+const interactiveActionClassName = `${actionLayoutClassName} focus-visible:outline-accent cursor-pointer transition hover:scale-[1.02] active:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2`;
 const unavailableActionClassName = `${actionLayoutClassName} cursor-default text-text-muted opacity-70`;
 
 function getActionClassName(isActive: boolean): string {
   const stateClassName = isActive
-    ? "bg-surface-navigation-active text-text-navigation-active hover:bg-surface-navigation-active-hover"
-    : "text-text-muted hover:bg-surface-soft hover:text-text-primary";
+    ? "bg-surface-navigation-active text-text-navigation-active hover:bg-surface-navigation-active-hover active:bg-surface-navigation-active-hover"
+    : "text-text-muted hover:bg-surface-soft active:bg-surface-soft hover:text-text-primary active:text-text-primary";
 
   return `${interactiveActionClassName} ${stateClassName}`;
 }

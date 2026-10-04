@@ -154,7 +154,7 @@ function FoodCard({ defaultDate, food, isDeleting, onDelete, onEdit }: FoodCardP
   const trackerId = `food-meal-tracker-${food.id}`;
 
   return (
-    <article className="group rounded-dashboard-control border-border-raised bg-surface-raised border transition-transform hover:scale-[1.01]">
+    <article className="group rounded-dashboard-control border-border-raised bg-surface-raised border transition-transform hover:scale-[1.01] active:scale-[1.01]">
       <div className="relative">
         <button
           aria-controls={trackerId}
@@ -177,14 +177,14 @@ function FoodCard({ defaultDate, food, isDeleting, onDelete, onEdit }: FoodCardP
           </div>
           <div className="pointer-events-auto relative z-10 flex shrink-0 gap-2">
             <button
-              className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03]"
               onClick={onEdit}
               type="button"
             >
               {t("actions.edit", { ns: "common" })}
             </button>
             <button
-              className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isDeleting}
               onClick={onDelete}
               type="button"
@@ -299,7 +299,7 @@ function FoodMealTracker({ date, foodId, onDateChange }: FoodMealTrackerProps) {
         </p>
       ) : null}
       <button
-        className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:justify-self-start"
+        className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:justify-self-start"
         disabled={mutation.isCreating || quantity === ""}
         type="submit"
       >
