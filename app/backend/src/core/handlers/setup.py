@@ -16,14 +16,12 @@ from .exception_handlers import (
     not_found_exception_handler,
     unauthorized_exception_handler,
     validation_exception_handler,
-    value_error_exception_handler,
 )
 
 
 def setup_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(StarletteHTTPException, http_exception_handler)
     app.add_exception_handler(RequestValidationError, validation_exception_handler)
-    app.add_exception_handler(ValueError, value_error_exception_handler)
     app.add_exception_handler(EntityNotFoundError, not_found_exception_handler)
     app.add_exception_handler(UnauthorizedError, unauthorized_exception_handler)
     app.add_exception_handler(

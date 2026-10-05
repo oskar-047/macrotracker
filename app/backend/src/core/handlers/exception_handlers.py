@@ -230,27 +230,6 @@ async def validation_exception_handler(
     )
 
 
-async def value_error_exception_handler(
-    request: Request,
-    exc: Exception,
-) -> JSONResponse:
-    if not isinstance(exc, ValueError):
-        raise TypeError(
-            "value_error_exception_handler received an unexpected exception type"
-        )
-    problem = ProblemDetail(
-        title=HTTPStatus.UNPROCESSABLE_ENTITY.phrase,
-        status=HTTPStatus.UNPROCESSABLE_ENTITY,
-        detail="Invalid value for this operation.",
-        instance=_get_problem_instance(request),
-    )
-    return JSONResponse(
-        status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
-        content=problem.model_dump(exclude_none=True),
-        media_type="application/problem+json",
-    )
-
-
 async def not_found_exception_handler(
     request: Request,
     exc: Exception,
