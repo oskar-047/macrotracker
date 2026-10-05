@@ -118,7 +118,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
   const { i18n, t } = useTranslation("days");
   const language = i18n.resolvedLanguage ?? i18n.language;
   const [isEditing, setIsEditing] = useState(false);
-  const mealMutation = usePatchMeal();
+  const mealMutation = usePatchMeal(meal.meal_date);
   const [editSession, setEditSession] = useState(0);
   const editorId = `meal-editor-${meal.id}`;
 
