@@ -330,7 +330,6 @@ class TestListFoods:
         assert result.per_page == 1
         assert result.total == 3
 
-
     @pytest.mark.parametrize(
         ("name", "threshold", "expected_names"),
         [
