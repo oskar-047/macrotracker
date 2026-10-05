@@ -4,13 +4,13 @@ import { getCurrentUser } from "../api/auth.api";
 import { authKeys } from "../api/auth.keys";
 import { HttpError } from "@/shared/api/HttpError";
 
-type UseCurrentSessionResult = {
+type UseCurrentUserResult = {
   currentUser: CurrentUserApiResponse | null;
   error: unknown;
   isLoading: boolean;
 };
 
-export function useCurrentSession(): UseCurrentSessionResult {
+export function useCurrentUser(): UseCurrentUserResult {
   const { data, error, isLoading } = useSWR<CurrentUserApiResponse>(
     authKeys.currentUser,
     getCurrentUser,

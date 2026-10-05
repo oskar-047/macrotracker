@@ -2,11 +2,11 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
-import { useCurrentSession } from "../hooks/useCurrentSession";
+import { useCurrentUser } from "../hooks/useCurrentUser";
 import { ProtectedRoute } from "./ProtectedRoute";
 
-vi.mock("../hooks/useCurrentSession", () => ({
-  useCurrentSession: vi.fn(),
+vi.mock("../hooks/useCurrentUser", () => ({
+  useCurrentUser: vi.fn(),
 }));
 
 vi.mock("react-i18next", () => ({
@@ -40,7 +40,7 @@ function renderProtectedRoute(initialEntry = "/private") {
 
 describe("ProtectedRoute", () => {
   it("shows the loading message while the session is being checked", () => {
-    vi.mocked(useCurrentSession).mockReturnValue({
+    vi.mocked(useCurrentUser).mockReturnValue({
       currentUser: null,
       error: null,
       isLoading: true,
@@ -53,7 +53,7 @@ describe("ProtectedRoute", () => {
   });
 
   it("shows an alert when checking the session fails", () => {
-    vi.mocked(useCurrentSession).mockReturnValue({
+    vi.mocked(useCurrentUser).mockReturnValue({
       currentUser: null,
       error: new Error("Session check failed"),
       isLoading: false,
@@ -66,7 +66,7 @@ describe("ProtectedRoute", () => {
   });
 
   it("redirects an unauthenticated user to login with the original URL", () => {
-    vi.mocked(useCurrentSession).mockReturnValue({
+    vi.mocked(useCurrentUser).mockReturnValue({
       currentUser: null,
       error: null,
       isLoading: false,
@@ -80,7 +80,7 @@ describe("ProtectedRoute", () => {
   });
 
   it("renders the protected route for an authenticated user", () => {
-    vi.mocked(useCurrentSession).mockReturnValue({
+    vi.mocked(useCurrentUser).mockReturnValue({
       currentUser: {
         id: 1,
         name: "Test User",

@@ -1,11 +1,11 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { useCurrentSession } from "../hooks/useCurrentSession";
+import { useCurrentUser } from "../hooks/useCurrentUser";
 
 export function ProtectedRoute() {
   const { t } = useTranslation("common");
-  const { currentUser, error, isLoading } = useCurrentSession();
+  const { currentUser, error, isLoading } = useCurrentUser();
   const location = useLocation();
 
   if (isLoading) {

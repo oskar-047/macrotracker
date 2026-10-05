@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { useCurrentSession } from "@/features/auth/hooks/useCurrentSession";
+import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 
@@ -20,7 +20,7 @@ export function SettingsPage() {
     currentUser,
     error: currentUserError,
     isLoading: isCurrentUserLoading,
-  } = useCurrentSession();
+  } = useCurrentUser();
   const accountsQuery = useOAuthAccounts();
   const patchMutation = usePatchCurrentUser();
   const deleteAccountMutation = useDeleteOAuthAccount();

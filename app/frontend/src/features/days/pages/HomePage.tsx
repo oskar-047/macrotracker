@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
-import { useCurrentSession } from "@/features/auth/hooks/useCurrentSession";
+import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
 import { addDays, getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 
 import { NutritionRingsSummary } from "../components/NutritionRingsSummary";
@@ -17,7 +17,7 @@ export function HomePage() {
   const selectedDate = getDateOrToday(searchParams.get("date"));
   const summaryQuery = useDaySummary(selectedDate);
   const dayMealsQuery = useDayMeals(selectedDate);
-  const sessionQuery = useCurrentSession();
+  const sessionQuery = useCurrentUser();
 
   function selectDate(date: string) {
     setSearchParams({ date });

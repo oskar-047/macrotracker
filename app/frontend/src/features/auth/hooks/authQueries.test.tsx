@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HttpError } from "@/shared/api/HttpError";
 
 import { getCurrentUser } from "../api/auth.api";
-import { useCurrentSession } from "./useCurrentSession";
+import { useCurrentUser } from "./useCurrentUser";
 
 vi.mock("../api/auth.api", () => ({ getCurrentUser: vi.fn() }));
 
@@ -26,7 +26,7 @@ describe("auth query hooks", () => {
   it("reports loading while the session check is pending", () => {
     vi.mocked(getCurrentUser).mockReturnValue(new Promise(() => {}));
 
-    const { result } = renderHook(() => useCurrentSession(), { wrapper });
+    const { result } = renderHook(() => useCurrentUser(), { wrapper });
 
     expect(result.current).toEqual({ currentUser: null, error: null, isLoading: true });
   });
@@ -42,7 +42,7 @@ describe("auth query hooks", () => {
     };
     vi.mocked(getCurrentUser).mockResolvedValue(user);
 
-    const { result } = renderHook(() => useCurrentSession(), { wrapper });
+    const { result } = renderHook(() => useCurrentUser(), { wrapper });
 
     await waitFor(() => expect(result.current.currentUser).toEqual(user));
     expect(result.current.error).toBeNull();
@@ -53,7 +53,7 @@ describe("auth query hooks", () => {
   it("treats a 401 response as an unauthenticated session", async () => {
     vi.mocked(getCurrentUser).mockRejectedValue(new HttpError(401, null));
 
-    const { result } = renderHook(() => useCurrentSession(), { wrapper });
+    const { result } = renderHook(() => useCurrentUser(), { wrapper });
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.currentUser).toBeNull();
@@ -64,7 +64,7 @@ describe("auth query hooks", () => {
     const error = new HttpError(500, null);
     vi.mocked(getCurrentUser).mockRejectedValue(error);
 
-    const { result } = renderHook(() => useCurrentSession(), { wrapper });
+    const { result } = renderHook(() => useCurrentUser(), { wrapper });
 
     await waitFor(() => expect(result.current.error).toBe(error));
     expect(result.current.currentUser).toBeNull();
