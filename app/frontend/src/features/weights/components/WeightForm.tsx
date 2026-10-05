@@ -4,20 +4,21 @@ import { useTranslation } from "react-i18next";
 import type { WeightUpsertApiRequest } from "../api/weights.types";
 
 type WeightFormProps = {
-  initialDate: string;
+  date: string;
   initialWeight?: string;
   isSubmitting: boolean;
   onSubmit: (data: WeightUpsertApiRequest) => Promise<void>;
+  onDateChange: (date: string) => void;
 };
 
 export function WeightForm({
-  initialDate,
+  date,
   initialWeight,
   isSubmitting,
   onSubmit,
+  onDateChange,
 }: WeightFormProps) {
   const { t } = useTranslation("weights");
-  const [date, setDate] = useState(initialDate);
   const [editedWeight, setEditedWeight] = useState<string | null>(null);
   const weight = editedWeight ?? initialWeight ?? "";
 
@@ -36,7 +37,7 @@ export function WeightForm({
             required
             type="date"
             value={date}
-            onChange={(event) => setDate(event.target.value)}
+            onChange={(event) => onDateChange(event.target.value)}
           />
         </label>
         <label className="text-text-primary grid gap-2 text-sm font-bold">

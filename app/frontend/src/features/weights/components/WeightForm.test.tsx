@@ -12,7 +12,15 @@ describe("WeightForm", () => {
   it("submits the selected date and a numeric weight", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn().mockResolvedValue(undefined);
-    render(<WeightForm initialDate="2026-09-20" isSubmitting={false} onSubmit={onSubmit} />);
+    const onDateChange = vi.fn();
+    const view = render(
+      <WeightForm
+        date="2026-09-20"
+        isSubmitting={false}
+        onDateChange={onDateChange}
+        onSubmit={onSubmit}
+      />,
+    );
 
     const dateInput = screen.getByLabelText("form.date_label");
     const weightInput = screen.getByRole("spinbutton", { name: /form\.weight_label/ });
@@ -21,6 +29,15 @@ describe("WeightForm", () => {
     expect(submitButton).toBeDisabled();
 
     fireEvent.change(dateInput, { target: { value: "2026-09-25" } });
+    expect(onDateChange).toHaveBeenCalledExactlyOnceWith("2026-09-25");
+    view.rerender(
+      <WeightForm
+        date="2026-09-25"
+        isSubmitting={false}
+        onDateChange={onDateChange}
+        onSubmit={onSubmit}
+      />,
+    );
     fireEvent.change(weightInput, { target: { value: "80.5" } });
     expect(submitButton).toBeEnabled();
     await user.click(submitButton);
@@ -29,7 +46,7 @@ describe("WeightForm", () => {
   });
 
   it("disables submission while saving", () => {
-    render(<WeightForm initialDate="2026-09-25" isSubmitting onSubmit={vi.fn()} />);
+    render(<WeightForm date="2026-09-25" isSubmitting onDateChange={vi.fn()} onSubmit={vi.fn()} />);
 
     expect(screen.getByRole("button", { name: "form.submitting" })).toBeDisabled();
   });

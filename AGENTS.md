@@ -18,6 +18,20 @@ Use four spaces for Python indentation. Ruff targets Python 3.13 with an 88-char
 
 Prefer the simplest solution that meets the current requirements and preserves repository conventions and architecture. Add complexity to prevent clear future problems or meaningful rework, but avoid abstractions for speculative issues that would take a trivial change to fix if they arise.
 
+## Interaction Styles
+
+- Whenever adding a hover effect to an element, also add an equivalent `:active` effect with the same visual feedback for touch interactions on mobile, unless the user explicitly requests otherwise. In Tailwind, pair `hover:` utilities with matching `active:` utilities, preserving any disabled-state guards.
+
+## React State and Component Ownership
+
+- Keep a single source of truth for each state value.
+- When a parent owns a value, pass it to children as a controlled prop. Do not mirror it in child state unless independent editing is required.
+- Place shared state in the nearest common ancestor that needs it.
+- Keep equivalent responsibilities at the same component level.
+- Before adding state, props, or hooks, inspect existing ownership and check whether the new implementation duplicates it.
+- Prefer passing data and query state to presentational children when the parent already owns the query. Use SWR inside a child when that component intentionally owns its data fetching.
+- Before finishing, review changed components for duplicated state, unnecessary synchronization, and inconsistent responsibility placement.
+
 ## Testing
 
 Backend tests use pytest, configured by `app/backend/pytest.ini`; integration tests require the PostgreSQL test environment. Frontend tests use Vitest and the Testing Library; follow [`docs/frontend/react-testing-library-selectors.md`](docs/frontend/react-testing-library-selectors.md) when choosing selectors. Unless the request explicitly says otherwise, the agent must neither add tests for a feature or change nor execute tests. When the request mentions tests, follow its instructions to add tests, execute them, or do both, as specified.
