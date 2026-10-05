@@ -74,17 +74,6 @@ describe("MealEditForm", () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it("cancels without saving", async () => {
-    const user = userEvent.setup();
-    renderForm();
-
-    await user.clear(screen.getByRole("spinbutton", { name: /edit\.quantity_label/ }));
-    await user.click(screen.getByRole("button", { name: "actions.cancel" }));
-
-    expect(onClose).toHaveBeenCalledOnce();
-    expect(patchMeal).not.toHaveBeenCalled();
-  });
-
   it.each(["", "0", "1.5", "10001"])("prevents saving an invalid quantity: %j", async (value) => {
     const user = userEvent.setup();
     renderForm();
@@ -121,7 +110,6 @@ describe("MealEditForm", () => {
     expect(screen.getByRole("spinbutton", { name: /edit\.quantity_label/ })).toBeDisabled();
     expect(screen.getByRole("combobox", { name: "edit.meal_type_label" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "edit.saving" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "actions.cancel" })).toBeDisabled();
   });
 
   it("keeps entered values after a failed save and allows retry", async () => {

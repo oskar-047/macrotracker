@@ -51,10 +51,10 @@ export function MealEditForm({
       className="border-border-subtle mt-4 grid gap-3 border-t pt-4"
       onSubmit={handleSubmit}
     >
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-text-primary grid min-w-0 gap-2 text-sm font-bold">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2">
+        <label className="text-text-primary text-meal-field grid min-w-0 gap-2 font-bold">
           {t("edit.quantity_label")}
-          <div className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
+          <div className="rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex h-8.75 items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
             <input
               className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none disabled:opacity-50"
               disabled={isPatching}
@@ -72,30 +72,21 @@ export function MealEditForm({
             </span>
           </div>
         </label>
-        <label className="text-text-primary grid min-w-0 gap-2 text-sm font-bold">
+        <label className="text-text-primary text-meal-field grid min-w-0 gap-2 font-bold">
           {t("edit.meal_type_label")}
           <MealTypeSelect
+            className="h-8.75"
             disabled={isPatching}
             onChange={setSelectedMealType}
             value={selectedMealType}
           />
         </label>
-      </div>
-      <div className="flex gap-2">
         <button
-          className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-dashboard-control bg-accent text-text-inverse text-meal-detail focus-visible:outline-accent h-8.75 cursor-pointer px-3 font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={isPatching || !isValid}
           type="submit"
         >
           {isPatching ? t("edit.saving") : t("actions.save", { ns: "common" })}
-        </button>
-        <button
-          className="h-control-icon rounded-dashboard-control border-border-subtle text-text-primary focus-visible:outline-accent hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-          disabled={isPatching}
-          onClick={onClose}
-          type="button"
-        >
-          {t("actions.cancel", { ns: "common" })}
         </button>
       </div>
     </form>

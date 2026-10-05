@@ -29,6 +29,12 @@
   --radius-auth-google-button: var(--radius-auth-google-button);
   --font-auth-google-button: var(--font-family-auth-google-button);
   --text-dashboard-title: var(--font-size-dashboard-title);
+  --text-meal-title: var(--font-size-meal-title);
+  --text-meal-title--line-height: 1.5;
+  --text-meal-detail: var(--font-size-meal-detail);
+  --text-meal-detail--line-height: calc(var(--font-size-meal-detail) * 4 / 3);
+  --text-meal-field: var(--font-size-meal-field);
+  --text-meal-field--line-height: calc(var(--font-size-meal-field) * 10 / 7);
   --text-auth-title: var(--font-size-auth-title);
   --text-auth-description: var(--font-size-auth-description);
   --text-auth-google-button: var(--font-size-auth-google-button);
@@ -76,6 +82,9 @@
   --font-size-auth-description: 1.15rem;
   --font-size-auth-google-button: 1.00625rem;
   --font-size-dashboard-title: 2rem;
+  --font-size-meal-title: 1rem;
+  --font-size-meal-detail: 0.75rem;
+  --font-size-meal-field: 0.875rem;
   --font-size-dashboard-metric: 2.25rem;
   --font-size-nutrition-calorie-title: 2.05rem;
   --font-size-nutrition-macro-title: clamp(0.8rem, 3.25vw, 1.45rem);

@@ -61,10 +61,11 @@ describe("DailyMealsSummary", () => {
     expect(screen.getByRole("heading", { name: "types.dinner" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Oats" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Rice" })).toBeInTheDocument();
-    const kcalLabels = screen.getAllByText("meals.nutrition.kcal:");
-    expect(kcalLabels).toHaveLength(2);
-    for (const label of kcalLabels) {
-      expect(label.nextElementSibling).toHaveTextContent("583.5 kcal");
+    const kcalUnits = screen.getAllByText("kcal");
+    expect(kcalUnits).toHaveLength(2);
+    for (const unit of kcalUnits) {
+      expect(unit).toHaveAttribute("translate", "no");
+      expect(unit.parentElement).toHaveTextContent("583.5 kcal");
     }
   });
 
@@ -109,51 +110,48 @@ describe("DailyMealsSummary", () => {
     expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 
-  it.each(["actions.cancel", "actions.edit"])(
-    "closes with %s and restores recorded values when reopened",
-    async (closeAction) => {
-      const user = userEvent.setup();
-      render(<DailyMealsSummary meals={[dayMeal]} isLoading={false} />);
+  it("closes with edit and restores recorded values when reopened", async () => {
+    const user = userEvent.setup();
+    render(<DailyMealsSummary meals={[dayMeal]} isLoading={false} />);
 
-      const edit = screen.getByRole("button", { name: "actions.edit" });
-      const editor = document.getElementById(edit.getAttribute("aria-controls")!);
-      const remove = screen.getByRole("button", { name: "actions.delete" });
-      expect(edit).toHaveAttribute("aria-expanded", "false");
-      expect(editor).toHaveAttribute("inert");
+    const edit = screen.getByRole("button", { name: "actions.edit" });
+    const editor = document.getElementById(edit.getAttribute("aria-controls")!);
+    const remove = screen.getByRole("button", { name: "actions.delete" });
+    expect(edit).toHaveAttribute("aria-expanded", "false");
+    expect(editor).toHaveAttribute("inert");
 
-      await user.click(edit);
-      expect(edit).toHaveAttribute("aria-expanded", "true");
-      expect(editor).not.toHaveAttribute("inert");
-      expect(edit).toBeEnabled();
-      expect(remove).toBeEnabled();
-      const quantity = screen.getByRole("spinbutton", { name: /edit\.quantity_label/ });
-      expect(quantity).toHaveValue(dayMeal.quantity);
-      expect(screen.getByRole("combobox", { name: "edit.meal_type_label" })).toHaveValue(
-        dayMeal.meal_type,
-      );
+    await user.click(edit);
+    expect(edit).toHaveAttribute("aria-expanded", "true");
+    expect(editor).not.toHaveAttribute("inert");
+    expect(edit).toBeEnabled();
+    expect(remove).toBeEnabled();
+    const quantity = screen.getByRole("spinbutton", { name: /edit\.quantity_label/ });
+    expect(quantity).toHaveValue(dayMeal.quantity);
+    expect(screen.getByRole("combobox", { name: "edit.meal_type_label" })).toHaveValue(
+      dayMeal.meal_type,
+    );
 
-      await user.clear(quantity);
-      await user.type(quantity, "250");
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "edit.meal_type_label" }),
-        "dinner",
-      );
-      await user.click(screen.getByRole("button", { name: closeAction }));
+    await user.clear(quantity);
+    await user.type(quantity, "250");
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "edit.meal_type_label" }),
+      "dinner",
+    );
+    await user.click(edit);
 
-      expect(edit).toHaveAttribute("aria-expanded", "false");
-      expect(editor).toHaveAttribute("inert");
-      expect(remove).toBeEnabled();
-      expect(patchMeal).not.toHaveBeenCalled();
+    expect(edit).toHaveAttribute("aria-expanded", "false");
+    expect(editor).toHaveAttribute("inert");
+    expect(remove).toBeEnabled();
+    expect(patchMeal).not.toHaveBeenCalled();
 
-      await user.click(edit);
-      expect(screen.getByRole("spinbutton", { name: /edit\.quantity_label/ })).toHaveValue(
-        dayMeal.quantity,
-      );
-      expect(screen.getByRole("combobox", { name: "edit.meal_type_label" })).toHaveValue(
-        dayMeal.meal_type,
-      );
-    },
-  );
+    await user.click(edit);
+    expect(screen.getByRole("spinbutton", { name: /edit\.quantity_label/ })).toHaveValue(
+      dayMeal.quantity,
+    );
+    expect(screen.getByRole("combobox", { name: "edit.meal_type_label" })).toHaveValue(
+      dayMeal.meal_type,
+    );
+  });
 
   it("edits the selected meal and closes its editor after saving", async () => {
     const user = userEvent.setup();

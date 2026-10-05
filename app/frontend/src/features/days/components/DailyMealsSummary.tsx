@@ -94,7 +94,7 @@ function MealTypeSection({ mealType, meals, isDeleting, onDelete }: MealTypeSect
 
   return (
     <section className="grid gap-3">
-      <h3 className="text-text-muted text-sm font-extrabold tracking-[0.08em] uppercase">
+      <h3 className="text-text-muted text-meal-field font-extrabold tracking-[0.08em] uppercase">
         {t(getMealTypeTranslationKey(mealType))}
       </h3>
       <ul className="grid gap-3">
@@ -125,7 +125,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
   return (
     <article
       aria-busy={mealMutation.isPatching}
-      className={`rounded-dashboard-control p-layout-card-dense cursor-pointer border transition hover:scale-[1.01] active:scale-[1.01] motion-reduce:transition-none ${
+      className={`rounded-dashboard-control p-layout-card-dense cursor-pointer border transition hover:scale-[1.01] motion-reduce:transition-none ${
         meal.consumed
           ? "border-status-success bg-surface-meal-consumed"
           : "border-border-raised bg-surface-raised"
@@ -145,21 +145,31 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
           });
       }}
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative">
         <div className="min-w-0">
-          <h4 className="text-text-primary font-bold">{meal.food.name}</h4>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="text-text-muted text-xs">
-              {t("meals.quantity", { amount: formatNumber(meal.quantity, language) })}
-            </p>
+          <h4 className="text-text-primary text-meal-title min-h-8.5 pr-20 font-bold md:min-h-10.5 md:pr-24">
+            {meal.food.name}
+          </h4>
+          <div className="mt-1 grid gap-1">
+            <div className="text-meal-detail flex items-center gap-3 whitespace-nowrap">
+              <p className="text-text-primary font-bold">
+                {t("meals.quantity", { amount: formatNumber(meal.quantity, language) })}
+              </p>
+              <p className="text-text-primary font-bold">
+                {formatNumber(Number(meal.nutrition.kcal), language)}{" "}
+                <span translate="no">kcal</span>
+              </p>
+            </div>
             <MealNutrition language={language} nutrition={meal.nutrition} />
           </div>
         </div>
-        <div className="flex shrink-0 gap-2">
+        <div className="absolute top-0 right-0 flex gap-2">
+          {/* EDIT BUTTON */}
           <button
             aria-controls={editorId}
             aria-expanded={isEditing}
-            className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
+            aria-label={t("actions.edit", { ns: "common" })}
+            className="focus-visible:outline-accent rounded-dashboard-control flex size-8.5 cursor-pointer items-center justify-center transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 enabled:hover:scale-110 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none md:size-10.5"
             disabled={isDeleting}
             onClick={() => {
               if (!isEditing && !mealMutation.isPatching) {
@@ -169,15 +179,23 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
             }}
             type="button"
           >
-            {t("actions.edit", { ns: "common" })}
+            <span
+              aria-hidden="true"
+              className="bg-accent size-6 mask-[url('/edit.svg')] mask-contain mask-center mask-no-repeat md:size-7.5"
+            />
           </button>
+          {/* DELETE BUTTON */}
           <button
-            className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-status-danger active:bg-status-danger hover:text-text-inverse active:text-text-inverse cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
+            aria-label={t("actions.delete", { ns: "common" })}
+            className="focus-visible:outline-status-danger rounded-dashboard-control flex size-8.5 cursor-pointer items-center justify-center transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 enabled:hover:scale-110 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none md:size-10.5"
             disabled={isDeleting || mealMutation.isPatching}
             onClick={() => onDelete(meal.id)}
             type="button"
           >
-            {t("actions.delete", { ns: "common" })}
+            <span
+              aria-hidden="true"
+              className="bg-status-danger size-6 mask-[url('/bin.png')] mask-contain mask-center mask-no-repeat md:size-7.5"
+            />
           </button>
         </div>
       </div>
@@ -207,7 +225,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
         </div>
       </div>
       {mealMutation.error && !mealMutation.isPatching && (
-        <div className="mt-3">
+        <div className="[&_p]:text-meal-field mt-3">
           <ApiErrorMessage error={mealMutation.error} />
         </div>
       )}
@@ -224,20 +242,18 @@ function MealNutrition({
 }) {
   const { t } = useTranslation("days");
   const values = [
-    ["kcal", nutrition.kcal],
     ["protein", nutrition.protein],
     ["carbs", nutrition.carbs],
     ["fat", nutrition.fat],
   ] as const;
 
   return (
-    <dl className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+    <dl className="text-meal-detail flex items-center gap-x-3 whitespace-nowrap">
       {values.map(([name, value]) => (
         <div className="flex items-baseline gap-1" key={name}>
           <dt className="text-text-muted font-bold">{t(`meals.nutrition.${name}`)}:</dt>
           <dd className="text-text-primary font-bold">
-            {formatNumber(Number(value), language)}{" "}
-            <span translate="no">{name === "kcal" ? "kcal" : "g"}</span>
+            {formatNumber(Number(value), language)} <span translate="no">g</span>
           </dd>
         </div>
       ))}

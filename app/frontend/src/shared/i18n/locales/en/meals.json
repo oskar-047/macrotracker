@@ -4,7 +4,7 @@
   "types.lunch": "Lunch",
   "types.snack": "Snack",
   "types.dinner": "Dinner",
-  "edit.quantity_label": "Recorded quantity",
+  "edit.quantity_label": "Quantity",
   "edit.meal_type_label": "Meal type",
   "edit.saving": "Saving..."
 }
