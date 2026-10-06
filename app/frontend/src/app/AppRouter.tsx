@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { AuthPage } from "@/features/auth/pages/AuthPage";
+import { AuthErrorPage } from "@/features/auth/pages/AuthErrorPage";
 import { SessionExpiredPage } from "@/features/auth/pages/SessionExpiredPage";
 import { HomePage } from "@/features/days/pages/HomePage";
 import { FoodsRouter } from "@/features/foods/router";
@@ -15,6 +16,7 @@ export function AppRouter() {
     <Routes>
       <Route element={<AuthPage />} path="/login" />
       <Route element={<AuthPage />} path="/register" />
+      <Route element={<AuthErrorPage />} path="/auth/error" />
       <Route element={<SessionExpiredPage />} path="/session-expired" />
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>

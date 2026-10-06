@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
+from src.core.oauth_error import OAuthFlowError
 from src.domain.errors import (
     BusinessValidationError,
     ConflictError,
@@ -17,16 +18,23 @@ from .exception_handlers import (
     unauthorized_exception_handler,
     validation_exception_handler,
 )
+from .oauth_error_handler import ExceptionHandler, with_oauth_error_redirect
 
 
 def setup_exception_handlers(app: FastAPI) -> None:
-    app.add_exception_handler(StarletteHTTPException, http_exception_handler)
-    app.add_exception_handler(RequestValidationError, validation_exception_handler)
-    app.add_exception_handler(EntityNotFoundError, not_found_exception_handler)
-    app.add_exception_handler(UnauthorizedError, unauthorized_exception_handler)
-    app.add_exception_handler(
-        BusinessValidationError,
-        business_validation_exception_handler,
-    )
-    app.add_exception_handler(ConflictError, conflict_exception_handler)
-    app.add_exception_handler(Exception, general_exception_handler)
+    handlers: list[tuple[type[Exception], ExceptionHandler]] = [
+        (StarletteHTTPException, http_exception_handler),
+        (RequestValidationError, validation_exception_handler),
+        (EntityNotFoundError, not_found_exception_handler),
+        (UnauthorizedError, unauthorized_exception_handler),
+        (BusinessValidationError, business_validation_exception_handler),
+        (ConflictError, conflict_exception_handler),
+        (OAuthFlowError, general_exception_handler),
+        (Exception, general_exception_handler),
+    ]
+
+    for exception_type, handler in handlers:
+        app.add_exception_handler(
+            exception_type,
+            with_oauth_error_redirect(handler),
+        )

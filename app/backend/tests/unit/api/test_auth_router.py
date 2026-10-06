@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from src.api.deps.app_deps import get_oauth, get_settings
 from src.api.deps.auth_deps import get_auth_service
 from src.core.config import Settings
+from src.domain.errors import ConflictError
 from src.services.auth_service import AuthService
 from starlette.responses import RedirectResponse
 
@@ -65,7 +66,7 @@ class TestGoogleLogin:
         redirect_uri = google_client.authorize_redirect.await_args.args[1]
         assert str(redirect_uri) == "http://testserver/auth/google/callback"
 
-    def test_fails_when_google_is_not_registered(
+    def test_redirects_to_error_when_google_is_not_registered(
         self,
         app: FastAPI,
         client: TestClient,
@@ -74,11 +75,11 @@ class TestGoogleLogin:
         oauth.google = None
         app.dependency_overrides[get_oauth] = lambda: oauth
 
-        with pytest.raises(
-            RuntimeError,
-            match="Google OAuth client is not registered",
-        ):
-            client.get("/auth/google/login")
+        with TestClient(app, raise_server_exceptions=False) as error_client:
+            response = error_client.get("/auth/google/login", follow_redirects=False)
+
+        assert response.status_code == 303
+        assert response.headers["location"] == "/auth/error?code=internal_error"
 
 
 # === GET /auth/google/callback ===
@@ -122,7 +123,58 @@ class TestGoogleCallback:
         assert "SameSite=strict" in set_cookie
         assert ("Secure" in set_cookie) is secure_cookie
 
-    def test_returns_unauthorized_when_oauth_fails(
+    def test_redirects_to_error_when_authentication_conflicts(
+        self,
+        client: TestClient,
+        google_client: Mock,
+        auth_service: Mock,
+    ) -> None:
+        configure_token(google_client)
+        internal_detail = "Duplicate OAuth subject in private account storage"
+        auth_service.authenticate_with_oauth.side_effect = ConflictError(
+            internal_detail
+        )
+
+        response = client.get("/auth/google/callback", follow_redirects=False)
+
+        assert response.status_code == 303
+        assert response.headers["location"] == "/auth/error?code=account_conflict"
+        assert "session" not in response.cookies
+        assert internal_detail not in response.text
+        assert internal_detail not in " ".join(response.headers.values())
+        auth_service.authenticate_with_oauth.assert_called_once_with(
+            provider="google",
+            sub="google-subject",
+            email="user@example.com",
+        )
+
+    def test_redirects_to_error_when_authentication_fails_unexpectedly(
+        self,
+        app: FastAPI,
+        google_client: Mock,
+        auth_service: Mock,
+    ) -> None:
+        configure_token(google_client)
+        internal_detail = "Private database failure during OAuth session creation"
+        auth_service.authenticate_with_oauth.side_effect = RuntimeError(
+            internal_detail
+        )
+
+        with TestClient(app, raise_server_exceptions=False) as error_client:
+            response = error_client.get("/auth/google/callback", follow_redirects=False)
+
+        assert response.status_code == 303
+        assert response.headers["location"] == "/auth/error?code=internal_error"
+        assert "session" not in response.cookies
+        assert internal_detail not in response.text
+        assert internal_detail not in " ".join(response.headers.values())
+        auth_service.authenticate_with_oauth.assert_called_once_with(
+            provider="google",
+            sub="google-subject",
+            email="user@example.com",
+        )
+
+    def test_redirects_to_error_when_access_is_cancelled(
         self,
         client: TestClient,
         google_client: Mock,
@@ -133,13 +185,13 @@ class TestGoogleCallback:
             description="The user denied access",
         )
 
-        response = client.get("/auth/google/callback")
+        response = client.get("/auth/google/callback", follow_redirects=False)
 
-        assert response.status_code == 401
-        assert response.headers["content-type"].startswith("application/problem+json")
+        assert response.status_code == 303
+        assert response.headers["location"] == "/auth/error?code=access_cancelled"
         auth_service.authenticate_with_oauth.assert_not_called()
 
-    def test_returns_service_unavailable_when_provider_fails(
+    def test_redirects_to_error_when_provider_fails(
         self,
         client: TestClient,
         google_client: Mock,
@@ -149,14 +201,14 @@ class TestGoogleCallback:
             "Google is unavailable"
         )
 
-        response = client.get("/auth/google/callback")
+        response = client.get("/auth/google/callback", follow_redirects=False)
 
-        assert response.status_code == 503
-        assert response.headers["content-type"].startswith("application/problem+json")
+        assert response.status_code == 303
+        assert response.headers["location"] == "/auth/error?code=provider_unavailable"
         auth_service.authenticate_with_oauth.assert_not_called()
 
     @pytest.mark.parametrize("email_verified", [False, None])
-    def test_returns_unauthorized_when_email_is_not_verified(
+    def test_redirects_to_error_when_email_is_not_verified(
         self,
         client: TestClient,
         google_client: Mock,
@@ -165,7 +217,8 @@ class TestGoogleCallback:
     ) -> None:
         configure_token(google_client, email_verified=email_verified)
 
-        response = client.get("/auth/google/callback")
+        response = client.get("/auth/google/callback", follow_redirects=False)
 
-        assert response.status_code == 401
+        assert response.status_code == 303
+        assert response.headers["location"] == "/auth/error?code=email_not_verified"
         auth_service.authenticate_with_oauth.assert_not_called()

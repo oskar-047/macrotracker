@@ -3,12 +3,12 @@ from typing import Annotated
 import httpx2 as httpx
 from authlib.integrations.base_client.errors import OAuthError
 from authlib.integrations.starlette_client import OAuth
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, Depends, Request, status
 from fastapi.responses import RedirectResponse
 from src.api.deps.app_deps import get_oauth, get_settings
 from src.api.deps.auth_deps import get_auth_service
 from src.core.config import Settings
-from src.domain.errors import UnauthorizedError
+from src.core.oauth_error import OAuthFlowError
 from src.services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth")
@@ -26,13 +26,15 @@ async def google_login(
 
     redirect_uri = request.url_for("google_callback")
 
-    return await google.authorize_redirect(request, redirect_uri)
+    try:
+        return await google.authorize_redirect(request, redirect_uri)
+    except httpx.HTTPError as exc:
+        raise OAuthFlowError("provider_unavailable") from exc
 
 
 @router.get("/google/callback")
 async def google_callback(
     request: Request,
-    response: Response,
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
     settings: Annotated[Settings, Depends(get_settings)],
     oauth: Annotated[OAuth, Depends(get_oauth)],
@@ -40,17 +42,18 @@ async def google_callback(
     try:
         token = await oauth.google.authorize_access_token(request)  # pyright: ignore
     except OAuthError as exc:
-        raise UnauthorizedError("OAuth authentication failed.") from exc
+        if exc.error == "access_denied":
+            raise OAuthFlowError("access_cancelled") from exc
+        if exc.error == "mismatching_state":
+            raise OAuthFlowError("invalid_state") from exc
+        raise OAuthFlowError("internal_error") from exc
     except httpx.HTTPError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="OAuth provider is temporarily unavailable.",
-        ) from exc
+        raise OAuthFlowError("provider_unavailable") from exc
 
     userinfo = token["userinfo"]
 
     if userinfo.get("email_verified") is not True:
-        raise UnauthorizedError("OAuth email is not verified.")
+        raise OAuthFlowError("email_not_verified")
 
     session_token = auth_service.authenticate_with_oauth(
         provider="google", sub=userinfo["sub"], email=userinfo["email"]

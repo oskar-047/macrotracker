@@ -13,7 +13,7 @@ export default defineConfig({
         target: "http://backend:8000",
         changeOrigin: true,
       },
-      "/auth": {
+      "/auth/google/": {
         target: "http://backend:8000",
         changeOrigin: false,
       },
