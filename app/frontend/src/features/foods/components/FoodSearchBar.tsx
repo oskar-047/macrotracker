@@ -9,10 +9,10 @@ export function FoodSearchBar({ value, onChange }: FoodSearchBarProps) {
   const { t } = useTranslation("foods");
 
   return (
-    <label className="text-text-muted grid gap-2 text-xs font-bold">
-      {t("list.search_label")}
+    <label className="block min-w-0">
+      <span className="sr-only">{t("list.search_label")}</span>
       <input
-        className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full border px-3 text-sm font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary text-meal-field focus:border-accent focus-visible:outline-accent h-8.75 w-full min-w-0 border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
         onChange={(event) => onChange(event.target.value)}
         placeholder={t("list.search_placeholder")}
         type="search"

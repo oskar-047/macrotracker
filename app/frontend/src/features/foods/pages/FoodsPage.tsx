@@ -8,6 +8,7 @@ import { getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 import type { FoodApiResponse, FoodCreateApiRequest } from "../api/foods.types";
 import { FoodForm } from "../components/FoodForm";
 import { FoodList } from "../components/FoodList";
+import { FoodRecordingDate } from "../components/FoodRecordingDate";
 import { useCreateFood } from "../hooks/useCreateFood";
 import { usePatchFood } from "../hooks/usePatchFood";
 
@@ -45,6 +46,15 @@ export function FoodsPage() {
     });
   }
 
+  function handleDateChange(value: string) {
+    if (value) {
+      setSearchParams((params) => {
+        params.set("date", getDateOrToday(value));
+        return params;
+      });
+    }
+  }
+
   function toggleFoodForm() {
     if (isCreateFormOpen) {
       setEditingFood(null);
@@ -56,80 +66,61 @@ export function FoodsPage() {
   return (
     <main>
       <section className="rounded-dashboard-card border-border-subtle bg-surface-card p-layout-card border">
-        <header className="border-border-subtle pb-layout-section border-b">
-          <h1 className="text-dashboard-title text-text-primary leading-none font-bold tracking-tight">
+        <header className="flex items-center justify-between gap-3">
+          <h1 className="text-dashboard-title text-text-primary min-w-0 leading-none font-bold tracking-tight max-[385px]:text-[clamp(var(--font-size-meal-title),calc(var(--font-size-dashboard-title)-(385px-100vw)*0.16),var(--font-size-dashboard-title))]">
             {t("page.title")}
           </h1>
-          <p className="text-text-muted mt-3 text-sm leading-6">{t("page.description")}</p>
-          <label className="text-text-primary mt-4 grid gap-2 text-sm font-bold sm:w-64">
-            {t("tracker.default_date_label")}
-            <input
-              className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full min-w-0 cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
-              type="date"
-              title={t("tracker.default_date_tooltip")}
-              value={defaultDate}
-              onChange={(event) => {
-                if (event.target.value) {
-                  setSearchParams((params) => {
-                    params.set("date", getDateOrToday(event.target.value));
-                    return params;
-                  });
-                }
-              }}
-            />
-          </label>
+          <button
+            aria-controls="food-create-form"
+            aria-expanded={isCreateFormOpen}
+            className="rounded-dashboard-control bg-accent text-text-inverse text-meal-field focus-visible:outline-accent flex min-h-8.75 shrink-0 cursor-pointer items-center gap-2 px-3 py-1 font-bold transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-90 max-[385px]:min-h-[clamp(--spacing(7.5),calc(var(--spacing)*8.75-(385px-100vw)*0.0875),--spacing(8.75))] max-[385px]:gap-[clamp(var(--spacing),calc(var(--spacing)*2-(385px-100vw)*0.02),--spacing(2))] max-[385px]:px-[clamp(--spacing(2),calc(var(--spacing)*3-(385px-100vw)*0.03),--spacing(3))]"
+            onClick={toggleFoodForm}
+            type="button"
+          >
+            <span
+              className="max-[385px]:text-[clamp(var(--font-size-meal-detail),calc(var(--font-size-meal-field)-(385px-100vw)*0.05),var(--font-size-meal-field))]"
+              id="food-create-title"
+            >
+              {t(editingFood ? "edit.title" : "create.title")}
+            </span>
+            <ChevronIcon isOpen={isCreateFormOpen} />
+          </button>
         </header>
         <section
           aria-labelledby="food-create-title"
-          className="pt-layout-section"
+          className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+            isCreateFormOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+          id="food-create-form"
+          inert={!isCreateFormOpen}
           ref={foodFormSectionRef}
         >
-          <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft overflow-hidden border">
-            <button
-              aria-controls="food-create-form"
-              aria-expanded={isCreateFormOpen}
-              className="group rounded-dashboard-panel p-layout-card-compact focus-visible:outline-accent hover:bg-surface-raised active:bg-surface-raised flex w-full cursor-pointer items-center justify-between gap-4 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
-              onClick={toggleFoodForm}
-              type="button"
-            >
-              <span
-                className="text-text-primary block text-xl font-bold tracking-tight"
-                id="food-create-title"
-              >
-                {t(editingFood ? "edit.title" : "create.title")}
-              </span>
-              <ChevronIcon isOpen={isCreateFormOpen} />
-            </button>
-            <div
-              className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-out ${
-                isCreateFormOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-              id="food-create-form"
-            >
-              <div className="min-h-0">
-                <div className="mx-layout-card-compact border-border-subtle mb-layout-card-compact border-t pt-4">
-                  <p className="text-text-muted mb-4 text-sm">{t("form.nutrition_description")}</p>
-                  <ApiErrorMessage error={createMutation.error ?? patchMutation.error} />
-                  {feedback ? (
-                    <p className="text-status-success mb-4 text-sm font-bold" role="status">
-                      {t(`feedback.${feedback}`)}
-                    </p>
-                  ) : null}
-                  <FoodForm
-                    initialValues={editingFood ? toFoodCreateRequest(editingFood) : undefined}
-                    isSubmitting={createMutation.isCreating || patchMutation.isPatching}
-                    key={editingFood?.id ?? "create"}
-                    resetOnSuccess={editingFood === null}
-                    submitLabel={t(editingFood ? "form.update" : "form.submit")}
-                    submittingLabel={t(editingFood ? "form.updating" : "form.submitting")}
-                    onSubmit={handleSubmit}
-                  />
-                </div>
-              </div>
+          <div className="min-h-0">
+            <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact mt-3 border">
+              <p className="text-text-muted mb-4 text-sm">{t("form.nutrition_description")}</p>
+              <ApiErrorMessage error={createMutation.error ?? patchMutation.error} />
+              {feedback ? (
+                <p className="text-status-success mb-4 text-sm font-bold" role="status">
+                  {t(`feedback.${feedback}`)}
+                </p>
+              ) : null}
+              <FoodForm
+                initialValues={editingFood ? toFoodCreateRequest(editingFood) : undefined}
+                isSubmitting={createMutation.isCreating || patchMutation.isPatching}
+                key={editingFood?.id ?? "create"}
+                resetOnSuccess={editingFood === null}
+                submitLabel={t(editingFood ? "form.update" : "form.submit")}
+                submittingLabel={t(editingFood ? "form.updating" : "form.submitting")}
+                onSubmit={handleSubmit}
+              />
             </div>
           </div>
         </section>
-        <FoodList defaultDate={defaultDate} onEdit={handleEdit} />
+        <FoodList
+          dateControl={<FoodRecordingDate value={defaultDate} onChange={handleDateChange} />}
+          defaultDate={defaultDate}
+          onEdit={handleEdit}
+        />
       </section>
     </main>
   );
@@ -149,7 +140,7 @@ function ChevronIcon({ isOpen }: { isOpen: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      className={`text-text-muted size-5 shrink-0 transition-transform duration-200 ${
+      className={`size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none max-[385px]:size-[clamp(--spacing(3),calc(var(--spacing)*4-(385px-100vw)*0.04),--spacing(4))] ${
         isOpen ? "rotate-90" : "rotate-0"
       }`}
       fill="none"

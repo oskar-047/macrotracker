@@ -8,7 +8,7 @@ import { ThemeSelect } from "@/shared/theme-system/components/ThemeSelect";
 import { AppFooter } from "./AppFooter";
 
 const headerSelectClassName =
-  "border-border-subtle !w-auto h-control-date rounded-dashboard-control bg-surface-card px-3 text-xs text-text-primary focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2";
+  "border-border-subtle w-auto! h-control-date rounded-dashboard-control bg-surface-card px-3 text-xs text-text-primary focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export function AppShell() {
   const { t } = useTranslation("common");

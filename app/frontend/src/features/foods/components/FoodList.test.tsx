@@ -127,7 +127,7 @@ describe("FoodList", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("updates filters and resets the page when sorting changes", async () => {
+  it("preserves fixed name ascending sorting when changing pages", async () => {
     const user = userEvent.setup();
     vi.mocked(useFoods).mockReturnValue({
       foods: [food],
@@ -138,29 +138,24 @@ describe("FoodList", () => {
     });
     render(<FoodList onEdit={vi.fn()} />);
 
-    expect(screen.getByRole("combobox", { name: "list.sort_label" })).toHaveValue("name");
-    expect(screen.getByRole("combobox", { name: "list.direction_label" })).toHaveValue("asc");
-    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "name", direction: "asc" });
-
-    await user.click(screen.getByRole("button", { name: "pagination.next" }));
+    expect(screen.queryByRole("combobox", { name: "list.sort_label" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("combobox", { name: "list.direction_label" }),
+    ).not.toBeInTheDocument();
     expect(useFoods).toHaveBeenLastCalledWith({
-      page: 2,
+      name: undefined,
+      page: 1,
       sort_by: "name",
       direction: "asc",
     });
 
-    await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "kcal");
-    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "kcal", direction: "asc" });
-
-    await user.selectOptions(
-      screen.getByRole("combobox", { name: "list.direction_label" }),
-      "desc",
-    );
-    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "kcal", direction: "desc" });
-
     await user.click(screen.getByRole("button", { name: "pagination.next" }));
-    await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "name");
-    expect(useFoods).toHaveBeenLastCalledWith({ page: 1, sort_by: "name", direction: "desc" });
+    expect(useFoods).toHaveBeenLastCalledWith({
+      name: undefined,
+      page: 2,
+      sort_by: "name",
+      direction: "asc",
+    });
   });
 
   it("passes the trimmed search name and removes the filter when cleared", async () => {
@@ -191,7 +186,7 @@ describe("FoodList", () => {
     );
   });
 
-  it("resets the page and preserves sorting when searching", async () => {
+  it("resets the page and preserves fixed name ascending sorting when searching", async () => {
     const user = userEvent.setup();
     vi.mocked(useFoods).mockReturnValue({
       foods: [food],
@@ -202,17 +197,12 @@ describe("FoodList", () => {
     });
     render(<FoodList onEdit={vi.fn()} />);
 
-    await user.selectOptions(screen.getByRole("combobox", { name: "list.sort_label" }), "kcal");
-    await user.selectOptions(
-      screen.getByRole("combobox", { name: "list.direction_label" }),
-      "desc",
-    );
     await user.click(screen.getByRole("button", { name: "pagination.next" }));
     expect(useFoods).toHaveBeenLastCalledWith({
       name: undefined,
       page: 2,
-      sort_by: "kcal",
-      direction: "desc",
+      sort_by: "name",
+      direction: "asc",
     });
 
     await user.type(screen.getByRole("searchbox", { name: "list.search_label" }), "rice");
@@ -221,8 +211,8 @@ describe("FoodList", () => {
       expect(useFoods).toHaveBeenLastCalledWith({
         name: "rice",
         page: 1,
-        sort_by: "kcal",
-        direction: "desc",
+        sort_by: "name",
+        direction: "asc",
       }),
     );
   });

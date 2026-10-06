@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useCreateMeal } from "@/features/meals/hooks/useCreateMeal";
@@ -6,11 +6,12 @@ import { MealTypeSelect } from "@/features/meals/components/MealTypeSelect";
 import { defaultMealType, type MealType } from "@/features/meals/model/mealTypes";
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { DeleteConfirmationDialog } from "@/shared/components/DeleteConfirmationDialog";
+import { IconButton } from "@/shared/components/IconButton";
 import { PaginationControls } from "@/shared/components/PaginationControls";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { getLocalDateString } from "@/shared/lib/date/getLocalDateString";
 
-import type { FoodApiResponse, FoodSortField, SortDirection } from "../api/foods.types";
+import type { FoodApiResponse } from "../api/foods.types";
 import { useDeleteFood } from "../hooks/useDeleteFood";
 import { useFoods } from "../hooks/useFoods";
 import { FoodSearchBar } from "./FoodSearchBar";
@@ -19,10 +20,15 @@ const FOOD_SEARCH_DEBOUNCE_MILLISECONDS = 300;
 
 type FoodListProps = {
   defaultDate?: string;
+  dateControl?: ReactNode;
   onEdit: (food: FoodApiResponse) => void;
 };
 
-export function FoodList({ defaultDate = getLocalDateString(), onEdit }: FoodListProps) {
+export function FoodList({
+  defaultDate = getLocalDateString(),
+  dateControl,
+  onEdit,
+}: FoodListProps) {
   const { t } = useTranslation("foods");
   const [page, setPage] = useState(1);
   const [searchName, setSearchName] = useState("");
@@ -30,21 +36,14 @@ export function FoodList({ defaultDate = getLocalDateString(), onEdit }: FoodLis
     searchName.trim(),
     FOOD_SEARCH_DEBOUNCE_MILLISECONDS,
   );
-  const [sortBy, setSortBy] = useState<FoodSortField>("name");
-  const [direction, setDirection] = useState<SortDirection>("asc");
   const { foods, pagination, error, isLoading } = useFoods({
     name: debouncedSearchName || undefined,
     page,
-    sort_by: sortBy,
-    direction,
+    sort_by: "name",
+    direction: "asc",
   });
   const deleteMutation = useDeleteFood();
   const [foodToDelete, setFoodToDelete] = useState<FoodApiResponse | null>(null);
-
-  function handleSortChange(value: FoodSortField) {
-    setPage(1);
-    setSortBy(value);
-  }
 
   function handleSearchChange(value: string) {
     setPage(1);
@@ -52,61 +51,25 @@ export function FoodList({ defaultDate = getLocalDateString(), onEdit }: FoodLis
   }
 
   return (
-    <section
-      aria-busy={isLoading}
-      aria-labelledby="food-list-title"
-      className="mt-layout-section border-border-subtle pt-layout-section border-t"
-    >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h2 className="text-text-primary text-xl font-bold tracking-tight" id="food-list-title">
-          {t("list.title")}
-        </h2>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <label className="text-text-muted grid gap-2 text-xs font-bold sm:w-48">
-            {t("list.sort_label")}
-            <select
-              className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full cursor-pointer border px-3 text-sm transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
-              value={sortBy}
-              onChange={(event) => handleSortChange(event.target.value as FoodSortField)}
-            >
-              {foodSortFields.map((field) => (
-                <option key={field} value={field}>
-                  {t(`list.sort_${field}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="text-text-muted grid gap-2 text-xs font-bold sm:w-40">
-            {t("list.direction_label")}
-            <select
-              className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent w-full cursor-pointer border px-3 text-sm transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
-              value={direction}
-              onChange={(event) => {
-                setPage(1);
-                setDirection(event.target.value as SortDirection);
-              }}
-            >
-              <option value="asc">{t("list.direction_asc")}</option>
-              <option value="desc">{t("list.direction_desc")}</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <div className="mt-4">
+    <section aria-busy={isLoading} aria-labelledby="food-list-title" className="mt-3">
+      <h2 className="sr-only" id="food-list-title">
+        {t("list.title")}
+      </h2>
+      <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <FoodSearchBar onChange={handleSearchChange} value={searchName} />
+        {dateControl}
       </div>
 
       <ApiErrorMessage error={error ?? deleteMutation.error} />
 
       {isLoading ? (
-        <p className="text-text-muted mt-5 text-sm">{t("list.loading")}</p>
+        <p className="text-text-muted mt-3 text-sm">{t("list.loading")}</p>
       ) : foods.length === 0 ? (
-        <p className="text-text-muted mt-5 text-sm">
+        <p className="text-text-muted mt-3 text-sm">
           {t(debouncedSearchName ? "list.no_results" : "list.empty")}
         </p>
       ) : (
-        <ul className="mt-5 grid gap-3">
+        <ul className="mt-3 grid gap-3">
           {foods.map((food) => (
             <li key={food.id}>
               <FoodCard
@@ -170,27 +133,27 @@ function FoodCard({ defaultDate, food, isDeleting, onDelete, onEdit }: FoodCardP
         >
           <span className="sr-only">{t("list.track_food", { name: food.name })}</span>
         </button>
-        <div className="p-layout-card-dense pointer-events-none relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <h3 className="text-text-primary font-bold">{food.name}</h3>
-            <FoodNutrition food={food} language={language} />
-          </div>
-          <div className="pointer-events-auto relative z-10 flex shrink-0 gap-2">
-            <button
-              className="border-border-subtle text-text-primary focus-visible:outline-accent rounded-dashboard-control hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03]"
-              onClick={onEdit}
-              type="button"
-            >
-              {t("actions.edit", { ns: "common" })}
-            </button>
-            <button
-              className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-surface-soft active:bg-surface-soft cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
-              disabled={isDeleting}
-              onClick={onDelete}
-              type="button"
-            >
-              {t("actions.delete", { ns: "common" })}
-            </button>
+        <div className="p-layout-card-dense pointer-events-none relative">
+          <div className="relative">
+            <div className="min-w-0">
+              <h3 className="text-text-primary min-h-8.5 pr-20 font-bold wrap-break-word md:min-h-10.5 md:pr-24">
+                {food.name}
+              </h3>
+              <FoodNutrition food={food} language={language} />
+            </div>
+            <div className="pointer-events-auto absolute top-0 right-0 z-10 flex gap-2">
+              <IconButton
+                icon="edit"
+                label={t("actions.edit", { ns: "common" })}
+                onClick={onEdit}
+              />
+              <IconButton
+                disabled={isDeleting}
+                icon="delete"
+                label={t("actions.delete", { ns: "common" })}
+                onClick={onDelete}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -253,24 +216,23 @@ function FoodMealTracker({ date, foodId, onDateChange }: FoodMealTrackerProps) {
 
   return (
     <form
-      className="border-border-subtle px-layout-card-dense pb-layout-card-dense grid gap-4 border-t pt-4"
+      className="border-border-subtle px-layout-card-dense pb-layout-card-dense grid gap-3 border-t pt-3"
       onSubmit={handleSubmit}
     >
-      <p className="text-text-primary text-sm font-bold">{t("tracker.title")}</p>
-      <div className="grid gap-4 sm:grid-cols-3">
-        <label className="text-text-primary grid gap-2 text-sm font-bold">
+      <div className="grid grid-cols-2 items-end gap-2 md:grid-cols-[minmax(9rem,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <label className="text-text-primary text-meal-field grid min-w-0 gap-1 font-bold">
           {t("tracker.date_label")}
           <input
-            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent h-8.75 w-full min-w-0 cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
             required
             type="date"
             value={date}
             onChange={(event) => onDateChange(event.target.value)}
           />
         </label>
-        <label className="text-text-primary grid gap-2 text-sm font-bold">
+        <label className="text-text-primary text-meal-field grid min-w-0 gap-1 font-bold">
           {t("tracker.quantity_label")}
-          <div className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
+          <div className="rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex h-8.75 items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
             <input
               className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none"
               inputMode="numeric"
@@ -287,10 +249,17 @@ function FoodMealTracker({ date, foodId, onDateChange }: FoodMealTrackerProps) {
             </span>
           </div>
         </label>
-        <label className="text-text-primary grid gap-2 text-sm font-bold">
+        <label className="text-text-primary text-meal-field grid min-w-0 gap-1 font-bold">
           {t("tracker.meal_type_label")}
-          <MealTypeSelect value={mealType} onChange={setMealType} />
+          <MealTypeSelect className="h-8.75" value={mealType} onChange={setMealType} />
         </label>
+        <button
+          className="rounded-dashboard-control bg-accent text-text-inverse text-meal-detail focus-visible:outline-accent h-8.75 min-w-0 cursor-pointer px-3 font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={mutation.isCreating || quantity === ""}
+          type="submit"
+        >
+          {mutation.isCreating ? t("tracker.submitting") : t("tracker.submit")}
+        </button>
       </div>
       <ApiErrorMessage error={mutation.error} />
       {isSaved ? (
@@ -298,18 +267,10 @@ function FoodMealTracker({ date, foodId, onDateChange }: FoodMealTrackerProps) {
           {t("tracker.saved")}
         </p>
       ) : null}
-      <button
-        className="h-control-icon rounded-dashboard-control bg-accent text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:scale-[1.01] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.01] active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:justify-self-start"
-        disabled={mutation.isCreating || quantity === ""}
-        type="submit"
-      >
-        {mutation.isCreating ? t("tracker.submitting") : t("tracker.submit")}
-      </button>
     </form>
   );
 }
 
-const foodSortFields = ["name", "kcal", "protein", "carbs", "fat"] as const;
 const foodNutritionFields = [
   { field: "kcal", unit: "kcal" },
   { field: "protein", unit: "g" },

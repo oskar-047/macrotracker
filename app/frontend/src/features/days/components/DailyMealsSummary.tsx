@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 import { DeleteConfirmationDialog } from "@/shared/components/DeleteConfirmationDialog";
+import { IconButton } from "@/shared/components/IconButton";
 import { useDeleteMeal } from "@/features/meals/hooks/useDeleteMeal";
 import { usePatchMeal } from "@/features/meals/hooks/usePatchMeal";
 import { MealEditForm } from "@/features/meals/components/MealEditForm";
@@ -147,7 +148,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
     >
       <div className="relative">
         <div className="min-w-0">
-          <h4 className="text-text-primary text-meal-title min-h-8.5 pr-20 font-bold md:min-h-10.5 md:pr-24">
+          <h4 className="text-text-primary text-meal-title min-h-8.5 pr-20 font-bold wrap-break-word md:min-h-10.5 md:pr-24">
             {meal.food.name}
           </h4>
           <div className="mt-1 grid gap-1">
@@ -164,39 +165,25 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
           </div>
         </div>
         <div className="absolute top-0 right-0 flex gap-2">
-          {/* EDIT BUTTON */}
-          <button
+          <IconButton
             aria-controls={editorId}
             aria-expanded={isEditing}
-            aria-label={t("actions.edit", { ns: "common" })}
-            className="focus-visible:outline-accent rounded-dashboard-control flex size-8.5 cursor-pointer items-center justify-center transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 enabled:hover:scale-110 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none md:size-10.5"
             disabled={isDeleting}
+            icon="edit"
+            label={t("actions.edit", { ns: "common" })}
             onClick={() => {
               if (!isEditing && !mealMutation.isPatching) {
                 setEditSession((session) => session + 1);
               }
               setIsEditing((isOpen) => !isOpen);
             }}
-            type="button"
-          >
-            <span
-              aria-hidden="true"
-              className="bg-accent size-6 mask-[url('/edit.svg')] mask-contain mask-center mask-no-repeat md:size-7.5"
-            />
-          </button>
-          {/* DELETE BUTTON */}
-          <button
-            aria-label={t("actions.delete", { ns: "common" })}
-            className="focus-visible:outline-status-danger rounded-dashboard-control flex size-8.5 cursor-pointer items-center justify-center transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 enabled:hover:scale-110 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none md:size-10.5"
+          />
+          <IconButton
             disabled={isDeleting || mealMutation.isPatching}
+            icon="delete"
+            label={t("actions.delete", { ns: "common" })}
             onClick={() => onDelete(meal.id)}
-            type="button"
-          >
-            <span
-              aria-hidden="true"
-              className="bg-status-danger size-6 mask-[url('/bin.png')] mask-contain mask-center mask-no-repeat md:size-7.5"
-            />
-          </button>
+          />
         </div>
       </div>
       <div
