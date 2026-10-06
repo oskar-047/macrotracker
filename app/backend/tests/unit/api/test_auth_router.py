@@ -156,9 +156,7 @@ class TestGoogleCallback:
     ) -> None:
         configure_token(google_client)
         internal_detail = "Private database failure during OAuth session creation"
-        auth_service.authenticate_with_oauth.side_effect = RuntimeError(
-            internal_detail
-        )
+        auth_service.authenticate_with_oauth.side_effect = RuntimeError(internal_detail)
 
         with TestClient(app, raise_server_exceptions=False) as error_client:
             response = error_client.get("/auth/google/callback", follow_redirects=False)
