@@ -21,20 +21,21 @@ export function FoodsPage() {
   const foodFormSectionRef = useRef<HTMLElement>(null);
   const [isCreateFormOpen, setIsCreateFormOpen] = useState(false);
   const [editingFood, setEditingFood] = useState<FoodApiResponse | null>(null);
-  const [feedback, setFeedback] = useState<"created" | "updated" | null>(null);
+  const [feedback, setFeedback] = useState<
+    { type: "created"; name: string } | { type: "updated" } | null
+  >(null);
 
   async function handleSubmit(data: FoodCreateApiRequest) {
     setFeedback(null);
 
     if (editingFood) {
       await patchMutation.patchFood({ foodId: editingFood.id, data });
-      setEditingFood(null);
-      setFeedback("updated");
+      setFeedback({ type: "updated" });
       return;
     }
 
-    await createMutation.createFood(data);
-    setFeedback("created");
+    const food = await createMutation.createFood(data);
+    setFeedback({ type: "created", name: food.name });
   }
 
   function handleEdit(food: FoodApiResponse) {
@@ -56,6 +57,7 @@ export function FoodsPage() {
   }
 
   function toggleFoodForm() {
+    setFeedback(null);
     if (isCreateFormOpen) {
       setEditingFood(null);
     }
@@ -97,14 +99,19 @@ export function FoodsPage() {
         >
           <div className="min-h-0">
             <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact mt-3 border">
-              <p className="text-text-muted mb-4 text-sm">{t("form.nutrition_description")}</p>
+              {editingFood === null ? (
+                <p className="text-text-muted mb-4 text-sm">{t("form.nutrition_description")}</p>
+              ) : null}
               <ApiErrorMessage error={createMutation.error ?? patchMutation.error} />
               {feedback ? (
                 <p className="text-status-success mb-4 text-sm font-bold" role="status">
-                  {t(`feedback.${feedback}`)}
+                  {feedback.type === "created"
+                    ? t("feedback.created", { name: feedback.name })
+                    : t("feedback.updated")}
                 </p>
               ) : null}
               <FoodForm
+                hideNutrition={editingFood !== null}
                 initialValues={editingFood ? toFoodCreateRequest(editingFood) : undefined}
                 isSubmitting={createMutation.isCreating || patchMutation.isPatching}
                 key={editingFood?.id ?? "create"}

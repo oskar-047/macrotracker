@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { FoodCreateApiRequest } from "../api/foods.types";
 
 type FoodFormProps = {
+  hideNutrition?: boolean;
   initialValues?: FoodCreateApiRequest;
   isSubmitting: boolean;
   resetOnSuccess?: boolean;
@@ -25,6 +26,7 @@ type FoodFormValues = {
 };
 
 export function FoodForm({
+  hideNutrition = false,
   initialValues = EMPTY_FOOD,
   isSubmitting,
   resetOnSuccess = false,
@@ -62,13 +64,14 @@ export function FoodForm({
           onChange={(event) => setValues((current) => ({ ...current, name: event.target.value }))}
         />
       </label>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={hideNutrition ? "hidden" : "grid gap-4 sm:grid-cols-2"}>
         {nutritionFields.map(({ field, max, unit }) => (
           <label className="text-text-primary grid gap-2 text-sm font-bold" key={field}>
             {t(`form.${field}_label`)}
             <div className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
               <input
                 className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none"
+                disabled={hideNutrition}
                 inputMode="decimal"
                 max={max}
                 min="0"

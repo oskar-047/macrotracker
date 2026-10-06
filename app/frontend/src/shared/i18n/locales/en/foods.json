@@ -14,7 +14,7 @@
   "form.update": "Save changes",
   "form.submitting": "Creating…",
   "form.updating": "Saving…",
-  "feedback.created": "Food created successfully.",
+  "feedback.created": "The food {{name}} has been created.",
   "feedback.updated": "Food updated successfully.",
   "list.title": "Your foods",
   "list.search_label": "Search",
