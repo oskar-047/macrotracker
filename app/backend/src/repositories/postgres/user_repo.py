@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 from src.db.models.user_orm import User as OrmUser
 from src.domain.models.user_model import User, UserCreateIn, UserUpdateIn
@@ -38,14 +38,11 @@ class PostgresUserRepo(UserRepo):
         return self._map_orm_to_domain(model)
 
     def delete(self, user_id: int) -> bool:
-        stmt = select(OrmUser).where(OrmUser.id == user_id)
-        model = self._db.execute(stmt).scalar_one_or_none()
-        if model is None:
-            return False
-
-        self._db.delete(model)
-        self._db.flush()
-        return True
+        # Let database cascades erase owned records, including archived foods,
+        # without ORM relationship handling trying to null their user_id.
+        stmt = delete(OrmUser).where(OrmUser.id == user_id).returning(OrmUser.id)
+        deleted_user_id = self._db.execute(stmt).scalar_one_or_none()
+        return deleted_user_id is not None
 
     def _map_create_in_to_orm(self, data: UserCreateIn) -> OrmUser:
         return OrmUser(name=data.name)

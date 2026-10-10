@@ -44,5 +44,17 @@
   "sessions.sign_out": "Cerrar sesión",
   "sessions.signing_out": "Cerrando sesión…",
   "sessions.sign_out_all": "Cerrar sesión en todos los dispositivos",
-  "sessions.signing_out_all": "Cerrando todas las sesiones…"
+  "sessions.signing_out_all": "Cerrando todas las sesiones…",
+  "delete_account.title": "Eliminar cuenta",
+  "delete_account.description": "Elimina tu cuenta y todos sus datos de forma permanente.",
+  "delete_account.warning": "Se eliminarán tu cuenta y todos los datos asociados. Esta acción es irreversible.",
+  "delete_account.data": "Incluye tu perfil, objetivos, comidas, pesos, alimentos archivados, vinculación con Google y todas las sesiones.",
+  "delete_account.export_title": "Exportar datos",
+  "delete_account.export_description": "Puedes exportar los datos de tu cuenta antes de eliminarla.",
+  "delete_account.export": "Exportar datos de cuenta",
+  "delete_account.back": "Volver a Ajustes",
+  "delete_account.retention": "Los registros técnicos, las solicitudes de derechos y sus respuestas, y los datos sujetos a bloqueo legal siguen los plazos de conservación de la política de privacidad.",
+  "delete_account.submit": "Eliminar cuenta",
+  "delete_account.deleting": "Eliminando cuenta…",
+  "delete_account.confirmation": "¿Eliminar permanentemente tu cuenta y todos sus datos de perfil, objetivos, comidas, pesos, alimentos, vinculaciones con Google y sesiones? Esta acción es irreversible. Se mantienen las excepciones de conservación declaradas en la política de privacidad."
 }

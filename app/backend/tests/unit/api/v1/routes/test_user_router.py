@@ -1,10 +1,17 @@
+import json
+from base64 import b64encode
+from datetime import datetime, timezone
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
+from http.cookies import SimpleCookie
 from unittest.mock import Mock, create_autospec
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from itsdangerous import TimestampSigner
 from src.api.deps.user_deps import get_user_service
+from src.core.config import Settings
 from src.domain.errors import EntityNotFoundError
 from src.domain.models.user_model import User, UserUpdateIn
 from src.services.user_service import UserService
@@ -52,7 +59,7 @@ def assert_user_response(payload: dict[str, object], user: User) -> None:
 class TestUserAuthentication:
     @pytest.mark.parametrize(
         ("method", "payload"),
-        [("GET", None), ("PATCH", {"name": "Updated User"})],
+        [("GET", None), ("PATCH", {"name": "Updated User"}), ("DELETE", None)],
     )
     def test_requires_authentication(
         self,
@@ -96,6 +103,66 @@ class TestGetCurrentUser:
 
         assert response.status_code == 404
         user_service.get_by_id.assert_called_once_with(USER_ID)
+
+
+# === DELETE /api/v1/users/me ===
+
+
+class TestDeleteCurrentUser:
+    @pytest.mark.parametrize(
+        "oauth_session_data",
+        [{}, {"_state_google_test": {"data": {"state": "test-state"}}}],
+        ids=["empty-oauth-session", "oauth-session-with-state"],
+    )
+    def test_deletes_authenticated_user_and_clears_session_cookies(
+        self,
+        client: TestClient,
+        user_service: Mock,
+        test_settings: Settings,
+        oauth_session_data: dict[str, object],
+    ) -> None:
+        signed_session = (
+            TimestampSigner(test_settings.oauth_session_secret)
+            .sign(b64encode(json.dumps(oauth_session_data).encode()))
+            .decode()
+        )
+        client.cookies.set("session", "session-token")
+        client.cookies.set("oauth_session", signed_session)
+
+        response = client.delete("/api/v1/users/me")
+
+        assert response.status_code == 204
+        assert response.content == b""
+        user_service.delete.assert_called_once_with(USER_ID)
+        cleared_cookies = set()
+        for header in response.headers.get_list("set-cookie"):
+            cookies = SimpleCookie()
+            cookies.load(header)
+            for name, cookie in cookies.items():
+                if name in {"session", "oauth_session"}:
+                    assert cookie.value in {"", "null"}
+                    if cookie["max-age"]:
+                        assert cookie["max-age"] == "0"
+                    else:
+                        assert parsedate_to_datetime(cookie["expires"]) < datetime.now(
+                            timezone.utc
+                        )
+                    assert cookie["path"] == "/"
+                    cleared_cookies.add(name)
+        assert cleared_cookies == {"session", "oauth_session"}
+
+    def test_returns_not_found_when_user_does_not_exist(
+        self,
+        client: TestClient,
+        user_service: Mock,
+    ) -> None:
+        user_service.delete.side_effect = EntityNotFoundError("User", USER_ID)
+
+        response = client.delete("/api/v1/users/me")
+
+        assert response.status_code == 404
+        user_service.delete.assert_called_once_with(USER_ID)
+        assert response.headers.get_list("set-cookie") == []
 
 
 # === PATCH /api/v1/users/me ===

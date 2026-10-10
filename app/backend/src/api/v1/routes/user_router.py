@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request, Response, status
 from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.deps.user_deps import get_user_service
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
@@ -47,6 +47,24 @@ def update_current_user(
 ) -> UserResponse:
     user = service.update(user_id, map_update_request_to_domain(data))
     return map_domain_to_response(user)
+
+
+@router.delete(
+    "/me",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_description="Current user and all owned account data permanently deleted",
+    responses=USER_ERROR_RESPONSES,
+)
+def delete_current_user(
+    request: Request,
+    response: Response,
+    user_id: AuthenticatedUserId,
+    service: Annotated[UserService, Depends(get_user_service)],
+) -> None:
+    service.delete(user_id)
+    response.delete_cookie(key="session")
+    request.session.clear()
+    response.delete_cookie(key="oauth_session")
 
 
 def map_update_request_to_domain(data: UserUpdateRequest) -> UserUpdateIn:

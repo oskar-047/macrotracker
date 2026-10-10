@@ -16,6 +16,10 @@ export function patchCurrentUser(
   });
 }
 
+export function deleteCurrentUser(): Promise<void> {
+  return http<void>(settingsKeys.currentUser, { method: "DELETE" });
+}
+
 export function getOAuthAccounts(): Promise<OAuthAccountListApiResponse> {
   return http<OAuthAccountListApiResponse>(settingsKeys.oauthAccounts);
 }

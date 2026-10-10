@@ -1,9 +1,16 @@
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 
 import pytest
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from src.db.models.food_orm import Food as OrmFood
+from src.db.models.meal_orm import Meal as OrmMeal
+from src.db.models.oauth_account_orm import OAuthAccount as OrmOAuthAccount
+from src.db.models.session_orm import Session as OrmSession
 from src.db.models.user_orm import User as OrmUser
+from src.db.models.weight_orm import Weight as OrmWeight
 from src.domain.models.user_model import User, UserCreateIn, UserUpdateIn
 from src.repositories.postgres.user_repo import PostgresUserRepo
 
@@ -134,6 +141,125 @@ class TestUpdateUser:
 
 
 class TestDeleteUser:
+    def test_erases_all_owned_data_and_preserves_other_user_data(
+        self,
+        db_session: Session,
+        user_repo: PostgresUserRepo,
+        persisted_user: OrmUser,
+        persisted_other_user: OrmUser,
+    ) -> None:
+        user_id = persisted_user.id
+        other_user_id = persisted_other_user.id
+        now = datetime.now(timezone.utc)
+        for owner_id in (user_id, other_user_id):
+            for archived in (False, True):
+                food = OrmFood(
+                    user_id=owner_id,
+                    name="Archived rice" if archived else "Rice",
+                    kcal=Decimal("130.00"),
+                    protein=Decimal("2.70"),
+                    carbs=Decimal("28.00"),
+                    fat=Decimal("0.30"),
+                    deleted_at=now if archived else None,
+                )
+                db_session.add(food)
+                db_session.flush()
+                db_session.add(
+                    OrmMeal(
+                        user_id=owner_id,
+                        food_id=food.id,
+                        quantity=100,
+                        meal_date=date(2026, 10, 10),
+                        meal_type="lunch",
+                        consumed=archived,
+                    )
+                )
+            db_session.add_all(
+                [
+                    OrmWeight(
+                        user_id=owner_id,
+                        date=date(2026, 10, 10),
+                        weight=Decimal("80.500"),
+                    ),
+                    OrmOAuthAccount(
+                        user_id=owner_id,
+                        provider="google",
+                        subject=f"google-subject-{owner_id}",
+                        email=f"user-{owner_id}@example.com",
+                    ),
+                    OrmSession(
+                        user_id=owner_id,
+                        token_hash=f"active-token-{owner_id}",
+                        expires_at=now + timedelta(days=1),
+                    ),
+                    OrmSession(
+                        user_id=owner_id,
+                        token_hash=f"expired-token-{owner_id}",
+                        expires_at=now - timedelta(days=1),
+                    ),
+                    OrmSession(
+                        user_id=owner_id,
+                        token_hash=f"revoked-token-{owner_id}",
+                        expires_at=now + timedelta(days=1),
+                        revoked_at=now,
+                    ),
+                ]
+            )
+        db_session.flush()
+
+        tables = (
+            (OrmUser.__table__, "id", 1),
+            (OrmFood.__table__, "user_id", 2),
+            (OrmMeal.__table__, "user_id", 2),
+            (OrmWeight.__table__, "user_id", 1),
+            (OrmOAuthAccount.__table__, "user_id", 1),
+            (OrmSession.__table__, "user_id", 3),
+        )
+        other_user_records = {}
+        for table, owner_column, expected_count in tables:
+            owned_rows = (
+                db_session.execute(
+                    select(table).where(table.c[owner_column] == user_id)
+                )
+                .mappings()
+                .all()
+            )
+            assert len(owned_rows) == expected_count
+            other_user_records[table] = (
+                db_session.execute(
+                    select(table)
+                    .where(table.c[owner_column] == other_user_id)
+                    .order_by(table.c.id)
+                )
+                .mappings()
+                .all()
+            )
+            assert len(other_user_records[table]) == expected_count
+
+        assert user_repo.delete(user_id) is True
+        db_session.commit()
+
+        # Read database rows directly to avoid stale ORM objects after cascades.
+        for table, owner_column, _ in tables:
+            deleted_rows = (
+                db_session.execute(
+                    select(table).where(table.c[owner_column] == user_id)
+                )
+                .mappings()
+                .all()
+            )
+            assert deleted_rows == []
+            remaining_rows = (
+                db_session.execute(
+                    select(table)
+                    .where(table.c[owner_column] == other_user_id)
+                    .order_by(table.c.id)
+                )
+                .mappings()
+                .all()
+            )
+            assert remaining_rows == other_user_records[table]
+
     def test_deletes_user_when_it_exists(
         self,
         db_session: Session,

@@ -23,7 +23,7 @@ export function SettingsPage() {
   } = useCurrentUser();
   const accountsQuery = useOAuthAccounts();
   const patchMutation = usePatchCurrentUser();
-  const deleteAccountMutation = useDeleteOAuthAccount();
+  const deleteOAuthAccountMutation = useDeleteOAuthAccount();
   const logoutMutation = useLogout();
   const revokeAllMutation = useRevokeAllSessions();
   const [isProfileSaved, setIsProfileSaved] = useState(false);
@@ -58,7 +58,7 @@ export function SettingsPage() {
             currentUserError ??
             patchMutation.error ??
             accountsQuery.error ??
-            deleteAccountMutation.error ??
+            deleteOAuthAccountMutation.error ??
             logoutMutation.error ??
             revokeAllMutation.error
           }
@@ -115,8 +115,8 @@ export function SettingsPage() {
                     </div>
                     <button
                       className="border-status-danger text-status-danger focus-visible:outline-status-danger rounded-dashboard-control hover:bg-surface-card active:bg-surface-card cursor-pointer border px-3 py-2 text-xs font-bold transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
-                      disabled={deleteAccountMutation.isDeleting}
-                      onClick={() => void deleteAccountMutation.deleteOAuthAccount(account.id)}
+                      disabled={deleteOAuthAccountMutation.isDeleting}
+                      onClick={() => void deleteOAuthAccountMutation.deleteOAuthAccount(account.id)}
                       type="button"
                     >
                       {t("accounts.disconnect")}
@@ -153,6 +153,27 @@ export function SettingsPage() {
             </div>
           </section>
         </div>
+
+        <section
+          aria-labelledby="settings-delete-account-title"
+          className="mt-layout-section rounded-dashboard-panel border-status-danger bg-surface-soft p-layout-card-compact border"
+        >
+          <h2
+            className="text-text-primary text-xl font-bold tracking-tight"
+            id="settings-delete-account-title"
+          >
+            {t("delete_account.title")}
+          </h2>
+          <p className="text-text-muted mt-4 text-sm">{t("delete_account.description")}</p>
+          <button
+            className="bg-status-danger text-text-inverse focus-visible:outline-status-danger h-control-icon rounded-dashboard-control mt-4 cursor-pointer px-5 text-sm font-bold transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 enabled:hover:opacity-90 enabled:active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!currentUser}
+            onClick={() => navigate("/settings/delete-account")}
+            type="button"
+          >
+            {t("delete_account.submit")}
+          </button>
+        </section>
       </section>
     </main>
   );

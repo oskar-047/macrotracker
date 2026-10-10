@@ -44,5 +44,17 @@
   "sessions.sign_out": "Sign out",
   "sessions.signing_out": "Signing out…",
   "sessions.sign_out_all": "Sign out on all devices",
-  "sessions.signing_out_all": "Signing out on all devices…"
+  "sessions.signing_out_all": "Signing out on all devices…",
+  "delete_account.title": "Delete account",
+  "delete_account.description": "Permanently delete your account and all its data.",
+  "delete_account.warning": "Your account and all associated data will be deleted. This cannot be undone.",
+  "delete_account.data": "Includes your profile, goals, meals, weights, archived foods, Google connection, and all sessions.",
+  "delete_account.export_title": "Export data",
+  "delete_account.export_description": "You can export your account data before deleting it.",
+  "delete_account.export": "Export account data",
+  "delete_account.back": "Back to Settings",
+  "delete_account.retention": "Technical logs, rights requests and replies, and any legally blocked data remain subject to the retention rules in the privacy policy.",
+  "delete_account.submit": "Delete account",
+  "delete_account.deleting": "Deleting account…",
+  "delete_account.confirmation": "Permanently delete your account and all associated profile, goal, meal, weight, food, Google connection, and session data? This cannot be undone. The retention exceptions stated in the privacy policy still apply."
 }

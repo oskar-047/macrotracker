@@ -18,6 +18,10 @@ Use four spaces for Python indentation. Ruff targets Python 3.13 with an 88-char
 
 Prefer the simplest solution that meets the current requirements and preserves repository conventions and architecture. Add complexity to prevent clear future problems or meaningful rework, but avoid abstractions for speculative issues that would take a trivial change to fix if they arise.
 
+## Documentation Style
+
+- Always avoid hard wrapping when writing or editing documentation. Keep each prose paragraph and list item on a single source line, regardless of length, and let the editor handle visual wrapping. Use line breaks only for document structure or content that requires them, such as code blocks.
+
 ## Interaction Styles
 
 - Whenever adding a hover effect to an element, also add an equivalent `:active` effect with the same visual feedback for touch interactions on mobile, unless the user explicitly requests otherwise. In Tailwind, pair `hover:` utilities with matching `active:` utilities, preserving any disabled-state guards.

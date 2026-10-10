@@ -8,6 +8,7 @@ import { SessionExpiredPage } from "@/features/auth/pages/SessionExpiredPage";
 import { HomePage } from "@/features/days/pages/HomePage";
 import { FoodsRouter } from "@/features/foods/router";
 import { SettingsPage } from "@/features/settings/pages/SettingsPage";
+import { DeleteAccountPage } from "@/features/settings/pages/DeleteAccountPage";
 import { WeightsRouter } from "@/features/weights/router";
 import { AppShell } from "@/shared/components/AppShell";
 
@@ -25,6 +26,7 @@ export function AppRouter() {
           <Route element={<FoodsRouter />} path="/foods/*" />
           <Route element={<WeightsRouter />} path="/weight/*" />
           <Route element={<SettingsPage />} path="/settings" />
+          <Route element={<DeleteAccountPage />} path="/settings/delete-account" />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
