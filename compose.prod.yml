@@ -20,10 +20,27 @@ services:
 
 # ===== BACKEND =====
   backend:
+    image: kcal-tracker-backend:latest
     restart: unless-stopped
     environment:
       OAUTH_DEV: "false"
       FORWARDED_ALLOW_IPS: "*"
+
+  session-cleanup:
+    image: kcal-tracker-backend:latest
+    pull_policy: never
+    command: ["python", "-m", "src.jobs.cleanup_sessions"]
+    env_file:
+      - .env
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    depends_on:
+      db:
+        condition: service_healthy
 
 # ===== POSTGRES =====
   db:

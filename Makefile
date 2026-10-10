@@ -49,6 +49,10 @@ down-prod:
 down-test:
 	$(DC) $(YML-TEST) down
 
+.PHONY: logs-session-cleanup
+logs-session-cleanup:
+	$(DC) $(YML-PROD) logs --tail=100 -f session-cleanup
+
 # Upgrade Alembic image
 alembic-build:
 	$(DC) $(YML-DEV) build migrate

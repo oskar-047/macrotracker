@@ -183,16 +183,16 @@ class TestRevokeAllSessions:
         session_repo.revoke_all_by_user_id.assert_called_once_with(USER_ID)
 
 
-# === DELETE EXPIRED ===
+# === DELETE INACTIVE ===
 
 
-class TestDeleteExpiredSessions:
+class TestDeleteInactiveSessions:
     def test_returns_deleted_count(
         self, session_service: SessionService, session_repo: Mock
     ) -> None:
-        session_repo.delete_expired.return_value = 3
+        session_repo.delete_inactive.return_value = 3
 
-        result = session_service.delete_expired(NOW)
+        result = session_service.delete_inactive(NOW)
 
         assert result == 3
-        session_repo.delete_expired.assert_called_once_with(NOW)
+        session_repo.delete_inactive.assert_called_once_with(NOW)

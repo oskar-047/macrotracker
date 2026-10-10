@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Any, cast
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 from src.db.models.session_orm import Session as OrmSession
@@ -75,8 +75,13 @@ class PostgresSessionRepo(SessionRepo):
             revoked_at=model.revoked_at,
         )
 
-    def delete_expired(self, before: datetime) -> int:
-        stmt = delete(OrmSession).where(OrmSession.expires_at < before)
+    def delete_inactive(self, before: datetime) -> int:
+        stmt = delete(OrmSession).where(
+            or_(
+                OrmSession.expires_at <= before,
+                OrmSession.revoked_at.is_not(None),
+            )
+        )
         result = cast(CursorResult[Any], self._db.execute(stmt))
         self._db.flush()
         return result.rowcount

@@ -240,11 +240,11 @@ class TestRevokeAllSessions:
         assert other_user_session.revoked_at is None
 
 
-# === DELETE EXPIRED ===
+# === DELETE INACTIVE ===
 
 
-class TestDeleteExpiredSessions:
-    def test_deletes_only_sessions_expired_before_cutoff(
+class TestDeleteInactiveSessions:
+    def test_deletes_sessions_expired_at_or_before_cutoff(
         self,
         db_session: Session,
         session_repo: PostgresSessionRepo,
@@ -268,14 +268,14 @@ class TestDeleteExpiredSessions:
             expires_at=cutoff + timedelta(seconds=1),
         )
 
-        result = session_repo.delete_expired(cutoff)
+        result = session_repo.delete_inactive(cutoff)
 
-        assert result == 1
+        assert result == 2
         remaining_ids = (
             db_session.execute(select(OrmSession.id).order_by(OrmSession.id))
             .scalars()
             .all()
         )
         assert expired.id not in remaining_ids
-        assert at_cutoff.id in remaining_ids
+        assert at_cutoff.id not in remaining_ids
         assert active.id in remaining_ids

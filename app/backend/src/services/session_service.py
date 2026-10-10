@@ -46,5 +46,5 @@ class SessionService:
     def revoke_all(self, user_id: int) -> int:
         return self._session_repo.revoke_all_by_user_id(user_id)
 
-    def delete_expired(self, before: datetime) -> int:
-        return self._session_repo.delete_expired(before)
+    def delete_inactive(self, before: datetime) -> int:
+        return self._session_repo.delete_inactive(before)
