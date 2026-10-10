@@ -4,6 +4,7 @@ import { http } from "@/shared/api/http";
 
 import {
   deleteOAuthAccount,
+  exportCurrentUser,
   getOAuthAccounts,
   patchCurrentUser,
   revokeAllSessions,
@@ -16,6 +17,14 @@ beforeEach(() => {
 });
 
 describe("settings API", () => {
+  it("downloads the current user's export as a Blob", async () => {
+    const blob = new Blob(['{"schema_version":1}'], { type: "application/json" });
+    vi.mocked(http).mockResolvedValue(blob);
+
+    await expect(exportCurrentUser()).resolves.toBe(blob);
+    expect(http).toHaveBeenCalledWith("/api/v1/users/me/export", { responseType: "blob" });
+  });
+
   it("patches the current user with the supplied fields", async () => {
     const data = { name: "Alex", kcal_objective: 2100 };
     const response = {

@@ -2,10 +2,11 @@ import { HttpError } from "./HttpError";
 
 type HttpOptions = Omit<RequestInit, "body"> & {
   body?: unknown;
+  responseType?: "json" | "blob";
 };
 
 export async function http<T>(url: string, options: HttpOptions = {}): Promise<T> {
-  const { body, headers, ...rest } = options;
+  const { body, headers, responseType = "json", ...rest } = options;
 
   const response = await fetch(url, {
     credentials: "include",
@@ -31,6 +32,10 @@ export async function http<T>(url: string, options: HttpOptions = {}): Promise<T
 
   if (response.status === 204) {
     return undefined as T;
+  }
+
+  if (responseType === "blob") {
+    return response.blob() as Promise<T>;
   }
 
   return response.json() as Promise<T>;

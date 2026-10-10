@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, Request, Response, status
 from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.deps.user_deps import get_user_service
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
+from src.api.v1.schemas.user_export_schema import UserExportResponse
 from src.api.v1.schemas.user_schema import UserResponse, UserUpdateRequest
 from src.core.handlers.problem_detail import ProblemDetail
 from src.domain.models.user_model import User, UserUpdateIn
@@ -32,6 +33,28 @@ def get_current_user(
 ) -> UserResponse:
     user = service.get_by_id(user_id)
     return map_domain_to_response(user)
+
+
+@router.get(
+    "/me/export",
+    response_model=UserExportResponse,
+    response_description="Current user's profile, goals, foods, meals, and weights",
+    responses=USER_ERROR_RESPONSES,
+)
+def export_current_user(
+    user_id: AuthenticatedUserId,
+    service: Annotated[UserService, Depends(get_user_service)],
+) -> Response:
+    data = service.get_export_data(user_id)
+    export = UserExportResponse.model_validate(data, from_attributes=True)
+    return Response(
+        content=export.model_dump_json(),
+        media_type="application/json",
+        headers={
+            "Content-Disposition": 'attachment; filename="kcal-tracker-data.json"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @router.patch(

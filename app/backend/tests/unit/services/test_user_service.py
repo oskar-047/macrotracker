@@ -1,9 +1,11 @@
 from dataclasses import replace
+from datetime import datetime, timezone
 from decimal import Decimal
 from unittest.mock import Mock, create_autospec
 
 import pytest
 from src.domain.errors import EntityNotFoundError
+from src.domain.models.user_export_model import ExportUser, UserExportData
 from src.domain.models.user_model import User, UserCreateIn, UserUpdateIn
 from src.interfaces.protocols.user_repo_interface import UserRepo
 from src.services.user_service import UserService
@@ -75,6 +77,45 @@ class TestGetUserById:
         assert exc_info.value.entity == "User"
         assert exc_info.value.entity_id == 999
         user_repo.get_by_id.assert_called_once_with(999)
+
+
+# === EXPORT ===
+
+
+class TestGetUserExportData:
+    def test_returns_export_data(
+        self, user_service: UserService, user_repo: Mock, user: User
+    ) -> None:
+        now = datetime(2026, 10, 10, 12, tzinfo=timezone.utc)
+        data = UserExportData(
+            user=ExportUser(
+                id=user.id,
+                name=user.name,
+                kcal_objective=user.kcal_objective,
+                protein_objective=user.protein_objective,
+                carbs_objective=user.carbs_objective,
+                fat_objective=user.fat_objective,
+                created_at=now,
+                updated_at=now,
+            ),
+            foods=[],
+            meals=[],
+            weights=[],
+        )
+        user_repo.get_export_data.return_value = data
+
+        assert user_service.get_export_data(USER_ID) == data
+        user_repo.get_export_data.assert_called_once_with(USER_ID)
+
+    def test_raises_not_found(self, user_service: UserService, user_repo: Mock) -> None:
+        user_repo.get_export_data.return_value = None
+
+        with pytest.raises(EntityNotFoundError) as exc_info:
+            user_service.get_export_data(999)
+
+        assert exc_info.value.entity == "User"
+        assert exc_info.value.entity_id == 999
+        user_repo.get_export_data.assert_called_once_with(999)
 
 
 # === UPDATE ===

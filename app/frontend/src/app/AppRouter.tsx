@@ -9,6 +9,7 @@ import { HomePage } from "@/features/days/pages/HomePage";
 import { FoodsRouter } from "@/features/foods/router";
 import { SettingsPage } from "@/features/settings/pages/SettingsPage";
 import { DeleteAccountPage } from "@/features/settings/pages/DeleteAccountPage";
+import { ExportDataPage } from "@/features/settings/pages/ExportDataPage";
 import { WeightsRouter } from "@/features/weights/router";
 import { AppShell } from "@/shared/components/AppShell";
 
@@ -27,6 +28,7 @@ export function AppRouter() {
           <Route element={<WeightsRouter />} path="/weight/*" />
           <Route element={<SettingsPage />} path="/settings" />
           <Route element={<DeleteAccountPage />} path="/settings/delete-account" />
+          <Route element={<ExportDataPage />} path="/settings/export-data" />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

@@ -1,5 +1,6 @@
 from typing import Protocol
 
+from src.domain.models.user_export_model import UserExportData
 from src.domain.models.user_model import User, UserCreateIn, UserUpdateIn
 
 
@@ -7,6 +8,8 @@ class UserRepo(Protocol):
     def create(self, data: UserCreateIn) -> User: ...
 
     def get_by_id(self, user_id: int) -> User | None: ...
+
+    def get_export_data(self, user_id: int) -> UserExportData | None: ...
 
     def update(self, user_id: int, data: UserUpdateIn) -> User | None: ...
 

@@ -1,6 +1,17 @@
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
+from src.db.models.food_orm import Food as OrmFood
+from src.db.models.meal_orm import Meal as OrmMeal
 from src.db.models.user_orm import User as OrmUser
+from src.db.models.weight_orm import Weight as OrmWeight
+from src.domain.models.meal_model import MealType
+from src.domain.models.user_export_model import (
+    ExportFood,
+    ExportMeal,
+    ExportUser,
+    ExportWeight,
+    UserExportData,
+)
 from src.domain.models.user_model import User, UserCreateIn, UserUpdateIn
 from src.interfaces.protocols.user_repo_interface import UserRepo
 from src.repositories.postgres.constraint_errors import translate_constraint_errors
@@ -36,6 +47,76 @@ class PostgresUserRepo(UserRepo):
             self._db.flush()
         self._db.refresh(model)
         return self._map_orm_to_domain(model)
+
+    def get_export_data(self, user_id: int) -> UserExportData | None:
+        user = self._db.execute(
+            select(OrmUser).where(OrmUser.id == user_id)
+        ).scalar_one_or_none()
+        if user is None:
+            return None
+
+        foods_stmt = (
+            select(OrmFood).where(OrmFood.user_id == user_id).order_by(OrmFood.id)
+        )
+        meals_stmt = (
+            select(OrmMeal).where(OrmMeal.user_id == user_id).order_by(OrmMeal.id)
+        )
+        weights_stmt = (
+            select(OrmWeight).where(OrmWeight.user_id == user_id).order_by(OrmWeight.id)
+        )
+        foods = self._db.execute(foods_stmt).scalars().all()
+        meals = self._db.execute(meals_stmt).scalars().all()
+        weights = self._db.execute(weights_stmt).scalars().all()
+
+        return UserExportData(
+            user=ExportUser(
+                id=user.id,
+                name=user.name,
+                kcal_objective=user.kcal_objective,
+                protein_objective=user.protein_objective,
+                carbs_objective=user.carbs_objective,
+                fat_objective=user.fat_objective,
+                created_at=user.created_at,
+                updated_at=user.updated_at,
+            ),
+            foods=[
+                ExportFood(
+                    id=food.id,
+                    name=food.name,
+                    kcal=food.kcal,
+                    protein=food.protein,
+                    carbs=food.carbs,
+                    fat=food.fat,
+                    deleted_at=food.deleted_at,
+                    created_at=food.created_at,
+                    updated_at=food.updated_at,
+                )
+                for food in foods
+            ],
+            meals=[
+                ExportMeal(
+                    id=meal.id,
+                    food_id=meal.food_id,
+                    quantity=meal.quantity,
+                    meal_date=meal.meal_date,
+                    meal_type=MealType(meal.meal_type),
+                    consumed=meal.consumed,
+                    created_at=meal.created_at,
+                    updated_at=meal.updated_at,
+                )
+                for meal in meals
+            ],
+            weights=[
+                ExportWeight(
+                    id=weight.id,
+                    date=weight.date,
+                    weight=weight.weight,
+                    created_at=weight.created_at,
+                    updated_at=weight.updated_at,
+                )
+                for weight in weights
+            ],
+        )
 
     def delete(self, user_id: int) -> bool:
         # Let database cascades erase owned records, including archived foods,

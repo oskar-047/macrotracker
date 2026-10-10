@@ -81,6 +81,33 @@ describe("http", () => {
     expect(json).not.toHaveBeenCalled();
   });
 
+  it("returns a Blob without parsing successful download responses as JSON", async () => {
+    const data = new Blob(['{"schema_version":1}'], { type: "application/json" });
+    const blob = vi.fn().mockResolvedValue(data);
+    const json = vi.fn();
+    fetchMock.mockResolvedValue({ ok: true, status: 200, blob, json } as unknown as Response);
+
+    await expect(http<Blob>("/api/v1/users/me/export", { responseType: "blob" })).resolves.toBe(
+      data,
+    );
+    expect(blob).toHaveBeenCalledOnce();
+    expect(json).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledWith("/api/v1/users/me/export", {
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: undefined,
+    });
+  });
+
+  it("parses download errors as JSON and throws the existing HttpError", async () => {
+    const body = { detail: "Export failed" };
+    mockResponse(500, body);
+
+    await expect(
+      http<Blob>("/api/v1/users/me/export", { responseType: "blob" }),
+    ).rejects.toMatchObject({ status: 500, body });
+  });
+
   it("throws an HttpError with the status and parsed error body", async () => {
     const body = { detail: "Invalid food" };
     mockResponse(422, body);

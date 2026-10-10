@@ -1,6 +1,6 @@
-# Account Deletion
+# Account Data Management
 
-The Delete account button in Settings opens `/settings/delete-account`, which explains the permanent deletion and offers an export button placeholder with no action. On this page, the red Delete account button opens the deletion confirmation dialog. Only confirming that dialog sends `DELETE /api/v1/users/me`; the authenticated session determines which account is deleted. The endpoint does not accept a user ID supplied by the client.
+The Delete account button in Settings opens `/settings/delete-account`, which explains the permanent deletion and links to `/settings/export-data` to download account data before deletion. The export page downloads a JSON file from `GET /api/v1/users/me/export` containing `schema_version`, a UTC `exported_at` timestamp, the profile and nutrition goals in `user`, and all `foods` (including archived records), `meals`, and `weights`. On the deletion page, the red Delete account button opens the deletion confirmation dialog. Only confirming that dialog sends `DELETE /api/v1/users/me`; the authenticated session determines which account is deleted. The endpoint does not accept a user ID supplied by the client.
 
 The user repository executes a database-level delete of the user. Existing `ON DELETE CASCADE` foreign keys permanently delete all records owned by that user in the same transaction:
 

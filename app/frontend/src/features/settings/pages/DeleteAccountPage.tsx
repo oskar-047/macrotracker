@@ -45,6 +45,7 @@ export function DeleteAccountPage() {
           <p className="text-text-muted mt-3 text-sm">{t("delete_account.export_description")}</p>
           <button
             className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-raised active:bg-surface-raised focus-visible:outline-accent mt-4 cursor-pointer border px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            onClick={() => navigate("/settings/export-data")}
             type="button"
           >
             {t("delete_account.export")}

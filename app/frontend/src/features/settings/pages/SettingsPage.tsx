@@ -155,6 +155,27 @@ export function SettingsPage() {
         </div>
 
         <section
+          aria-labelledby="settings-export-data-title"
+          className="mt-layout-section rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border"
+        >
+          <h2
+            className="text-text-primary text-xl font-bold tracking-tight"
+            id="settings-export-data-title"
+          >
+            {t("export_data.title")}
+          </h2>
+          <p className="text-text-muted mt-4 text-sm">{t("export_data.description")}</p>
+          <button
+            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary hover:bg-surface-raised active:bg-surface-raised focus-visible:outline-accent mt-4 cursor-pointer border px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!currentUser}
+            onClick={() => navigate("/settings/export-data")}
+            type="button"
+          >
+            {t("export_data.title")}
+          </button>
+        </section>
+
+        <section
           aria-labelledby="settings-delete-account-title"
           className="mt-layout-section rounded-dashboard-panel border-status-danger bg-surface-soft p-layout-card-compact border"
         >

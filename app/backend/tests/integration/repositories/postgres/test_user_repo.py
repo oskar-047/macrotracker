@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 
@@ -82,6 +83,127 @@ class TestGetUserById:
         result = user_repo.get_by_id(999_999)
 
         assert result is None
+
+
+# === EXPORT ===
+
+
+class TestGetUserExportData:
+    def test_exports_all_owned_records_including_archived_foods(
+        self,
+        db_session: Session,
+        user_repo: PostgresUserRepo,
+        persisted_user: OrmUser,
+        persisted_other_user: OrmUser,
+    ) -> None:
+        now = datetime(2026, 10, 10, 12, tzinfo=timezone.utc)
+        for owner_id, count in ((persisted_user.id, 21), (persisted_other_user.id, 1)):
+            for index in range(count):
+                food = OrmFood(
+                    user_id=owner_id,
+                    name=f"Arroz {index}",
+                    kcal=Decimal("130.25"),
+                    protein=Decimal("2.70"),
+                    carbs=Decimal("28.00"),
+                    fat=Decimal("0.30"),
+                    deleted_at=now if index % 2 else None,
+                    created_at=now - timedelta(days=1),
+                    updated_at=now,
+                )
+                db_session.add(food)
+                db_session.flush()
+                db_session.add_all(
+                    [
+                        OrmMeal(
+                            user_id=owner_id,
+                            food_id=food.id,
+                            quantity=100 + index,
+                            meal_date=date(2026, 10, 10) - timedelta(days=index),
+                            meal_type="lunch",
+                            consumed=bool(index % 2),
+                            created_at=now - timedelta(days=1),
+                            updated_at=now,
+                        ),
+                        OrmWeight(
+                            user_id=owner_id,
+                            date=date(2026, 10, 10) - timedelta(days=index),
+                            weight=Decimal("80.123"),
+                            created_at=now - timedelta(days=1),
+                            updated_at=now,
+                        ),
+                    ]
+                )
+        db_session.add_all(
+            [
+                OrmOAuthAccount(
+                    user_id=persisted_user.id,
+                    provider="google",
+                    subject="export-test-subject",
+                    email="export@example.com",
+                ),
+                OrmSession(
+                    user_id=persisted_user.id,
+                    token_hash="export-test-token",
+                    expires_at=now + timedelta(days=1),
+                ),
+            ]
+        )
+        db_session.flush()
+        db_session.expire_all()
+        tables = (
+            ("foods", OrmFood.__table__),
+            ("meals", OrmMeal.__table__),
+            ("weights", OrmWeight.__table__),
+        )
+        expected_records = {}
+        for name, table in tables:
+            rows = db_session.execute(
+                select(table)
+                .where(table.c.user_id == persisted_user.id)
+                .order_by(table.c.id)
+            ).mappings()
+            expected_records[name] = [
+                {key: value for key, value in row.items() if key != "user_id"}
+                for row in rows
+            ]
+
+        result = user_repo.get_export_data(persisted_user.id)
+
+        assert result is not None
+        exported = asdict(result)
+        expected_user = dict(
+            db_session.execute(
+                select(OrmUser.__table__).where(OrmUser.id == persisted_user.id)
+            )
+            .mappings()
+            .one()
+        )
+        assert exported == {"user": expected_user, **expected_records}
+        assert len(result.foods) == len(result.meals) == len(result.weights) == 21
+        assert any(food.deleted_at is not None for food in result.foods)
+        assert {meal.food_id for meal in result.meals} == {
+            food.id for food in result.foods
+        }
+        assert db_session.get(OrmUser, persisted_other_user.id) is not None
+
+    def test_exports_profile_with_empty_collections(
+        self,
+        user_repo: PostgresUserRepo,
+        persisted_user: OrmUser,
+    ) -> None:
+        result = user_repo.get_export_data(persisted_user.id)
+
+        assert result is not None
+        assert result.user.id == persisted_user.id
+        assert result.foods == []
+        assert result.meals == []
+        assert result.weights == []
+
+    def test_returns_none_when_user_does_not_exist(
+        self,
+        user_repo: PostgresUserRepo,
+    ) -> None:
+        assert user_repo.get_export_data(999_999) is None
 
 
 # === UPDATE ===

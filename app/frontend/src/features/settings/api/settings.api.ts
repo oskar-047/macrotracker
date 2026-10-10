@@ -20,6 +20,10 @@ export function deleteCurrentUser(): Promise<void> {
   return http<void>(settingsKeys.currentUser, { method: "DELETE" });
 }
 
+export function exportCurrentUser(): Promise<Blob> {
+  return http<Blob>(settingsKeys.dataExport, { responseType: "blob" });
+}
+
 export function getOAuthAccounts(): Promise<OAuthAccountListApiResponse> {
   return http<OAuthAccountListApiResponse>(settingsKeys.oauthAccounts);
 }
