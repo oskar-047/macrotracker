@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
@@ -199,6 +199,14 @@ export function SettingsPage() {
           </button>
         </section>
       </section>
+      <footer className="mt-layout-section text-center text-sm">
+        <Link
+          className="text-text-muted focus-visible:outline-accent underline underline-offset-4 hover:text-text-primary active:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+          to="/privacy-policy"
+        >
+          {t("legal.privacy_policy", { ns: "common" })}
+        </Link>
+      </footer>
     </main>
   );
 }

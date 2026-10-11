@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 import privacyPolicyEn from "@legal/privacy-policy-v1.0.0.en.md?raw";
 import privacyPolicyEs from "@legal/privacy-policy-v1.0.0.es.md?raw";
+import { LanguageSelect } from "@/shared/i18n/components/LanguageSelect";
 
 export function PrivacyPolicyPage() {
   const { t, i18n } = useTranslation("common");
@@ -21,21 +22,27 @@ export function PrivacyPolicyPage() {
         className="wrap-break mx-auto max-w-3xl leading-relaxed"
         lang={language === "es" ? "es" : "en"}
       >
-        <Link
-          aria-label={t("navigation.back_home")}
-          className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft mb-6 grid cursor-pointer place-items-center border transition hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.04]"
-          to="/home"
-        >
-          <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-            <path
-              d="m15 18-6-6 6-6"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-            />
-          </svg>
-        </Link>
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <Link
+            aria-label={t("navigation.back_home")}
+            className="border-border-subtle focus-visible:outline-accent size-control-icon rounded-dashboard-control bg-surface-card text-text-primary hover:bg-surface-soft active:bg-surface-soft grid cursor-pointer place-items-center border transition hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[1.04]"
+            to="/home"
+          >
+            <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+              <path
+                d="m15 18-6-6 6-6"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+              />
+            </svg>
+          </Link>
+          <LanguageSelect
+            labelClassName="sr-only"
+            selectClassName="border-border-subtle w-auto! h-control-date rounded-dashboard-control bg-surface-card px-3 text-xs text-text-primary focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+          />
+        </div>
         <Markdown
           components={{
             h1: ({ children }) => (
