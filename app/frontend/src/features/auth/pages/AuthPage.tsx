@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import { startGoogleOAuthLogin } from "../api/auth.api";
 
@@ -64,6 +65,14 @@ export function AuthPage() {
             <span className="hidden">{t("auth.google_continue")}</span>
           </div>
         </button>
+        <p className="mt-6 text-sm">
+          <Link
+            className="text-text-muted focus-visible:outline-accent underline underline-offset-4 hover:text-text-primary active:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+            to="/privacy-policy"
+          >
+            {t("legal.privacy_policy")}
+          </Link>
+        </p>
       </section>
     </main>
   );
