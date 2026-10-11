@@ -51,23 +51,29 @@ export function MealEditForm({
       className="border-border-subtle mt-4 grid gap-3 border-t pt-4"
       onSubmit={handleSubmit}
     >
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2 max-md:grid-cols-[5rem_minmax(0,1fr)_auto]">
         <label className="text-text-primary text-meal-field grid min-w-0 gap-2 font-bold">
           {t("edit.quantity_label")}
           <div className="rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex h-8.75 items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
             <input
-              className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none disabled:opacity-50"
+              className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none disabled:opacity-50 max-md:w-0 max-md:px-2 max-md:[appearance:textfield] max-md:[&::-webkit-inner-spin-button]:appearance-none max-md:[&::-webkit-outer-spin-button]:appearance-none"
               disabled={isPatching}
               inputMode="numeric"
               max="10000"
               min="1"
-              onChange={(event) => setAmount(event.target.value)}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (window.matchMedia("(width < 48rem)").matches && value.length > 4) {
+                  return;
+                }
+                setAmount(value);
+              }}
               required
               step="1"
               type="number"
               value={amount}
             />
-            <span className="text-text-muted pr-3 font-bold" translate="no">
+            <span className="text-text-muted pr-3 font-bold max-md:pr-2" translate="no">
               g
             </span>
           </div>

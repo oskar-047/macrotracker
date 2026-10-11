@@ -42,7 +42,7 @@ export function DailyMealsSummary({ meals, isLoading, dateNavigator }: DailyMeal
           {dateNavigator}
         </div>
       ) : null}
-      <div className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border">
+      <div className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border max-[340px]:px-4">
         {isLoading ? (
           <p className="text-text-muted text-sm">{t("meals.loading")}</p>
         ) : mealSections.length === 0 ? (
@@ -126,7 +126,7 @@ function MealCard({ meal, isDeleting, onDelete }: MealCardProps) {
   return (
     <article
       aria-busy={mealMutation.isPatching}
-      className={`rounded-dashboard-control p-layout-card-dense cursor-pointer border transition hover:scale-[1.01] motion-reduce:transition-none ${
+      className={`rounded-dashboard-control p-layout-card-dense cursor-pointer border transition hover:scale-[1.01] motion-reduce:transition-none max-[340px]:px-2.5 ${
         meal.consumed
           ? "border-status-success bg-surface-meal-consumed"
           : "border-border-raised bg-surface-raised"
