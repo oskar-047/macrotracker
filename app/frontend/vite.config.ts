@@ -10,10 +10,7 @@ export default defineConfig({
   envPrefix: ["VITE_"],
   server: {
     fs: {
-      allow: [
-        searchForWorkspaceRoot(process.cwd()),
-        path.resolve(__dirname, "../../legal"),
-      ],
+      allow: [searchForWorkspaceRoot(process.cwd()), path.resolve(__dirname, "../../legal")],
     },
     proxy: {
       "/api": {
@@ -21,6 +18,10 @@ export default defineConfig({
         changeOrigin: true,
       },
       "/auth/google/": {
+        target: "http://backend:8000",
+        changeOrigin: false,
+      },
+      "/auth/consent": {
         target: "http://backend:8000",
         changeOrigin: false,
       },

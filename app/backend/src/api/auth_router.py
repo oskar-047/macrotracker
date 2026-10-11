@@ -7,8 +7,13 @@ from fastapi import APIRouter, Depends, Request, status
 from fastapi.responses import RedirectResponse
 from src.api.deps.app_deps import get_oauth, get_settings
 from src.api.deps.auth_deps import get_auth_service
+from src.core.auth_cookies import set_session_cookie
 from src.core.config import Settings
 from src.core.oauth_error import OAuthFlowError
+from src.core.pending_consent import (
+    clear_pending_consent_cookie,
+    set_pending_consent_cookie,
+)
 from src.services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth")
@@ -55,23 +60,20 @@ async def google_callback(
     if userinfo.get("email_verified") is not True:
         raise OAuthFlowError("email_not_verified")
 
-    session_token = auth_service.authenticate_with_oauth(
+    user_id, session_token = auth_service.authenticate_with_oauth(
         provider="google", sub=userinfo["sub"], email=userinfo["email"]
     )
 
     redirect_response = RedirectResponse(
-        url="/home",
+        url="/home" if session_token else "/consent",
         status_code=status.HTTP_303_SEE_OTHER,
     )
 
-    redirect_response.set_cookie(
-        key="session",
-        value=session_token,
-        max_age=int(settings.session_duration.total_seconds()),
-        httponly=True,
-        secure=not settings.oauth_dev,
-        samesite="strict",
-        path="/",
-    )
+    if session_token:
+        set_session_cookie(redirect_response, session_token, settings)
+        clear_pending_consent_cookie(redirect_response)
+    else:
+        set_pending_consent_cookie(redirect_response, user_id, settings)
+        redirect_response.delete_cookie("session")
 
     return redirect_response

@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from src.api.api_router import router as api_router
 from src.api.auth_router import router as oauth_router
+from src.api.consent_router import router as consent_router
 from src.db.session import get_session_local
 from src.observability import setup_observability
 
@@ -25,6 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(api_router)
     app.include_router(oauth_router)
+    app.include_router(consent_router)
     app.include_router(healthz_router)
     setup_observability(app, app_settings)
     setup_middlewares(app, app_settings)

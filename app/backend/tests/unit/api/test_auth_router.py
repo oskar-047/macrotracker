@@ -103,7 +103,7 @@ class TestGoogleCallback:
         settings = test_settings.model_copy(update={"oauth_dev": oauth_dev})
         app.dependency_overrides[get_settings] = lambda: settings
         configure_token(google_client)
-        auth_service.authenticate_with_oauth.return_value = "session-token"
+        auth_service.authenticate_with_oauth.return_value = (1, "session-token")
 
         response = client.get("/auth/google/callback", follow_redirects=False)
 

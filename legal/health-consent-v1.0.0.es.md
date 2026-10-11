@@ -1,0 +1,1 @@
+Consiento expresamente que MacroTrack trate mis datos de alimentación, peso y objetivos nutricionales, que pueden incluir datos relativos a la salud, para guardar y mostrar mis registros y ofrecerme las funciones de seguimiento nutricional y de peso.

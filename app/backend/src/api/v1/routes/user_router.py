@@ -7,6 +7,7 @@ from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.user_export_schema import UserExportResponse
 from src.api.v1.schemas.user_schema import UserResponse, UserUpdateRequest
 from src.core.handlers.problem_detail import ProblemDetail
+from src.core.pending_consent import clear_pending_consent_cookie
 from src.domain.models.user_model import User, UserUpdateIn
 from src.services.user_service import UserService
 
@@ -88,6 +89,7 @@ def delete_current_user(
     response.delete_cookie(key="session")
     request.session.clear()
     response.delete_cookie(key="oauth_session")
+    clear_pending_consent_cookie(response)
 
 
 def map_update_request_to_domain(data: UserUpdateRequest) -> UserUpdateIn:

@@ -18,7 +18,7 @@ export function PrivacyPolicyPage() {
   return (
     <main className="bg-surface-page text-text-primary px-layout-page-inline py-layout-page-block min-h-screen">
       <article
-        className="mx-auto max-w-3xl leading-relaxed wrap-break"
+        className="wrap-break mx-auto max-w-3xl leading-relaxed"
         lang={language === "es" ? "es" : "en"}
       >
         <Link
@@ -41,19 +41,13 @@ export function PrivacyPolicyPage() {
             h1: ({ children }) => (
               <h1 className="mb-6 text-3xl font-bold tracking-tight">{children}</h1>
             ),
-            h2: ({ children }) => (
-              <h2 className="mt-8 mb-4 text-xl font-bold">{children}</h2>
-            ),
-            h3: ({ children }) => (
-              <h3 className="mt-6 mb-3 text-lg font-semibold">{children}</h3>
-            ),
+            h2: ({ children }) => <h2 className="mt-8 mb-4 text-xl font-bold">{children}</h2>,
+            h3: ({ children }) => <h3 className="mt-6 mb-3 text-lg font-semibold">{children}</h3>,
             p: ({ children }) => <p className="mb-4">{children}</p>,
-            ul: ({ children }) => (
-              <ul className="mb-4 list-disc space-y-2 pl-6">{children}</ul>
-            ),
+            ul: ({ children }) => <ul className="mb-4 list-disc space-y-2 pl-6">{children}</ul>,
             a: ({ children, href }) => (
               <a
-                className="text-accent underline underline-offset-4 hover:no-underline active:no-underline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 active:no-underline"
                 href={href}
               >
                 {children}

@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
 
@@ -39,8 +39,17 @@ class ExportWeight(Weight):
 
 
 @dataclass(frozen=True, slots=True)
+class ExportConsent:
+    purpose: str
+    text_version: str
+    accepted_at: datetime
+    withdrawn_at: datetime | None
+
+
+@dataclass(frozen=True, slots=True)
 class UserExportData:
     user: ExportUser
     foods: list[ExportFood]
     meals: list[ExportMeal]
     weights: list[ExportWeight]
+    consents: list[ExportConsent] = field(default_factory=list)

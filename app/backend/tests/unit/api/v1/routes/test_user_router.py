@@ -201,7 +201,9 @@ class TestExportCurrentUser:
             "foods",
             "meals",
             "weights",
+            "consents",
         }
+        assert payload["consents"] == []
         assert payload["schema_version"] == 1
         exported_at = datetime.fromisoformat(payload["exported_at"])
         assert exported_at.utcoffset() == timezone.utc.utcoffset(exported_at)

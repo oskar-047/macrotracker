@@ -14,9 +14,7 @@ from src.db.models.oauth_account_orm import OAuthAccount as OrmOAuthAccount
 from src.db.models.session_orm import Session as OrmSession
 from src.db.models.user_orm import User as OrmUser
 from src.domain.models.oauth_account_model import OAuthAccountCreateIn
-from src.domain.models.session_model import SessionCreateIn
 from src.repositories.postgres.oauth_account_repo import PostgresOAuthAccountRepo
-from src.repositories.postgres.session_repo import PostgresSessionRepo
 
 pytestmark = pytest.mark.integration
 
@@ -66,7 +64,7 @@ def attempted_user_ids(integration_engine: Engine) -> Iterator[list[int]]:
 
 
 class TestGoogleCallbackSuccess:
-    def test_callback_cookie_authenticates_the_created_user(
+    def test_callback_creates_user_without_authenticated_session(
         self,
         callback_client: TestClient,
         google_client: Mock,
@@ -92,23 +90,18 @@ class TestGoogleCallbackSuccess:
             attempted_user_ids.append(persisted_user_id)
 
         assert callback_response.status_code == 303
-        assert callback_response.headers["location"] == "/home"
-        assert "session" in callback_response.cookies
-        assert "session" in callback_client.cookies
+        assert callback_response.headers["location"] == "/consent"
+        assert "pending_consent" in callback_response.cookies
+        assert not callback_client.cookies.get("session")
         assert persisted_user_id is not None
         google_client.authorize_access_token.assert_awaited_once()
 
-        authenticated_response = callback_client.get("/api/v1/users/me")
+        pending_response = callback_client.get("/api/v1/users/me")
 
-        assert authenticated_response.status_code == 200
-        assert authenticated_response.json()["id"] == persisted_user_id
+        assert pending_response.status_code == 401
 
 
 class TestGoogleCallbackRollback:
-    @pytest.mark.parametrize(
-        ("failure_stage", "expected_account_count"),
-        [("oauth_account", 0), ("session", 1)],
-    )
     def test_rolls_back_new_user_signup_when_creation_fails(
         self,
         callback_client: TestClient,
@@ -116,8 +109,6 @@ class TestGoogleCallbackRollback:
         integration_engine: Engine,
         monkeypatch: pytest.MonkeyPatch,
         attempted_user_ids: list[int],
-        failure_stage: str,
-        expected_account_count: int,
     ) -> None:
         rows_before_failure: list[tuple[int, int]] = []
 
@@ -141,19 +132,7 @@ class TestGoogleCallbackRollback:
         ) -> None:
             record_rows_and_fail(repo._db, user_id)
 
-        def fail_session_creation(
-            repo: PostgresSessionRepo,
-            user_id: int,
-            data: SessionCreateIn,
-        ) -> None:
-            record_rows_and_fail(repo._db, user_id)
-
-        if failure_stage == "oauth_account":
-            monkeypatch.setattr(
-                PostgresOAuthAccountRepo, "create", fail_account_creation
-            )
-        else:
-            monkeypatch.setattr(PostgresSessionRepo, "create", fail_session_creation)
+        monkeypatch.setattr(PostgresOAuthAccountRepo, "create", fail_account_creation)
 
         response = callback_client.get("/auth/google/callback", follow_redirects=False)
 
@@ -162,7 +141,7 @@ class TestGoogleCallbackRollback:
         assert "session" not in response.cookies
         google_client.authorize_access_token.assert_awaited_once()
         assert len(attempted_user_ids) == 1
-        assert rows_before_failure == [(1, expected_account_count)]
+        assert rows_before_failure == [(1, 0)]
         user_id = attempted_user_ids[0]
 
         # Use a separate connection, outside any test-owned transaction.

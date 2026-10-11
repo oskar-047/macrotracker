@@ -7,6 +7,7 @@ import { useLogout } from "@/features/auth/hooks/useLogout";
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 
 import { AccountSettingsForm } from "../components/AccountSettingsForm";
+import { HealthConsentSettings } from "../components/HealthConsentSettings";
 import { useDeleteOAuthAccount } from "../hooks/useDeleteOAuthAccount";
 import { useOAuthAccounts } from "../hooks/useOAuthAccounts";
 import { usePatchCurrentUser } from "../hooks/usePatchCurrentUser";
@@ -174,6 +175,8 @@ export function SettingsPage() {
             {t("export_data.title")}
           </button>
         </section>
+
+        <HealthConsentSettings />
 
         <section
           aria-labelledby="settings-delete-account-title"

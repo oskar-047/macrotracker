@@ -57,7 +57,7 @@ export function HomePage() {
       <ApiErrorMessage error={summaryQuery.error ?? sessionQuery.error ?? dayMealsQuery.error} />
       <footer className="border-border-subtle border-t pt-6 text-center text-sm">
         <Link
-          className="text-text-muted focus-visible:outline-accent underline underline-offset-4 hover:text-text-primary active:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="text-text-muted focus-visible:outline-accent hover:text-text-primary active:text-text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
           to="/privacy-policy"
         >
           {t("legal.privacy_policy", { ns: "common" })}

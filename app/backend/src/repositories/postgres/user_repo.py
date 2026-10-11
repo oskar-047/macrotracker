@@ -1,11 +1,13 @@
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
+from src.db.models.consent_orm import Consent as OrmConsent
 from src.db.models.food_orm import Food as OrmFood
 from src.db.models.meal_orm import Meal as OrmMeal
 from src.db.models.user_orm import User as OrmUser
 from src.db.models.weight_orm import Weight as OrmWeight
 from src.domain.models.meal_model import MealType
 from src.domain.models.user_export_model import (
+    ExportConsent,
     ExportFood,
     ExportMeal,
     ExportUser,
@@ -64,11 +66,26 @@ class PostgresUserRepo(UserRepo):
         weights_stmt = (
             select(OrmWeight).where(OrmWeight.user_id == user_id).order_by(OrmWeight.id)
         )
+        consents_stmt = (
+            select(OrmConsent)
+            .where(OrmConsent.user_id == user_id)
+            .order_by(OrmConsent.id)
+        )
         foods = self._db.execute(foods_stmt).scalars().all()
         meals = self._db.execute(meals_stmt).scalars().all()
         weights = self._db.execute(weights_stmt).scalars().all()
+        consents = self._db.execute(consents_stmt).scalars().all()
 
         return UserExportData(
+            consents=[
+                ExportConsent(
+                    purpose=consent.purpose,
+                    text_version=consent.text_version,
+                    accepted_at=consent.accepted_at,
+                    withdrawn_at=consent.withdrawn_at,
+                )
+                for consent in consents
+            ],
             user=ExportUser(
                 id=user.id,
                 name=user.name,

@@ -2,12 +2,14 @@ import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 type DeleteConfirmationDialogProps = {
+  confirmLabel?: string;
   message: string;
   onCancel: () => void;
   onConfirm: () => void;
 };
 
 export function DeleteConfirmationDialog({
+  confirmLabel,
   message,
   onCancel,
   onConfirm,
@@ -58,7 +60,7 @@ export function DeleteConfirmationDialog({
           onClick={onConfirm}
           type="button"
         >
-          {t("actions.delete")}
+          {confirmLabel ?? t("actions.delete")}
         </button>
       </div>
     </dialog>

@@ -4,6 +4,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { AuthPage } from "@/features/auth/pages/AuthPage";
+import { ConsentPage } from "@/features/auth/pages/ConsentPage";
 import { AuthErrorPage } from "@/features/auth/pages/AuthErrorPage";
 import { SessionExpiredPage } from "@/features/auth/pages/SessionExpiredPage";
 import { HomePage } from "@/features/days/pages/HomePage";
@@ -20,6 +21,7 @@ export function AppRouter() {
       <Route element={<PrivacyPolicyPage />} path="/privacy-policy" />
       <Route element={<AuthPage />} path="/login" />
       <Route element={<AuthPage />} path="/register" />
+      <Route element={<ConsentPage />} path="/consent" />
       <Route element={<AuthErrorPage />} path="/auth/error" />
       <Route element={<SessionExpiredPage />} path="/session-expired" />
       <Route element={<ProtectedRoute />}>

@@ -35,6 +35,13 @@ class ExportWeightResponse(WeightResponse):
     updated_at: datetime
 
 
+class ExportConsentResponse(BaseModel):
+    purpose: str
+    text_version: str
+    accepted_at: datetime
+    withdrawn_at: datetime | None
+
+
 class UserExportResponse(BaseModel):
     schema_version: Literal[1] = 1
     exported_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -42,3 +49,4 @@ class UserExportResponse(BaseModel):
     foods: list[ExportFoodResponse]
     meals: list[ExportMealResponse]
     weights: list[ExportWeightResponse]
+    consents: list[ExportConsentResponse] = Field(default_factory=list)

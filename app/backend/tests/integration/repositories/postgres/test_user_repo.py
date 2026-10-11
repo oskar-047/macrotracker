@@ -178,7 +178,7 @@ class TestGetUserExportData:
             .mappings()
             .one()
         )
-        assert exported == {"user": expected_user, **expected_records}
+        assert exported == {"user": expected_user, **expected_records, "consents": []}
         assert len(result.foods) == len(result.meals) == len(result.weights) == 21
         assert any(food.deleted_at is not None for food in result.foods)
         assert {meal.food_id for meal in result.meals} == {

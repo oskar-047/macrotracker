@@ -1,0 +1,1 @@
+I explicitly consent to MacroTrack processing my food, weight and nutritional goal data, which may include health data, to store and display my records and provide nutrition and weight tracking features.
