@@ -36,5 +36,6 @@ services:
 
     volumes:
       - ./app/frontend:/app
+      - ./legal:/legal:ro
       - /app/node_modules
 

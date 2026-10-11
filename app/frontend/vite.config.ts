@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { searchForWorkspaceRoot } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
@@ -8,6 +9,12 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   envPrefix: ["VITE_"],
   server: {
+    fs: {
+      allow: [
+        searchForWorkspaceRoot(process.cwd()),
+        path.resolve(__dirname, "../../legal"),
+      ],
+    },
     proxy: {
       "/api": {
         target: "http://backend:8000",
@@ -30,6 +37,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@legal": path.resolve(__dirname, "../../legal"),
     },
   },
   test: {

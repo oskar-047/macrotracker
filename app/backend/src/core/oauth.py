@@ -12,7 +12,7 @@ def create_oauth(settings: Settings) -> OAuth:
             "https://accounts.google.com/.well-known/openid-configuration"
         ),
         client_kwargs={
-            "scope": "openid email profile",
+            "scope": "openid email",
         },
     )
     return oauth

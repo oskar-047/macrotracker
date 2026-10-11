@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { AuthPage } from "@/features/auth/pages/AuthPage";
 import { AuthErrorPage } from "@/features/auth/pages/AuthErrorPage";
@@ -16,6 +17,7 @@ import { AppShell } from "@/shared/components/AppShell";
 export function AppRouter() {
   return (
     <Routes>
+      <Route element={<PrivacyPolicyPage />} path="/privacy-policy" />
       <Route element={<AuthPage />} path="/login" />
       <Route element={<AuthPage />} path="/register" />
       <Route element={<AuthErrorPage />} path="/auth/error" />

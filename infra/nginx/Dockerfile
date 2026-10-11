@@ -8,6 +8,7 @@ RUN npm ci
 
 # build npm
 COPY app/frontend/ ./
+COPY legal/ /legal/
 RUN npm run build
 
 
