@@ -133,15 +133,12 @@ function FoodCard({ defaultDate, food, isDeleting, onDelete, onEdit }: FoodCardP
         >
           <span className="sr-only">{t("list.track_food", { name: food.name })}</span>
         </button>
-        <div className="p-layout-card-dense pointer-events-none relative">
-          <div className="relative">
-            <div className="min-w-0">
-              <h3 className="text-text-primary min-h-8.5 pr-20 font-bold wrap-break-word md:min-h-10.5 md:pr-24">
-                {food.name}
-              </h3>
-              <FoodNutrition food={food} language={language} />
-            </div>
-            <div className="pointer-events-auto absolute top-0 right-0 z-10 flex gap-2">
+        <div className="px-layout-card-dense pb-layout-card-dense pointer-events-none relative pt-[calc(var(--spacing-layout-card-dense)-0.5rem)]">
+          <div className="flex items-start gap-2">
+            <h3 className="text-text-primary min-w-0 flex-1 pt-2 font-bold wrap-break-word">
+              {food.name}
+            </h3>
+            <div className="pointer-events-auto relative z-10 flex shrink-0 gap-2">
               <IconButton
                 icon="edit"
                 label={t("actions.edit", { ns: "common" })}
@@ -155,6 +152,7 @@ function FoodCard({ defaultDate, food, isDeleting, onDelete, onEdit }: FoodCardP
               />
             </div>
           </div>
+          <FoodNutrition food={food} language={language} />
         </div>
       </div>
       <div
@@ -175,7 +173,7 @@ function FoodNutrition({ food, language }: { food: FoodApiResponse; language: st
   const { t } = useTranslation("foods");
 
   return (
-    <dl className="text-text-muted mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+    <dl className="text-text-muted mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
       {foodNutritionFields.map(({ field, unit }) => (
         <div className="flex items-baseline gap-1" key={field}>
           <dt>{t(`list.${field}`)}:</dt>

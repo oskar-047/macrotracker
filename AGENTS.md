@@ -22,6 +22,10 @@ Prefer the simplest solution that meets the current requirements and preserves r
 
 - Always avoid hard wrapping when writing or editing documentation. Keep each prose paragraph and list item on a single source line, regardless of length, and let the editor handle visual wrapping. Use line breaks only for document structure or content that requires them, such as code blocks.
 
+## UI Layout
+
+- When changing the UI, preserve a layout that adapts to its content and screen size. Adjust structure, alignment, and spacing to achieve the requested result. Avoid visual offsets, absolute positioning, or rigid dimensions used to place elements by eye. Each element must occupy its appropriate space in the layout, and its containers must size automatically unless the design explicitly requires otherwise.
+
 ## Interaction Styles
 
 - Whenever adding a hover effect to an element, also add an equivalent `:active` effect with the same visual feedback for touch interactions on mobile, unless the user explicitly requests otherwise. In Tailwind, pair `hover:` utilities with matching `active:` utilities, preserving any disabled-state guards.
