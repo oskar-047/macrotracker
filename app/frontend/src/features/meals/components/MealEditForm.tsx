@@ -56,7 +56,7 @@ export function MealEditForm({
           {t("edit.quantity_label")}
           <div className="rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex h-8.75 items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
             <input
-              className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none disabled:opacity-50 max-md:w-0 max-md:px-2 max-md:[appearance:textfield] max-md:[&::-webkit-inner-spin-button]:appearance-none max-md:[&::-webkit-outer-spin-button]:appearance-none"
+              className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none disabled:opacity-50 max-md:w-0 max-md:[appearance:textfield] max-md:px-2 max-md:[&::-webkit-inner-spin-button]:appearance-none max-md:[&::-webkit-outer-spin-button]:appearance-none"
               disabled={isPatching}
               inputMode="numeric"
               max="10000"
