@@ -25,6 +25,12 @@ export function HomePage() {
 
   return (
     <main className="gap-layout-section grid">
+      <HomeDateNavigator
+        onDateChange={selectDate}
+        onNextDay={() => selectDate(addDays(selectedDate, 1))}
+        onPreviousDay={() => selectDate(addDays(selectedDate, -1))}
+        selectedDate={selectedDate}
+      />
       <section className="border-border-subtle rounded-dashboard-card bg-surface-card px-layout-nutrition-card-inline py-layout-card border">
         <h1 className="sr-only">{t("home.summary_title")}</h1>
         <NutritionRingsSummary
@@ -42,18 +48,7 @@ export function HomePage() {
           }
         />
       </section>
-      <DailyMealsSummary
-        dateNavigator={
-          <HomeDateNavigator
-            onDateChange={selectDate}
-            onNextDay={() => selectDate(addDays(selectedDate, 1))}
-            onPreviousDay={() => selectDate(addDays(selectedDate, -1))}
-            selectedDate={selectedDate}
-          />
-        }
-        isLoading={dayMealsQuery.isLoading}
-        meals={dayMealsQuery.meals}
-      />
+      <DailyMealsSummary isLoading={dayMealsQuery.isLoading} meals={dayMealsQuery.meals} />
       <ApiErrorMessage error={summaryQuery.error ?? sessionQuery.error ?? dayMealsQuery.error} />
       <footer className="border-border-subtle border-t pt-6 text-center text-sm">
         <Link

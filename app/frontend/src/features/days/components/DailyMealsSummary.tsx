@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
@@ -18,10 +18,9 @@ import type { DayMealApiResponse, NutritionApiResponse } from "../api/days.types
 type DailyMealsSummaryProps = {
   meals: DayMealApiResponse[];
   isLoading: boolean;
-  dateNavigator?: ReactNode;
 };
 
-export function DailyMealsSummary({ meals, isLoading, dateNavigator }: DailyMealsSummaryProps) {
+export function DailyMealsSummary({ meals, isLoading }: DailyMealsSummaryProps) {
   const { i18n, t } = useTranslation("days");
   const deleteMutation = useDeleteMeal();
   const [mealToDelete, setMealToDelete] = useState<DayMealApiResponse | null>(null);
@@ -37,11 +36,6 @@ export function DailyMealsSummary({ meals, isLoading, dateNavigator }: DailyMeal
       <h2 className="text-text-primary text-xl font-bold tracking-tight" id="daily-meals-title">
         {t("meals.title")}
       </h2>
-      {dateNavigator ? (
-        <div className="border-border-subtle rounded-dashboard-panel bg-surface-card p-layout-card-dense border">
-          {dateNavigator}
-        </div>
-      ) : null}
       <div className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border max-[340px]:px-4">
         {isLoading ? (
           <p className="text-text-muted text-sm">{t("meals.loading")}</p>

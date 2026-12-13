@@ -2,6 +2,8 @@
   "date_navigation.previous_day": "Previous day",
   "date_navigation.next_day": "Next day",
   "date_navigation.selected_date": "Selected date",
+  "date_navigation.today": "Today",
+  "date_navigation.yesterday": "Yesterday",
   "home.summary_title": "Daily overview",
   "calories.progress_label": "{{consumed}} of {{objective}}",
   "nutrition.remaining_label": "remaining",
