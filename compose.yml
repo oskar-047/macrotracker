@@ -2,8 +2,10 @@
 services:
   db:
     image: postgres:16
-    env_file:
-      - .env
+    environment:
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DB
 
     volumes:
       - "pgdata:/var/lib/postgresql/data"
@@ -18,8 +20,20 @@ services:
   backend:
     build: ./app/backend
 
-    env_file:
-      - .env
+    environment:
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DB
+      - POSTGRES_HOST
+      - APP_ENV
+      - APP_VERSION
+      - SERVICE_NAME
+      - ENABLE_REQUEST_LOGGING
+      - GOOGLE_CLIENT_ID
+      - GOOGLE_CLIENT_SECRET
+      - OAUTH_SESSION_SECRET
+      - OAUTH_DEV
+      - SESSION_DURATION
 
     logging:
       driver: "json-file"
@@ -47,8 +61,11 @@ services:
   migrate:
     build: ./app/backend
 
-    env_file:
-      - .env
+    environment:
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DB
+      - POSTGRES_HOST
 
     user: "${UID:-1000}:${GID:-1000}"
     restart: "no"

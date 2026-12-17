@@ -3,12 +3,18 @@ from datetime import timedelta
 from pydantic_settings import BaseSettings
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
     postgres_user: str
     postgres_password: str
     postgres_db: str
     postgres_host: str
 
+
+class SessionSettings(DatabaseSettings):
+    session_duration: timedelta = timedelta(hours=12)
+
+
+class Settings(SessionSettings):
     app_env: str
     app_version: str
     service_name: str = "backend-api"
@@ -20,5 +26,3 @@ class Settings(BaseSettings):
     oauth_session_secret: str
 
     oauth_dev: bool = False
-
-    session_duration: timedelta = timedelta(hours=12)

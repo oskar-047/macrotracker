@@ -5,7 +5,7 @@ from time import monotonic
 from types import FrameType
 
 from sqlalchemy.orm import sessionmaker
-from src.core.config import Settings
+from src.core.config import SessionSettings
 from src.db.engine import get_engine
 from src.observability.logging import logger, setup_logging
 from src.repositories.postgres.session_repo import PostgresSessionRepo
@@ -18,7 +18,7 @@ RETRY_INTERVAL_SECONDS = 5 * 60
 
 def main() -> None:
     setup_logging()
-    settings = Settings()  # pyright: ignore[reportCallIssue]
+    settings = SessionSettings()  # pyright: ignore[reportCallIssue]
     engine = get_engine(settings)
     session_local = sessionmaker(bind=engine, autoflush=False)
     stop = Event()

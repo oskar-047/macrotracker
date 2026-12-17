@@ -30,8 +30,12 @@ services:
     image: kcal-tracker-backend:latest
     pull_policy: never
     command: ["python", "-m", "src.jobs.cleanup_sessions"]
-    env_file:
-      - .env
+    environment:
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DB
+      - POSTGRES_HOST
+      - SESSION_DURATION
     restart: unless-stopped
     logging:
       driver: "json-file"
