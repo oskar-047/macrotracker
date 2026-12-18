@@ -63,7 +63,7 @@ export function MealEditForm({
               min="1"
               onChange={(event) => {
                 const value = event.target.value;
-                if (window.matchMedia("(width < 48rem)").matches && value.length > 4) {
+                if (value.length > 5) {
                   return;
                 }
                 setAmount(value);
