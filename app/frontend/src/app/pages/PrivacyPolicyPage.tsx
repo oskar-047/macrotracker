@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Markdown from "react-markdown";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -11,10 +10,6 @@ export function PrivacyPolicyPage() {
   const { t, i18n } = useTranslation("common");
   const language = (i18n.resolvedLanguage ?? i18n.language).split("-")[0];
   const policy = language === "es" ? privacyPolicyEs : privacyPolicyEn;
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, []);
 
   return (
     <main className="bg-surface-page text-text-primary px-layout-page-inline py-layout-page-block min-h-screen">
