@@ -22,4 +22,4 @@ This builds the shared backend image and starts the production services, includi
 make logs-session-cleanup
 ```
 
-Successful runs log the number of deleted sessions and elapsed time. Container logs rotate at 10 MB with three files retained.
+Successful runs log the number of deleted sessions and elapsed time. Container logs rotate at 10 MB with five files retained.
