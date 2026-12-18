@@ -40,11 +40,7 @@ class FoodCreateIn:
 
 @dataclass(frozen=True, slots=True)
 class FoodUpdateIn:
-    name: str | None = None
-    kcal: Decimal | None = None
-    protein: Decimal | None = None
-    carbs: Decimal | None = None
-    fat: Decimal | None = None
+    name: str
 
 
 @dataclass(frozen=True, slots=True)

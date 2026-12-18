@@ -88,7 +88,12 @@ def get_food(
 @router.patch(
     "/{food_id}",
     response_model=FoodResponse,
-    response_description="Food updated",
+    summary="Rename a food",
+    description=(
+        "Only `name` can be updated. Nutritional values are read-only to preserve "
+        "nutrition totals for previously recorded meals."
+    ),
+    response_description="Food renamed",
     responses=FOOD_ERROR_RESPONSES,
 )
 def update_food(

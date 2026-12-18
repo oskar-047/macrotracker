@@ -29,7 +29,10 @@ export function FoodsPage() {
     setFeedback(null);
 
     if (editingFood) {
-      await patchMutation.patchFood({ foodId: editingFood.id, data });
+      await patchMutation.patchFood({
+        foodId: editingFood.id,
+        data: { name: data.name },
+      });
       setFeedback({ type: "updated" });
       return;
     }

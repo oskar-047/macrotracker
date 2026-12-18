@@ -31,11 +31,7 @@ class FoodCreateRequest(BaseModel):
 class FoodUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: Annotated[str, Field(min_length=1)] | None = None
-    kcal: Annotated[Decimal, Field(ge=0, le=900)] | None = None
-    protein: Annotated[Decimal, Field(ge=0, le=100)] | None = None
-    carbs: Annotated[Decimal, Field(ge=0, le=100)] | None = None
-    fat: Annotated[Decimal, Field(ge=0, le=100)] | None = None
+    name: Annotated[str, Field(min_length=1)]
 
 
 class FoodResponse(BaseModel):

@@ -9,7 +9,9 @@ export type FoodCreateApiRequest = {
   fat: number;
 };
 
-export type FoodUpdateApiRequest = Partial<FoodCreateApiRequest>;
+export type FoodUpdateApiRequest = {
+  name: string;
+};
 
 export type FoodApiResponse = {
   id: number;

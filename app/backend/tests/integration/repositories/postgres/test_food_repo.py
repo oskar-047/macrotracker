@@ -454,27 +454,25 @@ class TestListFoods:
 
 
 class TestUpdateFood:
-    def test_updates_only_provided_fields_when_food_is_active(
+    def test_updates_only_the_name_when_food_is_active(
         self,
         food_repo: PostgresFoodRepo,
         persisted_user: OrmUser,
         persisted_food: OrmFood,
     ) -> None:
         original_kcal = persisted_food.kcal
+        original_protein = persisted_food.protein
         original_carbs = persisted_food.carbs
         original_fat = persisted_food.fat
-        data = FoodUpdateIn(
-            name="Rolled oats",
-            protein=Decimal("18.00"),
-        )
+        data = FoodUpdateIn(name="Rolled oats")
 
         result = food_repo.update(persisted_user.id, persisted_food.id, data)
 
         assert result is not None
         assert result.id == persisted_food.id
         assert result.name == "Rolled oats"
-        assert result.protein == Decimal("18.00")
         assert result.kcal == original_kcal
+        assert result.protein == original_protein
         assert result.carbs == original_carbs
         assert result.fat == original_fat
 
@@ -522,19 +520,6 @@ class TestUpdateFood:
         )
 
         assert result is None
-
-    def test_raises_integrity_error_when_macro_is_negative(
-        self,
-        food_repo: PostgresFoodRepo,
-        persisted_user: OrmUser,
-        persisted_food: OrmFood,
-    ) -> None:
-        with pytest.raises(IntegrityError):
-            food_repo.update(
-                persisted_user.id,
-                persisted_food.id,
-                FoodUpdateIn(fat=Decimal("-0.01")),
-            )
 
 
 # === SOFT DELETE ===

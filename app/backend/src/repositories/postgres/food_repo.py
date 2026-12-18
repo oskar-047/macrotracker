@@ -99,7 +99,7 @@ class PostgresFoodRepo(FoodRepo):
         if model is None:
             return None
 
-        self._apply_update_in_to_orm(model, data)
+        model.name = data.name
         with translate_constraint_errors():
             self._db.flush()
         self._db.refresh(model)
@@ -143,19 +143,3 @@ class PostgresFoodRepo(FoodRepo):
             fat=model.fat,
             is_deleted=model.deleted_at is not None,
         )
-
-    def _apply_update_in_to_orm(
-        self,
-        model: OrmFood,
-        data: FoodUpdateIn,
-    ) -> None:
-        if data.name is not None:
-            model.name = data.name
-        if data.kcal is not None:
-            model.kcal = data.kcal
-        if data.protein is not None:
-            model.protein = data.protein
-        if data.carbs is not None:
-            model.carbs = data.carbs
-        if data.fat is not None:
-            model.fat = data.fat

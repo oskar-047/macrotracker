@@ -351,16 +351,6 @@ class TestUpdateFood:
             FoodUpdateIn(name="Rolled oats"),
         )
 
-    def test_rejects_invalid_values(
-        self,
-        client: TestClient,
-        food_service: Mock,
-    ) -> None:
-        response = client.patch("/api/v1/foods/10", json={"kcal": 901})
-
-        assert response.status_code == 422
-        food_service.update.assert_not_called()
-
     def test_returns_not_found(
         self,
         client: TestClient,
