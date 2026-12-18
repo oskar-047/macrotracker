@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
+import { LanguageSelect } from "@/shared/i18n/components/LanguageSelect";
+
 import { startGoogleOAuthLogin } from "../api/auth.api";
 
 export function AuthPage() {
@@ -14,8 +16,16 @@ export function AuthPage() {
   }
 
   return (
-    <main className="bg-surface-page px-layout-page-inline py-layout-page-block text-text-primary flex min-h-screen items-center justify-center">
-      <section className="w-full max-w-md text-center" aria-labelledby="auth-title">
+    <main className="bg-surface-page px-layout-page-inline py-layout-page-block text-text-primary grid min-h-screen grid-rows-[1fr_auto_1fr] gap-6">
+      <LanguageSelect
+        className="self-start justify-self-end"
+        labelClassName="sr-only"
+        selectClassName="h-control-date rounded-dashboard-control focus-visible:outline-accent text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
+      />
+      <section
+        className="w-full max-w-md justify-self-center text-center"
+        aria-labelledby="auth-title"
+      >
         <h1 className="text-auth-title font-bold tracking-tight" id="auth-title">
           {t("app.name")}
         </h1>
