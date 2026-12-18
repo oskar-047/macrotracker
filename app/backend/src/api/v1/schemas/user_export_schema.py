@@ -4,11 +4,16 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 from src.api.v1.schemas.meal_schema import MealResponse
-from src.api.v1.schemas.user_schema import UserResponse
 from src.api.v1.schemas.weight_schema import WeightResponse
 
 
-class ExportUserResponse(UserResponse):
+class ExportUserResponse(BaseModel):
+    id: Annotated[int, Field(ge=1)]
+    name: str
+    kcal_objective: Annotated[Decimal, Field(ge=0)]
+    protein_objective: Annotated[Decimal, Field(ge=0)]
+    carbs_objective: Annotated[Decimal, Field(ge=0)]
+    fat_objective: Annotated[Decimal, Field(ge=0)]
     created_at: datetime
     updated_at: datetime
 

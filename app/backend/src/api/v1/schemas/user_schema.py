@@ -27,3 +27,4 @@ class UserResponse(BaseModel):
     protein_objective: Annotated[Decimal, Field(ge=0)]
     carbs_objective: Annotated[Decimal, Field(ge=0)]
     fat_objective: Annotated[Decimal, Field(ge=0)]
+    default_foods_imported: bool

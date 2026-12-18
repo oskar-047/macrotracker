@@ -3,12 +3,17 @@ from datetime import datetime
 from decimal import Decimal
 
 from src.domain.models.meal_model import Meal
-from src.domain.models.user_model import User
 from src.domain.models.weight_model import Weight
 
 
 @dataclass(frozen=True, slots=True)
-class ExportUser(User):
+class ExportUser:
+    id: int
+    name: str
+    kcal_objective: Decimal
+    protein_objective: Decimal
+    carbs_objective: Decimal
+    fat_objective: Decimal
     created_at: datetime
     updated_at: datetime
 

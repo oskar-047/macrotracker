@@ -1,9 +1,10 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
 from src.db.models.food_orm import Food as OrmFood
+from src.db.models.user_orm import User as OrmUser
 from src.domain.models.food_model import (
     Food,
     FoodCreateIn,
@@ -28,6 +29,23 @@ class PostgresFoodRepo(FoodRepo):
             self._db.flush()
         self._db.refresh(model)
         return self._map_orm_to_domain(model)
+
+    def import_defaults(self, user_id: int, foods: list[FoodCreateIn]) -> bool | None:
+        # Claim the import atomically before inserting any foods.
+        stmt = (
+            update(OrmUser)
+            .where(OrmUser.id == user_id, OrmUser.default_foods_imported.is_(False))
+            .values(default_foods_imported=True)
+            .returning(OrmUser.id)
+        )
+        if self._db.execute(stmt).scalar_one_or_none() is None:
+            user_exists = select(OrmUser.id).where(OrmUser.id == user_id).exists()
+            return False if self._db.scalar(select(user_exists)) else None
+
+        self._db.add_all(self._map_create_in_to_orm(user_id, food) for food in foods)
+        with translate_constraint_errors():
+            self._db.flush()
+        return True
 
     def get_by_id(self, user_id: int, food_id: int) -> Food | None:
         stmt = select(OrmFood).where(

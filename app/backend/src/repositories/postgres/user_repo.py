@@ -153,6 +153,7 @@ class PostgresUserRepo(UserRepo):
             protein_objective=model.protein_objective,
             carbs_objective=model.carbs_objective,
             fat_objective=model.fat_objective,
+            default_foods_imported=model.default_foods_imported,
         )
 
     def _apply_update_in_to_orm(

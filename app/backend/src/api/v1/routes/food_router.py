@@ -6,6 +6,8 @@ from src.api.deps.session_deps import AuthenticatedUserId
 from src.api.v1.responses import AUTHENTICATED_ERROR_RESPONSES, ResponseSpec
 from src.api.v1.schemas.food_schema import (
     FoodCreateRequest,
+    FoodImportRequest,
+    FoodImportResponse,
     FoodListFilters,
     FoodListResponse,
     FoodResponse,
@@ -53,6 +55,31 @@ def create_food(
     food = service.create(user_id, map_create_request_to_domain(data))
     response.headers["Location"] = str(request.url_for("get_food", food_id=food.id))
     return map_domain_to_response(food)
+
+
+@router.post(
+    "/import-defaults",
+    response_model=FoodImportResponse,
+    status_code=status.HTTP_201_CREATED,
+    description=(
+        "Import the default catalog once per account. The selected language sets "
+        "the initial food names. Imported foods can be renamed or deleted like "
+        "manually created foods."
+    ),
+    response_description="Number of foods imported",
+    responses={
+        **AUTHENTICATED_ERROR_RESPONSES,
+        404: {"description": "User not found", "model": ProblemDetail},
+        409: {"description": "Default foods already imported", "model": ProblemDetail},
+    },
+)
+def import_default_foods(
+    data: FoodImportRequest,
+    user_id: AuthenticatedUserId,
+    service: Annotated[FoodService, Depends(get_food_service)],
+) -> FoodImportResponse:
+    imported = service.import_defaults(user_id, data.language)
+    return FoodImportResponse(imported=imported)
 
 
 @router.get(

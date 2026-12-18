@@ -58,6 +58,7 @@ def assert_user_response(payload: dict[str, object], user: User) -> None:
         "protein_objective": str(user.protein_objective),
         "carbs_objective": str(user.carbs_objective),
         "fat_objective": str(user.fat_objective),
+        "default_foods_imported": user.default_foods_imported,
     }
 
 

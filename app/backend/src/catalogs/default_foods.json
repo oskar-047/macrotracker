@@ -1,0 +1,162 @@
+[
+  {
+    "fdc_id": 171688,
+    "name": { "es": "Manzana con piel", "en": "Apple with skin" },
+    "kcal": 52,
+    "protein": 0.26,
+    "carbs": 13.81,
+    "fat": 0.17
+  },
+  {
+    "fdc_id": 173944,
+    "name": { "es": "Plátano", "en": "Banana" },
+    "kcal": 89,
+    "protein": 1.09,
+    "carbs": 22.84,
+    "fat": 0.33
+  },
+  {
+    "fdc_id": 169097,
+    "name": { "es": "Naranja", "en": "Orange" },
+    "kcal": 47,
+    "protein": 0.94,
+    "carbs": 11.75,
+    "fat": 0.12
+  },
+  {
+    "fdc_id": 171705,
+    "name": { "es": "Aguacate", "en": "Avocado" },
+    "kcal": 160,
+    "protein": 2,
+    "carbs": 8.53,
+    "fat": 14.66
+  },
+  {
+    "fdc_id": 168878,
+    "name": { "es": "Arroz blanco cocido", "en": "Cooked white rice" },
+    "kcal": 130,
+    "protein": 2.69,
+    "carbs": 28.17,
+    "fat": 0.28
+  },
+  {
+    "fdc_id": 169737,
+    "name": { "es": "Pasta cocida", "en": "Cooked pasta" },
+    "kcal": 158,
+    "protein": 5.8,
+    "carbs": 30.86,
+    "fat": 0.93
+  },
+  {
+    "fdc_id": 173904,
+    "name": { "es": "Copos de avena secos", "en": "Dry rolled oats" },
+    "kcal": 379,
+    "protein": 13.15,
+    "carbs": 67.7,
+    "fat": 6.52
+  },
+  {
+    "fdc_id": 172688,
+    "name": { "es": "Pan integral de trigo", "en": "Whole wheat bread" },
+    "kcal": 252,
+    "protein": 12.45,
+    "carbs": 42.71,
+    "fat": 3.5
+  },
+  {
+    "fdc_id": 170440,
+    "name": { "es": "Patata cocida sin piel", "en": "Boiled potato without skin" },
+    "kcal": 86,
+    "protein": 1.71,
+    "carbs": 20.01,
+    "fat": 0.1
+  },
+  {
+    "fdc_id": 172421,
+    "name": { "es": "Lentejas cocidas", "en": "Cooked lentils" },
+    "kcal": 116,
+    "protein": 9.02,
+    "carbs": 20.13,
+    "fat": 0.38
+  },
+  {
+    "fdc_id": 173757,
+    "name": { "es": "Garbanzos cocidos", "en": "Cooked chickpeas" },
+    "kcal": 164,
+    "protein": 8.86,
+    "carbs": 27.42,
+    "fat": 2.59
+  },
+  {
+    "fdc_id": 171477,
+    "name": { "es": "Pechuga de pollo asada sin piel", "en": "Roasted skinless chicken breast" },
+    "kcal": 165,
+    "protein": 31.02,
+    "carbs": 0,
+    "fat": 3.57
+  },
+  {
+    "fdc_id": 173686,
+    "name": { "es": "Salmón atlántico salvaje crudo", "en": "Raw wild Atlantic salmon" },
+    "kcal": 142,
+    "protein": 19.84,
+    "carbs": 0,
+    "fat": 6.34
+  },
+  {
+    "fdc_id": 173709,
+    "name": { "es": "Atún al natural escurrido", "en": "Canned light tuna in water, drained" },
+    "kcal": 86,
+    "protein": 19.44,
+    "carbs": 0,
+    "fat": 0.96
+  },
+  {
+    "fdc_id": 171287,
+    "name": { "es": "Huevo entero crudo", "en": "Raw whole egg" },
+    "kcal": 143,
+    "protein": 12.56,
+    "carbs": 0.72,
+    "fat": 9.51
+  },
+  {
+    "fdc_id": 171265,
+    "name": { "es": "Leche entera", "en": "Whole milk" },
+    "kcal": 61,
+    "protein": 3.15,
+    "carbs": 4.8,
+    "fat": 3.25
+  },
+  {
+    "fdc_id": 171284,
+    "name": { "es": "Yogur natural entero", "en": "Plain whole milk yogurt" },
+    "kcal": 61,
+    "protein": 3.47,
+    "carbs": 4.66,
+    "fat": 3.25
+  },
+  {
+    "fdc_id": 170379,
+    "name": { "es": "Brócoli crudo", "en": "Raw broccoli" },
+    "kcal": 34,
+    "protein": 2.82,
+    "carbs": 6.64,
+    "fat": 0.37
+  },
+  {
+    "fdc_id": 170457,
+    "name": { "es": "Tomate crudo", "en": "Raw tomato" },
+    "kcal": 18,
+    "protein": 0.88,
+    "carbs": 3.89,
+    "fat": 0.2
+  },
+  {
+    "fdc_id": 171413,
+    "name": { "es": "Aceite de oliva", "en": "Olive oil" },
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100
+  }
+]

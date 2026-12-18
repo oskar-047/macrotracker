@@ -12,6 +12,7 @@ class User:
     protein_objective: Decimal
     carbs_objective: Decimal
     fat_objective: Decimal
+    default_foods_imported: bool = False
 
 
 @dataclass(frozen=True, slots=True)

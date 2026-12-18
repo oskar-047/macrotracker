@@ -1,6 +1,6 @@
 from decimal import Decimal
 from enum import Enum
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
@@ -26,6 +26,16 @@ class FoodCreateRequest(BaseModel):
     protein: Annotated[Decimal, Field(ge=0, le=100)]
     carbs: Annotated[Decimal, Field(ge=0, le=100)]
     fat: Annotated[Decimal, Field(ge=0, le=100)]
+
+
+class FoodImportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    language: Literal["en", "es"]
+
+
+class FoodImportResponse(BaseModel):
+    imported: Annotated[int, Field(ge=1)]
 
 
 class FoodUpdateRequest(BaseModel):

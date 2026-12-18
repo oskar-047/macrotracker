@@ -178,6 +178,7 @@ class TestGetUserExportData:
             .mappings()
             .one()
         )
+        expected_user.pop("default_foods_imported")
         assert exported == {"user": expected_user, **expected_records, "consents": []}
         assert len(result.foods) == len(result.meals) == len(result.weights) == 21
         assert any(food.deleted_at is not None for food in result.foods)
