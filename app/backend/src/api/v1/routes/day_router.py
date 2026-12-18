@@ -27,10 +27,15 @@ router = APIRouter(prefix="/days", tags=["days"])
 
 TargetDate = Annotated[date, Path()]
 
+SUMMARY_DESCRIPTION = (
+    "Daily totals include all recorded meals, regardless of the `consumed` flag."
+)
+
 
 @router.get(
     "/summaries",
     response_model=DaySummaryListResponse,
+    description=SUMMARY_DESCRIPTION,
     response_description="Daily nutrition totals for the date range",
     responses=AUTHENTICATED_ERROR_RESPONSES,
 )
@@ -64,6 +69,7 @@ def list_day_meals(
 @router.get(
     "/{target_date}/summary",
     response_model=DaySummaryResponse,
+    description=SUMMARY_DESCRIPTION,
     response_description="Nutrition totals for the day",
     responses=AUTHENTICATED_ERROR_RESPONSES,
 )

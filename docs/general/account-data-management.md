@@ -5,7 +5,7 @@ The Delete account button in Settings opens `/settings/delete-account`, which ex
 The user repository executes a database-level delete of the user. Existing `ON DELETE CASCADE` foreign keys permanently delete all records owned by that user in the same transaction:
 
 - Profile and nutrition goals stored in `users`.
-- All meals in `meals`, including planned and consumed meals.
+- All meals in `meals`.
 - All foods in `foods`, including archived records with `deleted_at` set.
 - Weight history in `weights`.
 - Google identity links, email addresses, and provider subjects in `oauth_accounts`.

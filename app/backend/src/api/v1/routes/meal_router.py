@@ -87,6 +87,11 @@ def get_meal(
 @router.patch(
     "/{meal_id}",
     response_model=MealResponse,
+    description=(
+        "Set `consumed` to `true` to mark the meal as eaten or `false` to clear "
+        "the mark. Changing this flag only affects the visual reminder, not "
+        "nutrition totals."
+    ),
     response_description="Meal updated",
     responses=MEAL_ERROR_RESPONSES,
 )

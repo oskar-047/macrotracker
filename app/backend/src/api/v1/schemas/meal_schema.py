@@ -4,6 +4,11 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+CONSUMED_DESCRIPTION = (
+    "Whether the user has marked the meal as eaten. This is a visual reminder only. "
+    "The meal counts toward nutrition totals even when `consumed` is false."
+)
+
 
 class MealType(str, Enum):
     BREAKFAST = "breakfast"
@@ -28,7 +33,7 @@ class MealUpdateRequest(BaseModel):
     quantity: Annotated[int, Field(ge=1, le=10000)] | None = None
     meal_date: date | None = None
     meal_type: MealType | None = None
-    consumed: bool | None = None
+    consumed: Annotated[bool | None, Field(description=CONSUMED_DESCRIPTION)] = None
 
 
 class MealResponse(BaseModel):
@@ -37,7 +42,7 @@ class MealResponse(BaseModel):
     quantity: Annotated[int, Field(ge=1)]
     meal_date: date
     meal_type: MealType
-    consumed: bool
+    consumed: Annotated[bool, Field(description=CONSUMED_DESCRIPTION)]
 
 
 class MealListResponse(BaseModel):

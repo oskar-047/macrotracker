@@ -20,6 +20,7 @@ class Meal:
     quantity: int
     meal_date: date
     meal_type: MealType
+    # Visual reminder only. All recorded meals count toward nutrition totals.
     consumed: bool
 
 

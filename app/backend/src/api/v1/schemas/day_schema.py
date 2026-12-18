@@ -4,7 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from src.api.v1.schemas.food_schema import FoodResponse
-from src.api.v1.schemas.meal_schema import MealType
+from src.api.v1.schemas.meal_schema import CONSUMED_DESCRIPTION, MealType
 
 
 class NutritionResponse(BaseModel):
@@ -19,7 +19,7 @@ class DayMealResponse(BaseModel):
     quantity: Annotated[int, Field(ge=1)]
     meal_date: date
     meal_type: MealType
-    consumed: bool
+    consumed: Annotated[bool, Field(description=CONSUMED_DESCRIPTION)]
     food: FoodResponse
     nutrition: NutritionResponse
 
