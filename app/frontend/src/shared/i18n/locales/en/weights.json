@@ -1,6 +1,4 @@
 {
-  "page.title": "Weight",
-  "page.description": "Record your weight and keep your progress up to date.",
   "tracker.title": "Record weight",
   "tracker.description": "Add your weight for a specific date. Recording the same date updates its value.",
   "form.date_label": "Date",

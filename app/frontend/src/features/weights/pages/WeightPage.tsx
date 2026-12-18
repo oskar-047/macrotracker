@@ -27,70 +27,62 @@ export function WeightPage() {
   }
 
   return (
-    <main>
-      <section className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border">
-        <header className="border-border-subtle pb-layout-section border-b">
-          <h1 className="text-dashboard-title text-text-primary leading-none font-bold tracking-tight">
-            {t("page.title")}
+    <main className="border-border-subtle rounded-dashboard-card bg-surface-card p-layout-card border">
+      <section aria-labelledby="weight-tracker-title">
+        <header className="mb-layout-section">
+          <h1
+            className="text-dashboard-title text-text-primary leading-none font-bold tracking-tight"
+            id="weight-tracker-title"
+          >
+            {t(isDeletingMode ? "delete.title" : "tracker.title")}
           </h1>
-          <p className="text-text-muted mt-3 text-sm leading-6">{t("page.description")}</p>
+          <p className="text-text-muted mt-3 text-sm leading-6">
+            {t(isDeletingMode ? "delete.description" : "tracker.description")}
+          </p>
         </header>
-        <section aria-labelledby="weight-tracker-title" className="pt-layout-section">
-          <div className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact mx-auto max-w-2xl border">
-            <h2
-              className="text-text-primary text-xl font-bold tracking-tight"
-              id="weight-tracker-title"
-            >
-              {t(isDeletingMode ? "delete.title" : "tracker.title")}
-            </h2>
-            <p className="text-text-muted mt-2 text-sm leading-6">
-              {t(isDeletingMode ? "delete.description" : "tracker.description")}
-            </p>
-            <div className="mt-layout-section">
-              {!isDeletingMode ? (
-                <ApiErrorMessage error={mutation.error ?? latestWeightQuery.error} />
-              ) : null}
-              {!isDeletingMode && isSaved ? (
-                <p className="text-status-success mb-4 text-sm font-bold" role="status">
-                  {t("feedback.saved")}
-                </p>
-              ) : null}
-              {/* Renders deletion form or upset form */}
-              {isDeletingMode ? (
-                <WeightDeleteForm
-                  date={selectedDate}
-                  onDateChange={setSelectedDate}
-                  onCancel={() => setIsDeletingMode(false)}
+        {isDeletingMode ? (
+          <WeightDeleteForm
+            date={selectedDate}
+            onDateChange={setSelectedDate}
+            onCancel={() => setIsDeletingMode(false)}
+          />
+        ) : (
+          <>
+            <ApiErrorMessage error={mutation.error ?? latestWeightQuery.error} />
+            {isSaved ? (
+              <p className="text-status-success mb-4 text-sm font-bold" role="status">
+                {t("feedback.saved")}
+              </p>
+            ) : null}
+            <div className="gap-layout-section grid min-[620px]:grid-cols-[minmax(0,1fr)_auto] min-[620px]:items-end min-[620px]:gap-4">
+              <WeightForm
+                date={selectedDate}
+                initialWeight={latestWeightQuery.weights[0]?.weight}
+                isSubmitting={mutation.isUpserting}
+                onSubmit={handleSubmit}
+                onDateChange={setSelectedDate}
+              />
+              <button
+                className="h-control-icon rounded-dashboard-control border-status-danger/30 bg-status-danger/10 text-status-danger focus-visible:outline-accent hover:bg-status-danger/15 active:bg-status-danger/15 min-[620px]:w-control-icon grid cursor-pointer place-items-center border text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={mutation.isUpserting}
+                onClick={() => {
+                  setIsSaved(false);
+                  setIsDeletingMode(true);
+                }}
+                title={t("delete.submit")}
+                type="button"
+              >
+                <span className="min-[620px]:sr-only">{t("delete.submit")}</span>
+                <span
+                  aria-hidden="true"
+                  className="bg-status-danger hidden size-6 mask-[url('/bin.png')] mask-contain mask-center mask-no-repeat min-[620px]:block"
                 />
-              ) : (
-                <>
-                  {/* UPSERT FORM */}
-                  <WeightForm
-                    date={selectedDate}
-                    initialWeight={latestWeightQuery.weights[0]?.weight}
-                    isSubmitting={mutation.isUpserting}
-                    onSubmit={handleSubmit}
-                    onDateChange={setSelectedDate}
-                  />
-                  {/* Switch to delete mode */}
-                  <button
-                    className="h-control-icon rounded-dashboard-control border-status-danger/30 bg-status-danger/10 text-status-danger focus-visible:outline-accent mt-layout-section hover:bg-status-danger/15 w-full cursor-pointer border px-5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                    disabled={mutation.isUpserting}
-                    onClick={() => {
-                      setIsSaved(false);
-                      setIsDeletingMode(true);
-                    }}
-                    type="button"
-                  >
-                    {t("delete.submit")}
-                  </button>
-                </>
-              )}
+              </button>
             </div>
-          </div>
-        </section>
-        <WeightStatsSection />
+          </>
+        )}
       </section>
+      <WeightStatsSection />
     </main>
   );
 }

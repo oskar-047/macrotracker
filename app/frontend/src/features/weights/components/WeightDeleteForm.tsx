@@ -32,14 +32,17 @@ export function WeightDeleteForm({ date, onDateChange, onCancel }: WeightDeleteF
   }
 
   return (
-    <form className="gap-layout-section grid" onSubmit={handleSubmit}>
+    <form
+      className="gap-layout-section grid min-[620px]:grid-cols-[minmax(0,1fr)_auto_auto] min-[620px]:items-end min-[620px]:gap-4 min-[620px]:[&>p]:order-last min-[620px]:[&>p]:col-span-full"
+      onSubmit={handleSubmit}
+    >
       <ApiErrorMessage error={mutation.error ?? query.error} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 min-[550px]:grid-cols-[minmax(min-content,1fr)_minmax(0,1fr)] min-[620px]:items-end">
         {/* DATE INPUT */}
         <label className="text-text-primary grid gap-2 text-sm font-bold">
           {t("form.date_label")}
           <input
-            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
             disabled={mutation.isDeleting}
             required
             type="date"
@@ -51,10 +54,10 @@ export function WeightDeleteForm({ date, onDateChange, onCancel }: WeightDeleteF
           />
         </label>
         {/* Current selected weight */}
-        <label className="text-text-primary grid gap-2 text-sm font-bold">
+        <label className="text-text-primary grid min-w-0 gap-2 text-sm font-bold">
           {t("delete.weight_label")}
           <input
-            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-muted border px-3 font-normal"
+            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-muted min-w-0 border px-3 font-normal"
             readOnly
             type="text"
             value={
@@ -82,7 +85,7 @@ export function WeightDeleteForm({ date, onDateChange, onCancel }: WeightDeleteF
 
       {/* SUBMIT BUTTON */}
       <button
-        className="h-control-icon rounded-dashboard-control bg-status-danger text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        className="h-control-icon rounded-dashboard-control bg-status-danger text-text-inverse focus-visible:outline-accent cursor-pointer px-5 text-sm font-bold transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         disabled={!weight || query.isLoading || query.isError || mutation.isDeleting || isDeleted}
         type="submit"
       >

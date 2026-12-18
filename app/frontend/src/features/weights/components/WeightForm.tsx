@@ -28,12 +28,15 @@ export function WeightForm({
   }
 
   return (
-    <form className="gap-layout-section grid" onSubmit={handleSubmit}>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form
+      className="gap-layout-section grid min-[620px]:grid-cols-[minmax(0,1fr)_auto] min-[620px]:items-end min-[620px]:gap-4"
+      onSubmit={handleSubmit}
+    >
+      <div className="grid gap-4 min-[550px]:grid-cols-2">
         <label className="text-text-primary grid gap-2 text-sm font-bold">
           {t("form.date_label")}
           <input
-            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card text-text-primary focus:border-accent focus-visible:outline-accent cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft text-text-primary focus:border-accent focus-visible:outline-accent cursor-pointer border px-3 font-normal transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
             required
             type="date"
             value={date}
@@ -42,7 +45,7 @@ export function WeightForm({
         </label>
         <label className="text-text-primary grid gap-2 text-sm font-bold">
           {t("form.weight_label")}
-          <div className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-card focus-within:border-accent focus-within:outline-accent flex items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
+          <div className="h-control-icon rounded-dashboard-control border-border-subtle bg-surface-soft focus-within:border-accent focus-within:outline-accent flex items-center border transition focus-within:outline-2 focus-within:outline-offset-2">
             <input
               className="text-text-primary min-w-0 flex-1 bg-transparent px-3 font-normal outline-none"
               inputMode="decimal"
