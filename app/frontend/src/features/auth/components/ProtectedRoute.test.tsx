@@ -88,6 +88,7 @@ describe("ProtectedRoute", () => {
         protein_objective: "100",
         carbs_objective: "250",
         fat_objective: "70",
+        default_foods_imported: false,
       },
       error: null,
       isLoading: false,

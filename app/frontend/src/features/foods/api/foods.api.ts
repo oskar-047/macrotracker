@@ -4,6 +4,8 @@ import { foodsKeys } from "./foods.keys";
 import type {
   FoodApiResponse,
   FoodCreateApiRequest,
+  FoodImportApiRequest,
+  FoodImportApiResponse,
   FoodListApiFilters,
   FoodListApiResponse,
   FoodUpdateMutation,
@@ -19,6 +21,10 @@ export function getFood(foodId: number): Promise<FoodApiResponse> {
 
 export function createFood(data: FoodCreateApiRequest): Promise<FoodApiResponse> {
   return http<FoodApiResponse>(foodsKeys.all, { method: "POST", body: data });
+}
+
+export function importDefaultFoods(data: FoodImportApiRequest): Promise<FoodImportApiResponse> {
+  return http<FoodImportApiResponse>(foodsKeys.importDefaults, { method: "POST", body: data });
 }
 
 export function patchFood({ foodId, data }: FoodUpdateMutation): Promise<FoodApiResponse> {

@@ -67,6 +67,7 @@ beforeEach(() => {
     protein_objective: "120",
     carbs_objective: "245",
     fat_objective: "60",
+    default_foods_imported: false,
   });
   vi.mocked(getOAuthAccounts).mockReset();
   vi.mocked(getOAuthAccounts).mockResolvedValue({ items: [] });

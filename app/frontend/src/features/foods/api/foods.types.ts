@@ -9,6 +9,14 @@ export type FoodCreateApiRequest = {
   fat: number;
 };
 
+export type FoodImportApiRequest = {
+  language: "en" | "es";
+};
+
+export type FoodImportApiResponse = {
+  imported: number;
+};
+
 export type FoodUpdateApiRequest = {
   name: string;
 };

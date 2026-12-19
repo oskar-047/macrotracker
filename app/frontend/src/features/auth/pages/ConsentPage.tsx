@@ -34,7 +34,7 @@ export function ConsentPage() {
     try {
       await acceptance.trigger(undefined, { revalidate: false });
       await mutate(() => true, undefined, { revalidate: false });
-      navigate("/home", { replace: true });
+      navigate("/welcome", { replace: true });
     } catch {
       // The mutation error is displayed below.
     }

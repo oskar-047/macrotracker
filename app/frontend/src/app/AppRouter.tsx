@@ -9,6 +9,7 @@ import { ConsentPage } from "@/features/auth/pages/ConsentPage";
 import { AuthErrorPage } from "@/features/auth/pages/AuthErrorPage";
 import { SessionExpiredPage } from "@/features/auth/pages/SessionExpiredPage";
 import { HomePage } from "@/features/days/pages/HomePage";
+import { WelcomePage } from "@/features/foods/pages/WelcomePage";
 import { FoodsRouter } from "@/features/foods/router";
 import { SettingsPage } from "@/features/settings/pages/SettingsPage";
 import { DeleteAccountPage } from "@/features/settings/pages/DeleteAccountPage";
@@ -35,6 +36,7 @@ export function AppRouter() {
         <Route element={<AppShell />}>
           <Route element={<Navigate replace to="/home" />} path="/" />
           <Route element={<HomePage />} path="/home" />
+          <Route element={<WelcomePage />} path="/welcome" />
           <Route element={<FoodsRouter />} path="/foods/*" />
           <Route element={<WeightsRouter />} path="/weight/*" />
           <Route element={<SettingsPage />} path="/settings" />

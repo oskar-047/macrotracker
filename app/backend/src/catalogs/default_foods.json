@@ -1,99 +1,275 @@
 [
   {
-    "fdc_id": 171688,
-    "name": { "es": "Manzana con piel", "en": "Apple with skin" },
-    "kcal": 52,
-    "protein": 0.26,
-    "carbs": 13.81,
-    "fat": 0.17
-  },
-  {
-    "fdc_id": 173944,
-    "name": { "es": "Plátano", "en": "Banana" },
-    "kcal": 89,
-    "protein": 1.09,
-    "carbs": 22.84,
-    "fat": 0.33
-  },
-  {
-    "fdc_id": 169097,
-    "name": { "es": "Naranja", "en": "Orange" },
-    "kcal": 47,
-    "protein": 0.94,
-    "carbs": 11.75,
-    "fat": 0.12
-  },
-  {
-    "fdc_id": 171705,
-    "name": { "es": "Aguacate", "en": "Avocado" },
-    "kcal": 160,
-    "protein": 2,
-    "carbs": 8.53,
-    "fat": 14.66
-  },
-  {
-    "fdc_id": 168878,
-    "name": { "es": "Arroz blanco cocido", "en": "Cooked white rice" },
-    "kcal": 130,
-    "protein": 2.69,
-    "carbs": 28.17,
-    "fat": 0.28
-  },
-  {
-    "fdc_id": 169737,
-    "name": { "es": "Pasta cocida", "en": "Cooked pasta" },
-    "kcal": 158,
-    "protein": 5.8,
-    "carbs": 30.86,
-    "fat": 0.93
-  },
-  {
-    "fdc_id": 173904,
-    "name": { "es": "Copos de avena secos", "en": "Dry rolled oats" },
-    "kcal": 379,
-    "protein": 13.15,
-    "carbs": 67.7,
-    "fat": 6.52
-  },
-  {
-    "fdc_id": 172688,
-    "name": { "es": "Pan integral de trigo", "en": "Whole wheat bread" },
-    "kcal": 252,
-    "protein": 12.45,
-    "carbs": 42.71,
-    "fat": 3.5
-  },
-  {
-    "fdc_id": 170440,
-    "name": { "es": "Patata cocida sin piel", "en": "Boiled potato without skin" },
-    "kcal": 86,
-    "protein": 1.71,
-    "carbs": 20.01,
-    "fat": 0.1
-  },
-  {
-    "fdc_id": 172421,
-    "name": { "es": "Lentejas cocidas", "en": "Cooked lentils" },
-    "kcal": 116,
-    "protein": 9.02,
-    "carbs": 20.13,
-    "fat": 0.38
-  },
-  {
-    "fdc_id": 173757,
-    "name": { "es": "Garbanzos cocidos", "en": "Cooked chickpeas" },
-    "kcal": 164,
-    "protein": 8.86,
-    "carbs": 27.42,
-    "fat": 2.59
-  },
-  {
-    "fdc_id": 171477,
-    "name": { "es": "Pechuga de pollo asada sin piel", "en": "Roasted skinless chicken breast" },
-    "kcal": 165,
-    "protein": 31.02,
+    "fdc_id": 2646170,
+    "name": { "es": "Pechuga de pollo cruda sin piel", "en": "Raw skinless chicken breast" },
+    "kcal": 112.2,
+    "protein": 22.53,
     "carbs": 0,
-    "fat": 3.57
+    "fat": 1.93
+  },
+  {
+    "fdc_id": 173614,
+    "name": { "es": "Muslo de pollo crudo sin piel", "en": "Raw skinless chicken drumstick" },
+    "kcal": 116,
+    "protein": 19.41,
+    "carbs": 0,
+    "fat": 3.71
+  },
+  {
+    "fdc_id": 172373,
+    "name": { "es": "Muslo de pollo crudo con piel", "en": "Raw skin-on chicken drumstick" },
+    "kcal": 161,
+    "protein": 18.08,
+    "carbs": 0.11,
+    "fat": 9.2
+  },
+  {
+    "fdc_id": 2646171,
+    "name": { "es": "Contramuslo de pollo crudo sin piel", "en": "Raw skinless chicken thigh" },
+    "kcal": 149.31,
+    "protein": 18.61,
+    "carbs": 0,
+    "fat": 7.92
+  },
+  {
+    "fdc_id": 172385,
+    "name": { "es": "Contramuslo de pollo crudo con piel", "en": "Raw skin-on chicken thigh" },
+    "kcal": 221,
+    "protein": 16.52,
+    "carbs": 0.25,
+    "fat": 16.61
+  },
+  {
+    "fdc_id": 172390,
+    "name": { "es": "Alitas de pollo crudas con piel", "en": "Raw skin-on chicken wings" },
+    "kcal": 191,
+    "protein": 17.52,
+    "carbs": 0,
+    "fat": 12.85
+  },
+  {
+    "fdc_id": 171116,
+    "name": { "es": "Carne picada de pollo cruda", "en": "Raw ground chicken" },
+    "kcal": 143,
+    "protein": 17.44,
+    "carbs": 0.04,
+    "fat": 8.1
+  },
+  {
+    "fdc_id": 171060,
+    "name": { "es": "Hígado de pollo crudo", "en": "Raw chicken liver" },
+    "kcal": 119,
+    "protein": 16.92,
+    "carbs": 0.73,
+    "fat": 4.83
+  },
+  {
+    "fdc_id": 174515,
+    "name": { "es": "Pechuga de pavo cruda sin piel", "en": "Raw skinless turkey breast" },
+    "kcal": 114,
+    "protein": 23.34,
+    "carbs": 0,
+    "fat": 2.33
+  },
+  {
+    "fdc_id": 172875,
+    "name": { "es": "Muslo de pavo crudo sin piel", "en": "Raw skinless turkey drumstick" },
+    "kcal": 118,
+    "protein": 20.52,
+    "carbs": 0,
+    "fat": 3.97
+  },
+  {
+    "fdc_id": 171533,
+    "name": { "es": "Contramuslo de pavo crudo con piel", "en": "Raw skin-on turkey thigh" },
+    "kcal": 161,
+    "protein": 19.54,
+    "carbs": 0,
+    "fat": 9.16
+  },
+  {
+    "fdc_id": 171505,
+    "name": { "es": "Carne picada de pavo cruda", "en": "Raw ground turkey" },
+    "kcal": 148,
+    "protein": 19.66,
+    "carbs": 0,
+    "fat": 7.66
+  },
+  {
+    "fdc_id": 168315,
+    "name": { "es": "Lomo de cerdo crudo magro", "en": "Raw lean pork loin" },
+    "kcal": 132,
+    "protein": 22.39,
+    "carbs": 0,
+    "fat": 4.06
+  },
+  {
+    "fdc_id": 168249,
+    "name": { "es": "Solomillo de cerdo crudo magro", "en": "Raw lean pork tenderloin" },
+    "kcal": 109,
+    "protein": 20.95,
+    "carbs": 0,
+    "fat": 2.17
+  },
+  {
+    "fdc_id": 168242,
+    "name": { "es": "Chuleta de costilla de cerdo cruda con grasa", "en": "Raw pork rib chop with fat" },
+    "kcal": 186,
+    "protein": 20.28,
+    "carbs": 0,
+    "fat": 11.04
+  },
+  {
+    "fdc_id": 167853,
+    "name": { "es": "Costillas de cerdo crudas con grasa", "en": "Raw pork spareribs with fat" },
+    "kcal": 277,
+    "protein": 15.47,
+    "carbs": 0,
+    "fat": 23.4
+  },
+  {
+    "fdc_id": 167812,
+    "name": { "es": "Panceta de cerdo cruda sin piel", "en": "Raw skinless pork belly" },
+    "kcal": 518,
+    "protein": 9.34,
+    "carbs": 0,
+    "fat": 53.01
+  },
+  {
+    "fdc_id": 168372,
+    "name": { "es": "Carne picada de cerdo cruda (16 % de grasa)", "en": "Raw ground pork (16% fat)" },
+    "kcal": 218,
+    "protein": 17.99,
+    "carbs": 0.44,
+    "fat": 16
+  },
+  {
+    "fdc_id": 167843,
+    "name": { "es": "Paleta de cerdo cruda con grasa", "en": "Raw pork shoulder with fat" },
+    "kcal": 236,
+    "protein": 17.18,
+    "carbs": 0,
+    "fat": 17.99
+  },
+  {
+    "fdc_id": 171767,
+    "name": { "es": "Solomillo de vacuno crudo magro", "en": "Raw lean beef tenderloin" },
+    "kcal": 139,
+    "protein": 21.94,
+    "carbs": 0,
+    "fat": 5.74
+  },
+  {
+    "fdc_id": 171775,
+    "name": { "es": "Entrecot de vacuno crudo de lomo bajo con grasa", "en": "Raw beef strip steak with fat" },
+    "kcal": 199,
+    "protein": 21.29,
+    "carbs": 0,
+    "fat": 12.68
+  },
+  {
+    "fdc_id": 173402,
+    "name": { "es": "Lomo alto de vacuno crudo sin grasa exterior", "en": "Raw beef ribeye steak, exterior fat trimmed" },
+    "kcal": 228,
+    "protein": 19.26,
+    "carbs": 0.12,
+    "fat": 16.71
+  },
+  {
+    "fdc_id": 746760,
+    "name": { "es": "Redondo de vacuno crudo magro", "en": "Raw lean beef eye of round" },
+    "kcal": 122,
+    "protein": 23.4,
+    "carbs": 0,
+    "fat": 2.48
+  },
+  {
+    "fdc_id": 171790,
+    "name": { "es": "Carne picada de vacuno cruda (5 % de grasa)", "en": "Raw ground beef (5% fat)" },
+    "kcal": 137,
+    "protein": 21.41,
+    "carbs": 0,
+    "fat": 5
+  },
+  {
+    "fdc_id": 174030,
+    "name": { "es": "Carne picada de vacuno cruda (10 % de grasa)", "en": "Raw ground beef (10% fat)" },
+    "kcal": 176,
+    "protein": 20,
+    "carbs": 0,
+    "fat": 10
+  },
+  {
+    "fdc_id": 171796,
+    "name": { "es": "Carne picada de vacuno cruda (15 % de grasa)", "en": "Raw ground beef (15% fat)" },
+    "kcal": 215,
+    "protein": 18.59,
+    "carbs": 0,
+    "fat": 15
+  },
+  {
+    "fdc_id": 174036,
+    "name": { "es": "Carne picada de vacuno cruda (20 % de grasa)", "en": "Raw ground beef (20% fat)" },
+    "kcal": 254,
+    "protein": 17.17,
+    "carbs": 0,
+    "fat": 20
+  },
+  {
+    "fdc_id": 169451,
+    "name": { "es": "Hígado de vacuno crudo", "en": "Raw beef liver" },
+    "kcal": 135,
+    "protein": 20.36,
+    "carbs": 3.89,
+    "fat": 3.63
+  },
+  {
+    "fdc_id": 172643,
+    "name": { "es": "Filete de tapa de ternera crudo", "en": "Raw veal top round cutlet" },
+    "kcal": 107,
+    "protein": 22.07,
+    "carbs": 0,
+    "fat": 2.07
+  },
+  {
+    "fdc_id": 172568,
+    "name": { "es": "Jarrete de ternera crudo (peso sin hueso)", "en": "Raw veal shank (weight without bone)" },
+    "kcal": 113,
+    "protein": 19.15,
+    "carbs": 0,
+    "fat": 3.48
+  },
+  {
+    "fdc_id": 174313,
+    "name": { "es": "Pierna de cordero cruda magra", "en": "Raw lean lamb leg" },
+    "kcal": 128,
+    "protein": 20.56,
+    "carbs": 0,
+    "fat": 4.51
+  },
+  {
+    "fdc_id": 172553,
+    "name": { "es": "Paletilla de cordero cruda con grasa", "en": "Raw lamb shoulder with fat" },
+    "kcal": 244,
+    "protein": 17.07,
+    "carbs": 0,
+    "fat": 18.96
+  },
+  {
+    "fdc_id": 172521,
+    "name": { "es": "Conejo crudo", "en": "Raw rabbit" },
+    "kcal": 136,
+    "protein": 20.05,
+    "carbs": 0,
+    "fat": 5.55
+  },
+  {
+    "fdc_id": 2684441,
+    "name": { "es": "Salmón atlántico de cultivo crudo", "en": "Raw farmed Atlantic salmon" },
+    "kcal": 203.11,
+    "protein": 20.32,
+    "carbs": 0,
+    "fat": 13.11
   },
   {
     "fdc_id": 173686,
@@ -104,28 +280,204 @@
     "fat": 6.34
   },
   {
-    "fdc_id": 173709,
-    "name": { "es": "Atún al natural escurrido", "en": "Canned light tuna in water, drained" },
-    "kcal": 86,
-    "protein": 19.44,
+    "fdc_id": 171955,
+    "name": { "es": "Bacalao atlántico crudo", "en": "Raw Atlantic cod" },
+    "kcal": 82,
+    "protein": 17.81,
     "carbs": 0,
+    "fat": 0.67
+  },
+  {
+    "fdc_id": 173725,
+    "name": { "es": "Abadejo de Alaska crudo", "en": "Raw Alaska pollock" },
+    "kcal": 76,
+    "protein": 17.17,
+    "carbs": 0,
+    "fat": 0.82
+  },
+  {
+    "fdc_id": 173706,
+    "name": { "es": "Atún rojo crudo", "en": "Raw Atlantic bluefin tuna" },
+    "kcal": 144,
+    "protein": 23.33,
+    "carbs": 0,
+    "fat": 4.9
+  },
+  {
+    "fdc_id": 175159,
+    "name": { "es": "Atún de aleta amarilla crudo", "en": "Raw yellowfin tuna" },
+    "kcal": 109,
+    "protein": 24.4,
+    "carbs": 0,
+    "fat": 0.49
+  },
+  {
+    "fdc_id": 175119,
+    "name": { "es": "Caballa atlántica cruda", "en": "Raw Atlantic mackerel" },
+    "kcal": 205,
+    "protein": 18.6,
+    "carbs": 0,
+    "fat": 13.89
+  },
+  {
+    "fdc_id": 173717,
+    "name": { "es": "Trucha arcoíris de cultivo cruda", "en": "Raw farmed rainbow trout" },
+    "kcal": 141,
+    "protein": 19.94,
+    "carbs": 0,
+    "fat": 6.18
+  },
+  {
+    "fdc_id": 174182,
+    "name": { "es": "Boquerón crudo", "en": "Raw European anchovy" },
+    "kcal": 131,
+    "protein": 20.35,
+    "carbs": 0,
+    "fat": 4.84
+  },
+  {
+    "fdc_id": 173676,
+    "name": { "es": "Rape blanco crudo", "en": "Raw European monkfish" },
+    "kcal": 76,
+    "protein": 14.48,
+    "carbs": 0,
+    "fat": 1.52
+  },
+  {
+    "fdc_id": 173710,
+    "name": { "es": "Rodaballo crudo", "en": "Raw European turbot" },
+    "kcal": 95,
+    "protein": 16.05,
+    "carbs": 0,
+    "fat": 2.95
+  },
+  {
+    "fdc_id": 173703,
+    "name": { "es": "Pez espada crudo", "en": "Raw swordfish" },
+    "kcal": 144,
+    "protein": 19.66,
+    "carbs": 0,
+    "fat": 6.65
+  },
+  {
+    "fdc_id": 175179,
+    "name": { "es": "Gambas crudas peladas", "en": "Raw peeled shrimp" },
+    "kcal": 85,
+    "protein": 20.1,
+    "carbs": 0,
+    "fat": 0.51
+  },
+  {
+    "fdc_id": 174216,
+    "name": { "es": "Mejillón atlántico crudo", "en": "Raw blue mussels" },
+    "kcal": 86,
+    "protein": 11.9,
+    "carbs": 3.69,
+    "fat": 2.24
+  },
+  {
+    "fdc_id": 174214,
+    "name": { "es": "Almejas crudas", "en": "Raw clams" },
+    "kcal": 86,
+    "protein": 14.67,
+    "carbs": 3.57,
     "fat": 0.96
   },
   {
+    "fdc_id": 174223,
+    "name": { "es": "Calamar crudo", "en": "Raw squid" },
+    "kcal": 92,
+    "protein": 15.58,
+    "carbs": 3.08,
+    "fat": 1.38
+  },
+  {
+    "fdc_id": 174218,
+    "name": { "es": "Pulpo común crudo", "en": "Raw common octopus" },
+    "kcal": 82,
+    "protein": 14.91,
+    "carbs": 2.2,
+    "fat": 1.04
+  },
+  {
+    "fdc_id": 174215,
+    "name": { "es": "Sepia cruda", "en": "Raw cuttlefish" },
+    "kcal": 79,
+    "protein": 16.24,
+    "carbs": 0.82,
+    "fat": 0.7
+  },
+  {
+    "fdc_id": 174220,
+    "name": { "es": "Vieiras crudas", "en": "Raw scallops" },
+    "kcal": 69,
+    "protein": 12.06,
+    "carbs": 3.18,
+    "fat": 0.49
+  },
+  {
+    "fdc_id": 174219,
+    "name": { "es": "Ostra japonesa cruda", "en": "Raw Pacific oyster" },
+    "kcal": 81,
+    "protein": 9.45,
+    "carbs": 4.95,
+    "fat": 2.3
+  },
+  {
     "fdc_id": 171287,
-    "name": { "es": "Huevo entero crudo", "en": "Raw whole egg" },
+    "name": { "es": "Huevo entero crudo (100g)", "en": "Raw whole chicken egg" },
     "kcal": 143,
     "protein": 12.56,
     "carbs": 0.72,
     "fat": 9.51
   },
   {
+    "fdc_id": 172183,
+    "name": { "es": "Clara de huevo cruda", "en": "Raw egg white" },
+    "kcal": 52,
+    "protein": 10.9,
+    "carbs": 0.73,
+    "fat": 0.17
+  },
+  {
+    "fdc_id": 172184,
+    "name": { "es": "Yema de huevo cruda", "en": "Raw egg yolk" },
+    "kcal": 322,
+    "protein": 15.86,
+    "carbs": 3.59,
+    "fat": 26.54
+  },
+  {
+    "fdc_id": 172191,
+    "name": { "es": "Huevo de codorniz crudo (100 g)", "en": "Raw quail egg" },
+    "kcal": 158,
+    "protein": 13.05,
+    "carbs": 0.41,
+    "fat": 11.09
+  },
+  {
     "fdc_id": 171265,
-    "name": { "es": "Leche entera", "en": "Whole milk" },
+    "name": { "es": "Leche de vaca (3,25 % de grasa)", "en": "Whole cow's milk (3.25% fat)" },
     "kcal": 61,
     "protein": 3.15,
     "carbs": 4.8,
     "fat": 3.25
+  },
+  {
+    "fdc_id": 172205,
+    "name": { "es": "Leche de vaca (2 % de grasa)", "en": "Reduced-fat cow's milk (2% fat)" },
+    "kcal": 50,
+    "protein": 3.3,
+    "carbs": 4.8,
+    "fat": 1.98
+  },
+  {
+    "fdc_id": 173432,
+    "name": { "es": "Leche desnatada de vaca", "en": "Skimmed cow's milk" },
+    "kcal": 35,
+    "protein": 3.37,
+    "carbs": 4.86,
+    "fat": 0.18
   },
   {
     "fdc_id": 171284,
@@ -136,20 +488,692 @@
     "fat": 3.25
   },
   {
+    "fdc_id": 2647437,
+    "name": { "es": "Yogur natural desnatado", "en": "Plain nonfat yogurt" },
+    "kcal": 50.07,
+    "protein": 4.23,
+    "carbs": 8.08,
+    "fat": 0.09
+  },
+  {
+    "fdc_id": 2259794,
+    "name": { "es": "Yogur griego natural entero", "en": "Plain whole milk Greek yogurt" },
+    "kcal": 94.51,
+    "protein": 8.78,
+    "carbs": 4.75,
+    "fat": 4.39
+  },
+  {
+    "fdc_id": 330137,
+    "name": { "es": "Yogur griego natural desnatado", "en": "Plain nonfat Greek yogurt" },
+    "kcal": 61,
+    "protein": 10.3,
+    "carbs": 3.64,
+    "fat": 0.37
+  },
+  {
+    "fdc_id": 170845,
+    "name": { "es": "Mozzarella de leche entera", "en": "Whole milk mozzarella" },
+    "kcal": 299,
+    "protein": 22.17,
+    "carbs": 2.4,
+    "fat": 22.14
+  },
+  {
+    "fdc_id": 328841,
+    "name": { "es": "Queso cottage (2 % de grasa)", "en": "Cottage cheese (2% milkfat)" },
+    "kcal": 84,
+    "protein": 11,
+    "carbs": 4.31,
+    "fat": 2.3
+  },
+  {
+    "fdc_id": 746766,
+    "name": { "es": "Ricotta de leche entera", "en": "Whole milk ricotta" },
+    "kcal": 157,
+    "protein": 7.81,
+    "carbs": 6.86,
+    "fat": 11
+  },
+  {
+    "fdc_id": 173420,
+    "name": { "es": "Queso feta", "en": "Feta cheese" },
+    "kcal": 265,
+    "protein": 14.21,
+    "carbs": 3.88,
+    "fat": 21.49
+  },
+  {
+    "fdc_id": 170848,
+    "name": { "es": "Queso parmesano", "en": "Parmesan cheese" },
+    "kcal": 392,
+    "protein": 35.75,
+    "carbs": 3.22,
+    "fat": 25
+  },
+  {
+    "fdc_id": 328637,
+    "name": { "es": "Queso cheddar", "en": "Cheddar cheese" },
+    "kcal": 408,
+    "protein": 23.3,
+    "carbs": 2.44,
+    "fat": 34
+  },
+  {
+    "fdc_id": 171241,
+    "name": { "es": "Queso gouda", "en": "Gouda cheese" },
+    "kcal": 356,
+    "protein": 24.94,
+    "carbs": 2.22,
+    "fat": 27.44
+  },
+  {
+    "fdc_id": 173435,
+    "name": { "es": "Queso de cabra blando", "en": "Soft goat cheese" },
+    "kcal": 264,
+    "protein": 18.52,
+    "carbs": 0,
+    "fat": 21.08
+  },
+  {
+    "fdc_id": 170859,
+    "name": { "es": "Nata líquida para montar (36 % de grasa)", "en": "Heavy whipping cream (36% fat)" },
+    "kcal": 340,
+    "protein": 2.84,
+    "carbs": 2.84,
+    "fat": 36.08
+  },
+  {
+    "fdc_id": 169760,
+    "name": { "es": "Arroz blanco de grano medio en seco", "en": "Dry medium-grain white rice" },
+    "kcal": 360,
+    "protein": 6.61,
+    "carbs": 79.34,
+    "fat": 0.58
+  },
+  {
+    "fdc_id": 2512380,
+    "name": { "es": "Arroz integral de grano largo en seco", "en": "Dry long-grain brown rice" },
+    "kcal": 368.36,
+    "protein": 7.25,
+    "carbs": 76.69,
+    "fat": 3.31
+  },
+  {
+    "fdc_id": 168927,
+    "name": { "es": "Pasta de trigo en seco", "en": "Dry wheat pasta" },
+    "kcal": 371,
+    "protein": 13.04,
+    "carbs": 74.67,
+    "fat": 1.51
+  },
+  {
+    "fdc_id": 169738,
+    "name": { "es": "Pasta integral de trigo en seco", "en": "Dry whole wheat pasta" },
+    "kcal": 352,
+    "protein": 13.87,
+    "carbs": 73.37,
+    "fat": 2.93
+  },
+  {
+    "fdc_id": 168899,
+    "name": { "es": "Pasta de maíz en seco", "en": "Dry corn pasta" },
+    "kcal": 357,
+    "protein": 7.46,
+    "carbs": 79.26,
+    "fat": 2.08
+  },
+  {
+    "fdc_id": 2346396,
+    "name": { "es": "Copos de avena secos", "en": "Dry rolled oats" },
+    "kcal": 378.87,
+    "protein": 13.5,
+    "carbs": 68.66,
+    "fat": 5.89
+  },
+  {
+    "fdc_id": 790018,
+    "name": { "es": "Harina de trigo blanca", "en": "White wheat flour" },
+    "kcal": 362,
+    "protein": 12,
+    "carbs": 74.6,
+    "fat": 1.7
+  },
+  {
+    "fdc_id": 790085,
+    "name": { "es": "Harina de trigo integral", "en": "Whole wheat flour" },
+    "kcal": 370,
+    "protein": 15.1,
+    "carbs": 71.2,
+    "fat": 2.73
+  },
+  {
+    "fdc_id": 2261421,
+    "name": { "es": "Harina de avena integral", "en": "Whole oat flour" },
+    "kcal": 386.43,
+    "protein": 13.17,
+    "carbs": 69.92,
+    "fat": 6.31
+  },
+  {
+    "fdc_id": 168874,
+    "name": { "es": "Quinoa en seco", "en": "Dry quinoa" },
+    "kcal": 368,
+    "protein": 14.12,
+    "carbs": 64.16,
+    "fat": 6.07
+  },
+  {
+    "fdc_id": 169699,
+    "name": { "es": "Cuscús en seco", "en": "Dry couscous" },
+    "kcal": 376,
+    "protein": 12.76,
+    "carbs": 77.43,
+    "fat": 0.64
+  },
+  {
+    "fdc_id": 172675,
+    "name": { "es": "Pan blanco tipo baguette", "en": "French-style white bread" },
+    "kcal": 272,
+    "protein": 10.75,
+    "carbs": 51.88,
+    "fat": 2.42
+  },
+  {
+    "fdc_id": 172688,
+    "name": { "es": "Pan integral de trigo", "en": "Whole wheat bread" },
+    "kcal": 252,
+    "protein": 12.45,
+    "carbs": 42.71,
+    "fat": 3.5
+  },
+  {
+    "fdc_id": 172684,
+    "name": { "es": "Pan de centeno", "en": "Rye bread" },
+    "kcal": 259,
+    "protein": 8.5,
+    "carbs": 48.3,
+    "fat": 3.3
+  },
+  {
+    "fdc_id": 2346403,
+    "name": { "es": "Patata amarilla cruda sin piel", "en": "Raw peeled yellow potato" },
+    "kcal": 71.58,
+    "protein": 1.81,
+    "carbs": 15.96,
+    "fat": 0.26
+  },
+  {
+    "fdc_id": 2346404,
+    "name": { "es": "Boniato naranja crudo sin piel", "en": "Raw peeled orange sweet potato" },
+    "kcal": 77.36,
+    "protein": 1.58,
+    "carbs": 17.33,
+    "fat": 0.38
+  },
+  {
+    "fdc_id": 169697,
+    "name": { "es": "Harina de maíz amarilla integral", "en": "Whole-grain yellow cornmeal" },
+    "kcal": 362,
+    "protein": 8.12,
+    "carbs": 76.89,
+    "fat": 3.59
+  },
+  {
+    "fdc_id": 169698,
+    "name": { "es": "Almidón de maíz", "en": "Cornstarch" },
+    "kcal": 381,
+    "protein": 0.26,
+    "carbs": 91.27,
+    "fat": 0.05
+  },
+  {
+    "fdc_id": 2644283,
+    "name": { "es": "Lentejas secas", "en": "Dry lentils" },
+    "kcal": 350.93,
+    "protein": 23.57,
+    "carbs": 62.17,
+    "fat": 1.93
+  },
+  {
+    "fdc_id": 2644282,
+    "name": { "es": "Garbanzos secos", "en": "Dry chickpeas" },
+    "kcal": 371.99,
+    "protein": 21.28,
+    "carbs": 60.36,
+    "fat": 6.27
+  },
+  {
+    "fdc_id": 175202,
+    "name": { "es": "Alubias blancas secas", "en": "Dry white beans" },
+    "kcal": 333,
+    "protein": 23.36,
+    "carbs": 60.27,
+    "fat": 0.85
+  },
+  {
+    "fdc_id": 173734,
+    "name": { "es": "Alubias negras secas", "en": "Dry black beans" },
+    "kcal": 341,
+    "protein": 21.6,
+    "carbs": 62.36,
+    "fat": 1.42
+  },
+  {
+    "fdc_id": 173744,
+    "name": { "es": "Alubias rojas secas", "en": "Dry red kidney beans" },
+    "kcal": 337,
+    "protein": 22.53,
+    "carbs": 61.29,
+    "fat": 1.06
+  },
+  {
+    "fdc_id": 174270,
+    "name": { "es": "Soja en grano seca", "en": "Dry soybeans" },
+    "kcal": 446,
+    "protein": 36.49,
+    "carbs": 30.16,
+    "fat": 19.94
+  },
+  {
+    "fdc_id": 172428,
+    "name": { "es": "Guisantes verdes partidos secos", "en": "Dry split green peas" },
+    "kcal": 364,
+    "protein": 23.12,
+    "carbs": 61.63,
+    "fat": 3.89
+  },
+  {
+    "fdc_id": 175205,
+    "name": { "es": "Habas secas", "en": "Dry fava beans" },
+    "kcal": 341,
+    "protein": 26.12,
+    "carbs": 58.29,
+    "fat": 1.53
+  },
+  {
+    "fdc_id": 170457,
+    "name": { "es": "Tomate rojo", "en": "Red tomato" },
+    "kcal": 18,
+    "protein": 0.88,
+    "carbs": 3.89,
+    "fat": 0.2
+  },
+  {
+    "fdc_id": 170000,
+    "name": { "es": "Cebolla", "en": "Onion" },
+    "kcal": 40,
+    "protein": 1.1,
+    "carbs": 9.34,
+    "fat": 0.1
+  },
+  {
+    "fdc_id": 1104647,
+    "name": { "es": "Ajo", "en": "Garlic" },
+    "kcal": 143,
+    "protein": 6.62,
+    "carbs": 28.2,
+    "fat": 0.38
+  },
+  {
+    "fdc_id": 170393,
+    "name": { "es": "Zanahoria", "en": "Carrot" },
+    "kcal": 41,
+    "protein": 0.93,
+    "carbs": 9.58,
+    "fat": 0.24
+  },
+  {
     "fdc_id": 170379,
-    "name": { "es": "Brócoli crudo", "en": "Raw broccoli" },
+    "name": { "es": "Brócoli", "en": "Broccoli" },
     "kcal": 34,
     "protein": 2.82,
     "carbs": 6.64,
     "fat": 0.37
   },
   {
-    "fdc_id": 170457,
-    "name": { "es": "Tomate crudo", "en": "Raw tomato" },
-    "kcal": 18,
-    "protein": 0.88,
-    "carbs": 3.89,
+    "fdc_id": 2685573,
+    "name": { "es": "Coliflor", "en": "Cauliflower" },
+    "kcal": 22.85,
+    "protein": 1.64,
+    "carbs": 4.72,
+    "fat": 0.24
+  },
+  {
+    "fdc_id": 169291,
+    "name": { "es": "Calabacín con piel", "en": "Zucchini with skin" },
+    "kcal": 17,
+    "protein": 1.21,
+    "carbs": 3.11,
+    "fat": 0.32
+  },
+  {
+    "fdc_id": 2685577,
+    "name": { "es": "Berenjena", "en": "Eggplant" },
+    "kcal": 22.36,
+    "protein": 0.85,
+    "carbs": 5.4,
+    "fat": 0.12
+  },
+  {
+    "fdc_id": 2346406,
+    "name": { "es": "Pepino con piel", "en": "Cucumber with skin" },
+    "kcal": 13.93,
+    "protein": 0.63,
+    "carbs": 2.95,
+    "fat": 0.18
+  },
+  {
+    "fdc_id": 746769,
+    "name": { "es": "Lechuga romana", "en": "Romaine lettuce" },
+    "kcal": 17,
+    "protein": 1.24,
+    "carbs": 3.24,
+    "fat": 0.26
+  },
+  {
+    "fdc_id": 168462,
+    "name": { "es": "Espinacas", "en": "Spinach" },
+    "kcal": 23,
+    "protein": 2.86,
+    "carbs": 3.63,
+    "fat": 0.39
+  },
+  {
+    "fdc_id": 170108,
+    "name": { "es": "Pimiento rojo", "en": "Red bell pepper" },
+    "kcal": 26,
+    "protein": 0.99,
+    "carbs": 6.03,
+    "fat": 0.3
+  },
+  {
+    "fdc_id": 170427,
+    "name": { "es": "Pimiento verde", "en": "Green bell pepper" },
+    "kcal": 20,
+    "protein": 0.86,
+    "carbs": 4.64,
+    "fat": 0.17
+  },
+  {
+    "fdc_id": 169251,
+    "name": { "es": "Champiñones blancos", "en": "White button mushrooms" },
+    "kcal": 22,
+    "protein": 3.09,
+    "carbs": 3.26,
+    "fat": 0.34
+  },
+  {
+    "fdc_id": 168389,
+    "name": { "es": "Espárragos crudos", "en": "Raw asparagus" },
+    "kcal": 20,
+    "protein": 2.2,
+    "carbs": 3.88,
+    "fat": 0.12
+  },
+  {
+    "fdc_id": 2346400,
+    "name": { "es": "Judías verdes crudas", "en": "Raw green beans" },
+    "kcal": 33.57,
+    "protein": 1.97,
+    "carbs": 7.41,
+    "fat": 0.28
+  },
+  {
+    "fdc_id": 168448,
+    "name": { "es": "Calabaza cruda", "en": "Raw pumpkin" },
+    "kcal": 26,
+    "protein": 1,
+    "carbs": 6.5,
+    "fat": 0.1
+  },
+  {
+    "fdc_id": 169975,
+    "name": { "es": "Repollo", "en": "Cabbage" },
+    "kcal": 25,
+    "protein": 1.28,
+    "carbs": 5.8,
+    "fat": 0.1
+  },
+  {
+    "fdc_id": 169246,
+    "name": { "es": "Puerro", "en": "Leek" },
+    "kcal": 61,
+    "protein": 1.5,
+    "carbs": 14.15,
+    "fat": 0.3
+  },
+  {
+    "fdc_id": 173944,
+    "name": { "es": "Plátano", "en": "Banana" },
+    "kcal": 89,
+    "protein": 1.09,
+    "carbs": 22.84,
+    "fat": 0.33
+  },
+  {
+    "fdc_id": 171688,
+    "name": { "es": "Manzana con piel", "en": "Apple with skin" },
+    "kcal": 52,
+    "protein": 0.26,
+    "carbs": 13.81,
+    "fat": 0.17
+  },
+  {
+    "fdc_id": 169097,
+    "name": { "es": "Naranja", "en": "Orange" },
+    "kcal": 47,
+    "protein": 0.94,
+    "carbs": 11.75,
+    "fat": 0.12
+  },
+  {
+    "fdc_id": 169105,
+    "name": { "es": "Mandarina", "en": "Mandarin orange" },
+    "kcal": 53,
+    "protein": 0.81,
+    "carbs": 13.34,
+    "fat": 0.31
+  },
+  {
+    "fdc_id": 169118,
+    "name": { "es": "Pera", "en": "Pear" },
+    "kcal": 57,
+    "protein": 0.36,
+    "carbs": 15.23,
+    "fat": 0.14
+  },
+  {
+    "fdc_id": 327046,
+    "name": { "es": "Kiwi verde", "en": "Green kiwifruit" },
+    "kcal": 58,
+    "protein": 1.06,
+    "carbs": 14,
+    "fat": 0.44
+  },
+  {
+    "fdc_id": 2346409,
+    "name": { "es": "Fresa", "en": "Strawberry" },
+    "kcal": 32.67,
+    "protein": 0.64,
+    "carbs": 7.96,
+    "fat": 0.22
+  },
+  {
+    "fdc_id": 2346411,
+    "name": { "es": "Arándanos azules", "en": "Blueberries" },
+    "kcal": 57.38,
+    "protein": 0.7,
+    "carbs": 14.57,
+    "fat": 0.31
+  },
+  {
+    "fdc_id": 2346410,
+    "name": { "es": "Frambuesa", "en": "Raspberry" },
+    "kcal": 51.41,
+    "protein": 1.01,
+    "carbs": 12.9,
+    "fat": 0.19
+  },
+  {
+    "fdc_id": 167765,
+    "name": { "es": "Sandía", "en": "Watermelon" },
+    "kcal": 30,
+    "protein": 0.61,
+    "carbs": 7.55,
+    "fat": 0.15
+  },
+  {
+    "fdc_id": 169911,
+    "name": { "es": "Melón honeydew (de pulpa verde)", "en": "Honeydew melon" },
+    "kcal": 36,
+    "protein": 0.54,
+    "carbs": 9.09,
+    "fat": 0.14
+  },
+  {
+    "fdc_id": 2346398,
+    "name": { "es": "Piña", "en": "Pineapple" },
+    "kcal": 54.05,
+    "protein": 0.46,
+    "carbs": 14.09,
+    "fat": 0.21
+  },
+  {
+    "fdc_id": 169910,
+    "name": { "es": "Mango", "en": "Mango" },
+    "kcal": 60,
+    "protein": 0.82,
+    "carbs": 14.98,
+    "fat": 0.38
+  },
+  {
+    "fdc_id": 325430,
+    "name": { "es": "Melocotón amarillo", "en": "Yellow peach" },
+    "kcal": 42,
+    "protein": 0.91,
+    "carbs": 10.1,
+    "fat": 0.27
+  },
+  {
+    "fdc_id": 174683,
+    "name": { "es": "Uvas de mesa", "en": "Table grapes" },
+    "kcal": 69,
+    "protein": 0.72,
+    "carbs": 18.1,
+    "fat": 0.16
+  },
+  {
+    "fdc_id": 171705,
+    "name": { "es": "Aguacate", "en": "Avocado" },
+    "kcal": 160,
+    "protein": 2,
+    "carbs": 8.53,
+    "fat": 14.66
+  },
+  {
+    "fdc_id": 167746,
+    "name": { "es": "Limón sin piel", "en": "Peeled lemon" },
+    "kcal": 29,
+    "protein": 1.1,
+    "carbs": 9.32,
+    "fat": 0.3
+  },
+  {
+    "fdc_id": 171719,
+    "name": { "es": "Cerezas dulces", "en": "Sweet cherries" },
+    "kcal": 63,
+    "protein": 1.06,
+    "carbs": 16.01,
     "fat": 0.2
+  },
+  {
+    "fdc_id": 2346393,
+    "name": { "es": "Almendras crudas", "en": "Raw almonds" },
+    "kcal": 583.6,
+    "protein": 21.45,
+    "carbs": 20.03,
+    "fat": 51.09
+  },
+  {
+    "fdc_id": 2346394,
+    "name": { "es": "Nueces crudas", "en": "Raw walnuts" },
+    "kcal": 678.66,
+    "protein": 14.56,
+    "carbs": 10.91,
+    "fat": 69.74
+  },
+  {
+    "fdc_id": 2515375,
+    "name": { "es": "Avellanas crudas", "en": "Raw hazelnuts" },
+    "kcal": 602.39,
+    "protein": 13.49,
+    "carbs": 26.5,
+    "fat": 53.49
+  },
+  {
+    "fdc_id": 170162,
+    "name": { "es": "Anacardos crudos", "en": "Raw cashews" },
+    "kcal": 553,
+    "protein": 18.22,
+    "carbs": 30.19,
+    "fat": 43.85
+  },
+  {
+    "fdc_id": 2515379,
+    "name": { "es": "Pistachos crudos", "en": "Raw pistachios" },
+    "kcal": 560.69,
+    "protein": 20.51,
+    "carbs": 27.69,
+    "fat": 45.02
+  },
+  {
+    "fdc_id": 172430,
+    "name": { "es": "Cacahuetes crudos", "en": "Raw peanuts" },
+    "kcal": 567,
+    "protein": 25.8,
+    "carbs": 16.13,
+    "fat": 49.24
+  },
+  {
+    "fdc_id": 2346392,
+    "name": { "es": "Piñones crudos", "en": "Raw pine nuts" },
+    "kcal": 642.99,
+    "protein": 15.7,
+    "carbs": 18.59,
+    "fat": 61.27
+  },
+  {
+    "fdc_id": 170554,
+    "name": { "es": "Semillas de chía secas", "en": "Dry chia seeds" },
+    "kcal": 486,
+    "protein": 16.54,
+    "carbs": 42.12,
+    "fat": 30.74
+  },
+  {
+    "fdc_id": 169414,
+    "name": { "es": "Semillas de lino", "en": "Flaxseeds" },
+    "kcal": 534,
+    "protein": 18.29,
+    "carbs": 28.88,
+    "fat": 42.16
+  },
+  {
+    "fdc_id": 2515381,
+    "name": { "es": "Pipas de girasol crudas peladas", "en": "Raw hulled sunflower seeds" },
+    "kcal": 570.65,
+    "protein": 18.87,
+    "carbs": 24.5,
+    "fat": 48.44
+  },
+  {
+    "fdc_id": 170556,
+    "name": { "es": "Pipas de calabaza secas peladas", "en": "Dry hulled pumpkin seeds" },
+    "kcal": 559,
+    "protein": 30.23,
+    "carbs": 10.71,
+    "fat": 49.05
   },
   {
     "fdc_id": 171413,
@@ -158,5 +1182,21 @@
     "protein": 0,
     "carbs": 0,
     "fat": 100
+  },
+  {
+    "fdc_id": 171025,
+    "name": { "es": "Aceite de girasol", "en": "Sunflower oil" },
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100
+  },
+  {
+    "fdc_id": 173430,
+    "name": { "es": "Mantequilla sin sal", "en": "Unsalted butter" },
+    "kcal": 717,
+    "protein": 0.85,
+    "carbs": 0.06,
+    "fat": 81.11
   }
 ]

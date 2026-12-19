@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 
 import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
 import { useLogout } from "@/features/auth/hooks/useLogout";
+import { DefaultFoodsImport } from "@/features/foods/components/DefaultFoodsImport";
+import { useImportDefaultFoods } from "@/features/foods/hooks/useImportDefaultFoods";
 import { ApiErrorMessage } from "@/shared/components/ApiErrorMessage";
 
 import { AccountSettingsForm } from "../components/AccountSettingsForm";
@@ -24,6 +26,7 @@ export function SettingsPage() {
   } = useCurrentUser();
   const accountsQuery = useOAuthAccounts();
   const patchMutation = usePatchCurrentUser();
+  const importMutation = useImportDefaultFoods();
   const deleteOAuthAccountMutation = useDeleteOAuthAccount();
   const logoutMutation = useLogout();
   const revokeAllMutation = useRevokeAllSessions();
@@ -93,6 +96,29 @@ export function SettingsPage() {
             </div>
           </div>
         </section>
+
+        {currentUser && !currentUser.default_foods_imported ? (
+          <section
+            aria-labelledby="settings-default-foods-title"
+            className="mt-layout-section rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border"
+          >
+            <h2
+              className="text-text-primary text-xl font-bold tracking-tight"
+              id="settings-default-foods-title"
+            >
+              {t("import.title", { ns: "foods" })}
+            </h2>
+            <DefaultFoodsImport
+              error={importMutation.error}
+              isImporting={importMutation.isImporting}
+              onImport={importMutation.importDefaultFoods}
+            />
+          </section>
+        ) : importMutation.importedCount ? (
+          <p className="text-status-success mt-layout-section text-sm font-bold" role="status">
+            {t("import.success", { ns: "foods", count: importMutation.importedCount })}
+          </p>
+        ) : null}
 
         <div className="mt-layout-section border-border-subtle gap-layout-section pt-layout-section grid border-t lg:grid-cols-2">
           <section className="rounded-dashboard-panel border-border-subtle bg-surface-soft p-layout-card-compact border">

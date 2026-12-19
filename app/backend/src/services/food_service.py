@@ -14,7 +14,6 @@ from src.interfaces.protocols.food_repo_interface import FoodRepo
 
 
 def _load_default_foods(language: str) -> list[FoodCreateIn]:
-    # USDA FoodData Central, SR Legacy. Nutrients are per 100 g of edible food.
     path = Path(__file__).resolve().parents[1] / "catalogs" / "default_foods.json"
     with path.open(encoding="utf-8") as file:
         catalog = json.load(file, parse_float=Decimal, parse_int=Decimal)

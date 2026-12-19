@@ -39,6 +39,7 @@ describe("auth query hooks", () => {
       protein_objective: "120",
       carbs_objective: "250",
       fat_objective: "70",
+      default_foods_imported: false,
     };
     vi.mocked(getCurrentUser).mockResolvedValue(user);
 
