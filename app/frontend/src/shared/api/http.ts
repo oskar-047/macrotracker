@@ -19,7 +19,7 @@ export async function http<T>(url: string, options: HttpOptions = {}): Promise<T
   });
 
   if (!response.ok) {
-    let errorBody: unknown = null;
+    let errorBody: unknown;
 
     try {
       errorBody = await response.json();
