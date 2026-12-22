@@ -6,8 +6,10 @@ import { useCreateFood } from "./useCreateFood";
 import { useDeleteFood } from "./useDeleteFood";
 import { usePatchFood } from "./usePatchFood";
 
-const trigger = vi.fn((_arg: unknown): Promise<unknown> => Promise.resolve());
-const mutate = vi.fn((_matches: (key: unknown) => boolean) => Promise.resolve());
+const trigger = vi.fn<(arg: unknown) => Promise<unknown>>(() => Promise.resolve());
+const mutate = vi.fn<(matches: (key: unknown) => boolean) => Promise<void>>(() =>
+  Promise.resolve(),
+);
 let mockError: Error | undefined;
 let mockIsMutating = false;
 
