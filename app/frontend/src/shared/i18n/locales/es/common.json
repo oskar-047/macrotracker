@@ -60,8 +60,12 @@
   "footer.register_meal": "Registrar comida",
   "footer.register_weight": "Registrar peso",
   "footer.statistics": "Estadísticas",
-  "footer.not_available": "no disponible",
   "footer.made_by": "Creado por {{name}}",
+  "statistics.range_label": "Periodo",
+  "statistics.range_days": "{{count}} días",
+  "statistics.range_custom": "Personalizado",
+  "statistics.custom_days_label": "Número de días",
+  "statistics.loading": "Cargando evolución…",
   "pagination.previous": "Anterior",
   "pagination.next": "Siguiente",
   "pagination.status": "Página {{page}} de {{total}}"

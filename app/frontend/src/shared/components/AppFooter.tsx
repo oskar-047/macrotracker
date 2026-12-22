@@ -3,10 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import { getDateOrToday } from "@/shared/lib/date/getLocalDateString";
 
-const actionLayoutClassName =
-  "flex min-h-control-icon items-center justify-center gap-2 rounded-dashboard-control px-2 text-xs font-bold sm:text-sm";
-const interactiveActionClassName = `${actionLayoutClassName} focus-visible:outline-accent cursor-pointer transition hover:scale-[1.02] active:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2`;
-const unavailableActionClassName = `${actionLayoutClassName} cursor-default text-text-muted opacity-70`;
+const interactiveActionClassName =
+  "flex min-h-control-icon items-center justify-center gap-2 rounded-dashboard-control px-2 text-xs font-bold sm:text-sm focus-visible:outline-accent cursor-pointer transition hover:scale-[1.02] active:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2";
 
 function getActionClassName(isActive: boolean): string {
   const stateClassName = isActive
@@ -38,13 +36,10 @@ export function AppFooter() {
           <ScaleIcon />
           <span>{t("footer.register_weight")}</span>
         </NavLink>
-        <button className={unavailableActionClassName} disabled type="button">
+        <NavLink className={({ isActive }) => getActionClassName(isActive)} end to="/statistics">
           <StatisticsIcon />
-          <span>
-            {t("footer.statistics")}{" "}
-            <span className="text-xs font-normal">({t("footer.not_available")})</span>
-          </span>
-        </button>
+          <span>{t("footer.statistics")}</span>
+        </NavLink>
       </nav>
       <p className="text-text-muted pointer-events-none fixed bottom-1 left-2 text-xs leading-none opacity-70">
         v0.1.0-beta.3

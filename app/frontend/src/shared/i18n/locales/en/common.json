@@ -60,8 +60,12 @@
   "footer.register_meal": "Record meal",
   "footer.register_weight": "Record weight",
   "footer.statistics": "Statistics",
-  "footer.not_available": "not available",
   "footer.made_by": "Made by {{name}}",
+  "statistics.range_label": "Period",
+  "statistics.range_days": "{{count}} days",
+  "statistics.range_custom": "Custom",
+  "statistics.custom_days_label": "Number of days",
+  "statistics.loading": "Loading progress…",
   "pagination.previous": "Previous",
   "pagination.next": "Next",
   "pagination.status": "Page {{page}} of {{total}}"

@@ -22,7 +22,7 @@
   --spacing-chart-nutrition-row-gap: var(--size-chart-nutrition-row-gap);
   --spacing-chart-nutrition-section-gap: var(--size-chart-nutrition-section-gap);
   --spacing-layout-nutrition-card-inline: var(--size-layout-nutrition-card-inline);
-  --spacing-chart-weight: var(--size-chart-weight);
+  --spacing-stats-chart: var(--size-stats-chart);
   --radius-dashboard-card: var(--radius-dashboard-card);
   --radius-dashboard-control: var(--radius-dashboard-control);
   --radius-dashboard-panel: var(--radius-dashboard-panel);
@@ -72,7 +72,7 @@
   --size-chart-nutrition-row-gap: 0.5rem;
   --size-chart-nutrition-section-gap: 2rem;
   --size-layout-nutrition-card-inline: 0.75rem;
-  --size-chart-weight: 18rem;
+  --size-stats-chart: 18rem;
   --radius-dashboard-card: 1.375rem;
   --radius-dashboard-control: 0.875rem;
   --radius-dashboard-panel: 1.375rem;
@@ -113,7 +113,7 @@
     --size-layout-card-compact: 1.625rem;
     --size-layout-card-dense: 1rem;
     --size-chart-nutrition-calorie-ring: 13.125rem;
-    --size-chart-weight: 22rem;
+    --size-stats-chart: 22rem;
     --size-auth-google-button: 3rem;
     --size-auth-google-button-inline: 0.9rem;
     --size-auth-google-button-max-width: 30rem;

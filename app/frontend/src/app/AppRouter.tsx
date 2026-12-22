@@ -9,6 +9,7 @@ import { ConsentPage } from "@/features/auth/pages/ConsentPage";
 import { AuthErrorPage } from "@/features/auth/pages/AuthErrorPage";
 import { SessionExpiredPage } from "@/features/auth/pages/SessionExpiredPage";
 import { HomePage } from "@/features/days/pages/HomePage";
+import { StatisticsPage } from "@/features/days/pages/StatisticsPage";
 import { WelcomePage } from "@/features/foods/pages/WelcomePage";
 import { FoodsRouter } from "@/features/foods/router";
 import { SettingsPage } from "@/features/settings/pages/SettingsPage";
@@ -39,6 +40,7 @@ export function AppRouter() {
           <Route element={<WelcomePage />} path="/welcome" />
           <Route element={<FoodsRouter />} path="/foods/*" />
           <Route element={<WeightsRouter />} path="/weight/*" />
+          <Route element={<StatisticsPage />} path="/statistics" />
           <Route element={<SettingsPage />} path="/settings" />
           <Route element={<DeleteAccountPage />} path="/settings/delete-account" />
           <Route element={<ExportDataPage />} path="/settings/export-data" />
