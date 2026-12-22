@@ -263,7 +263,7 @@ class TestListWeights:
             weight_date=date(2026, 9, 20),
         )
 
-        result = weight_repo.list_weights(persisted_user.id, WeightFilters())
+        result = weight_repo.list(persisted_user.id, WeightFilters())
 
         assert [item.date for item in result.items] == [
             date(2026, 9, 19),
@@ -291,7 +291,7 @@ class TestListWeights:
             to_date=date(2026, 9, 18),
         )
 
-        result = weight_repo.list_weights(persisted_user.id, filters)
+        result = weight_repo.list(persisted_user.id, filters)
 
         assert [item.date for item in result.items] == [date(2026, 9, 17)]
         assert result.page == 2

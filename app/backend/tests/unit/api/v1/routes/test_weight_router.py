@@ -130,7 +130,7 @@ class TestListWeights:
         weight_service: Mock,
         weight: Weight,
     ) -> None:
-        weight_service.list_weights.return_value = WeightListOut(
+        weight_service.list.return_value = WeightListOut(
             items=[weight],
             page=1,
             per_page=20,
@@ -144,14 +144,14 @@ class TestListWeights:
         assert response.json()["per_page"] == 20
         assert response.json()["total"] == 1
         assert_weight_response(response.json()["items"][0], weight)
-        weight_service.list_weights.assert_called_once_with(USER_ID, WeightFilters())
+        weight_service.list.assert_called_once_with(USER_ID, WeightFilters())
 
     def test_maps_custom_filters(
         self,
         client: TestClient,
         weight_service: Mock,
     ) -> None:
-        weight_service.list_weights.return_value = WeightListOut(
+        weight_service.list.return_value = WeightListOut(
             items=[],
             page=2,
             per_page=10,
@@ -170,7 +170,7 @@ class TestListWeights:
 
         assert response.status_code == 200
         assert response.json() == {"items": [], "page": 2, "per_page": 10, "total": 0}
-        weight_service.list_weights.assert_called_once_with(
+        weight_service.list.assert_called_once_with(
             USER_ID,
             WeightFilters(
                 page=2,
@@ -188,7 +188,7 @@ class TestListWeights:
         response = client.get("/api/v1/weights", params={"per_page": 101})
 
         assert response.status_code == 422
-        weight_service.list_weights.assert_not_called()
+        weight_service.list.assert_not_called()
 
 
 # === GET /api/v1/weights/{weight_id} ===

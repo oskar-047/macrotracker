@@ -184,7 +184,7 @@ class TestListMeals:
         meal_service: Mock,
         meal: Meal,
     ) -> None:
-        meal_service.list_meals.return_value = MealListOut(
+        meal_service.list.return_value = MealListOut(
             items=[meal],
             page=1,
             per_page=20,
@@ -198,14 +198,14 @@ class TestListMeals:
         assert response.json()["per_page"] == 20
         assert response.json()["total"] == 1
         assert_meal_response(response.json()["items"][0], meal)
-        meal_service.list_meals.assert_called_once_with(USER_ID, MealFilters())
+        meal_service.list.assert_called_once_with(USER_ID, MealFilters())
 
     def test_maps_custom_filters(
         self,
         client: TestClient,
         meal_service: Mock,
     ) -> None:
-        meal_service.list_meals.return_value = MealListOut(
+        meal_service.list.return_value = MealListOut(
             items=[],
             page=2,
             per_page=10,
@@ -229,7 +229,7 @@ class TestListMeals:
             "per_page": 10,
             "total": 0,
         }
-        meal_service.list_meals.assert_called_once_with(
+        meal_service.list.assert_called_once_with(
             USER_ID,
             MealFilters(
                 page=2,
@@ -247,7 +247,7 @@ class TestListMeals:
         response = client.get("/api/v1/meals", params={"per_page": 101})
 
         assert response.status_code == 422
-        meal_service.list_meals.assert_not_called()
+        meal_service.list.assert_not_called()
 
 
 # === GET /api/v1/meals/{meal_id} ===

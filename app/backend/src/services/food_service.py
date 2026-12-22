@@ -56,8 +56,8 @@ class FoodService:
             raise EntityNotFoundError("Food", food_id)
         return food
 
-    def list_foods(self, user_id: int, filters: FoodFilters) -> FoodListOut:
-        return self._food_repo.list_foods(user_id, filters)
+    def list(self, user_id: int, filters: FoodFilters) -> FoodListOut:
+        return self._food_repo.list(user_id, filters)
 
     def update(self, user_id: int, food_id: int, data: FoodUpdateIn) -> Food:
         food = self._food_repo.update(user_id, food_id, data)

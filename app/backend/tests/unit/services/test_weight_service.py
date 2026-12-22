@@ -117,12 +117,12 @@ class TestListWeights:
             to_date=date(2026, 9, 30),
         )
         expected = WeightListOut(items=[weight], page=2, per_page=5, total=6)
-        weight_repo.list_weights.return_value = expected
+        weight_repo.list.return_value = expected
 
-        result = weight_service.list_weights(USER_ID, filters)
+        result = weight_service.list(USER_ID, filters)
 
         assert result == expected
-        weight_repo.list_weights.assert_called_once_with(USER_ID, filters)
+        weight_repo.list.assert_called_once_with(USER_ID, filters)
 
 
 # === DELETE ===

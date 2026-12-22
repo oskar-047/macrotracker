@@ -174,7 +174,7 @@ class TestListOAuthAccounts:
             subject="other-subject",
         )
 
-        result = oauth_account_repo.list_by_user_id(persisted_user.id)
+        result = oauth_account_repo.list(persisted_user.id)
 
         assert [account.id for account in result] == [first.id, second.id]
 

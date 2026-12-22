@@ -1,3 +1,5 @@
+import builtins
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from src.db.models.oauth_account_orm import OAuthAccount as OrmOAuthAccount
@@ -29,7 +31,7 @@ class PostgresOAuthAccountRepo(OAuthAccountRepo):
         )
         return self._db.execute(stmt).scalar_one_or_none()
 
-    def list_by_user_id(self, user_id: int) -> list[OAuthAccount]:
+    def list(self, user_id: int) -> builtins.list[OAuthAccount]:
         stmt = (
             select(OrmOAuthAccount)
             .where(OrmOAuthAccount.user_id == user_id)
@@ -38,7 +40,7 @@ class PostgresOAuthAccountRepo(OAuthAccountRepo):
         models = self._db.execute(stmt).scalars().all()
         return [self._map_orm_to_domain(model) for model in models]
 
-    def list_by_user_id_for_update(self, user_id: int) -> list[OAuthAccount]:
+    def list_for_update(self, user_id: int) -> builtins.list[OAuthAccount]:
         stmt = (
             select(OrmOAuthAccount)
             .where(OrmOAuthAccount.user_id == user_id)

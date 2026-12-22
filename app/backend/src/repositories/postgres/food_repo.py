@@ -58,7 +58,7 @@ class PostgresFoodRepo(FoodRepo):
             return None
         return self._map_orm_to_domain(model)
 
-    def list_foods(self, user_id: int, filters: FoodFilters) -> FoodListOut:
+    def list(self, user_id: int, filters: FoodFilters) -> FoodListOut:
         conditions = [OrmFood.user_id == user_id]
         if not filters.include_deleted:
             conditions.append(OrmFood.deleted_at.is_(None))

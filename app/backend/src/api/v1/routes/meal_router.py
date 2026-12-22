@@ -65,7 +65,7 @@ def list_meals(
     user_id: AuthenticatedUserId,
     service: Annotated[MealService, Depends(get_meal_service)],
 ) -> MealListResponse:
-    result = service.list_meals(user_id, map_list_query_to_domain(filters))
+    result = service.list(user_id, map_list_query_to_domain(filters))
     return map_domain_list_to_response(result)
 
 

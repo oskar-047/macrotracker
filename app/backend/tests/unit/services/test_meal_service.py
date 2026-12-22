@@ -149,12 +149,12 @@ class TestListMeals:
             to_date=date(2026, 9, 30),
         )
         expected = MealListOut(items=[meal], page=2, per_page=5, total=6)
-        meal_repo.list_meals.return_value = expected
+        meal_repo.list.return_value = expected
 
-        result = meal_service.list_meals(USER_ID, filters)
+        result = meal_service.list(USER_ID, filters)
 
         assert result == expected
-        meal_repo.list_meals.assert_called_once_with(USER_ID, filters)
+        meal_repo.list.assert_called_once_with(USER_ID, filters)
 
 
 # === UPDATE ===

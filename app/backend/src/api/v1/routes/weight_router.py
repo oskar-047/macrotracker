@@ -64,7 +64,7 @@ def list_weights(
     user_id: AuthenticatedUserId,
     service: Annotated[WeightService, Depends(get_weight_service)],
 ) -> WeightListResponse:
-    result = service.list_weights(user_id, map_list_query_to_domain(filters))
+    result = service.list(user_id, map_list_query_to_domain(filters))
     return map_domain_list_to_response(result)
 
 

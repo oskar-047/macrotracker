@@ -35,7 +35,7 @@ class PostgresMealRepo(MealRepo):
             return None
         return self._map_orm_to_domain(model)
 
-    def list_meals(self, user_id: int, filters: MealFilters) -> MealListOut:
+    def list(self, user_id: int, filters: MealFilters) -> MealListOut:
         conditions = [OrmMeal.user_id == user_id]
         if filters.from_date is not None:
             conditions.append(OrmMeal.meal_date >= filters.from_date)

@@ -93,7 +93,7 @@ def list_foods(
     user_id: AuthenticatedUserId,
     service: Annotated[FoodService, Depends(get_food_service)],
 ) -> FoodListResponse:
-    result = service.list_foods(user_id, map_list_query_to_domain(filters))
+    result = service.list(user_id, map_list_query_to_domain(filters))
     return map_domain_list_to_response(result)
 
 

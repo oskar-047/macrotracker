@@ -111,12 +111,12 @@ class TestListFoods:
     ) -> None:
         filters = FoodFilters()
         expected = FoodListOut(items=[food], page=1, per_page=20, total=1)
-        food_repo.list_foods.return_value = expected
+        food_repo.list.return_value = expected
 
-        result = food_service.list_foods(USER_ID, filters)
+        result = food_service.list(USER_ID, filters)
 
         assert result == expected
-        food_repo.list_foods.assert_called_once_with(USER_ID, filters)
+        food_repo.list.assert_called_once_with(USER_ID, filters)
 
 
 # === UPDATE ===

@@ -65,7 +65,7 @@ class TestListOAuthAccounts:
         oauth_account_service: Mock,
         oauth_account: OAuthAccount,
     ) -> None:
-        oauth_account_service.list_by_user_id.return_value = [oauth_account]
+        oauth_account_service.list.return_value = [oauth_account]
 
         response = client.get("/api/v1/oauth-accounts")
 
@@ -79,29 +79,27 @@ class TestListOAuthAccounts:
                 }
             ]
         }
-        oauth_account_service.list_by_user_id.assert_called_once_with(USER_ID)
+        oauth_account_service.list.assert_called_once_with(USER_ID)
 
     def test_returns_empty_list(
         self,
         client: TestClient,
         oauth_account_service: Mock,
     ) -> None:
-        oauth_account_service.list_by_user_id.return_value = []
+        oauth_account_service.list.return_value = []
 
         response = client.get("/api/v1/oauth-accounts")
 
         assert response.status_code == 200
         assert response.json() == {"items": []}
-        oauth_account_service.list_by_user_id.assert_called_once_with(USER_ID)
+        oauth_account_service.list.assert_called_once_with(USER_ID)
 
     def test_returns_not_found_when_user_does_not_exist(
         self,
         client: TestClient,
         oauth_account_service: Mock,
     ) -> None:
-        oauth_account_service.list_by_user_id.side_effect = EntityNotFoundError(
-            "User", USER_ID
-        )
+        oauth_account_service.list.side_effect = EntityNotFoundError("User", USER_ID)
 
         response = client.get("/api/v1/oauth-accounts")
 

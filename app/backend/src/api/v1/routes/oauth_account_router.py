@@ -39,7 +39,7 @@ def list_oauth_accounts(
     user_id: AuthenticatedUserId,
     service: Annotated[OAuthAccountService, Depends(get_oauth_account_service)],
 ) -> OAuthAccountListResponse:
-    accounts = service.list_by_user_id(user_id)
+    accounts = service.list(user_id)
     return map_domain_list_to_response(accounts)
 
 

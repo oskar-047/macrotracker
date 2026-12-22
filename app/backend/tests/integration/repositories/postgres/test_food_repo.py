@@ -220,7 +220,7 @@ class TestListFoods:
         food_factory(user_id=persisted_user.id, name="Deleted", deleted_at=DELETED_AT)
         food_factory(user_id=persisted_other_user.id, name="Other user")
 
-        result = food_repo.list_foods(persisted_user.id, FoodFilters())
+        result = food_repo.list(persisted_user.id, FoodFilters())
 
         assert [food.name for food in result.items] == ["First", "Second"]
         assert result.page == 1
@@ -236,7 +236,7 @@ class TestListFoods:
         food_factory(user_id=persisted_user.id, name="Active")
         food_factory(user_id=persisted_user.id, name="Deleted", deleted_at=DELETED_AT)
 
-        result = food_repo.list_foods(
+        result = food_repo.list(
             persisted_user.id,
             FoodFilters(include_deleted=True),
         )
@@ -288,7 +288,7 @@ class TestListFoods:
             fat=Decimal("1"),
         )
 
-        result = food_repo.list_foods(
+        result = food_repo.list(
             persisted_user.id,
             FoodFilters(sort_by=sort_by, direction=SortDirection.DESC),
         )
@@ -323,7 +323,7 @@ class TestListFoods:
             direction=SortDirection.DESC,
         )
 
-        result = food_repo.list_foods(persisted_user.id, filters)
+        result = food_repo.list(persisted_user.id, filters)
 
         assert [food.name for food in result.items] == ["Low protein"]
         assert result.page == 3
@@ -353,7 +353,7 @@ class TestListFoods:
         food_factory(user_id=persisted_user.id, name="Pechuga de pollo")
         food_factory(user_id=persisted_user.id, name="Manzana")
 
-        result = food_repo.list_foods(
+        result = food_repo.list(
             persisted_user.id,
             FoodFilters(name=name, min_word_similarity=threshold),
         )
@@ -377,7 +377,7 @@ class TestListFoods:
         food_factory(user_id=persisted_other_user.id, name="Rice")
         food_factory(user_id=persisted_user.id, name="Apple")
 
-        result = food_repo.list_foods(
+        result = food_repo.list(
             persisted_user.id,
             FoodFilters(
                 name="rice", min_word_similarity=1, include_deleted=include_deleted
@@ -409,7 +409,7 @@ class TestListFoods:
             user_id=persisted_user.id, name="Arroz cocido", kcal=Decimal("100")
         )
 
-        result = food_repo.list_foods(
+        result = food_repo.list(
             persisted_user.id,
             FoodFilters(name="arroz", sort_by=FoodSortField.KCAL, direction=direction),
         )
@@ -433,7 +433,7 @@ class TestListFoods:
         )
         food_factory(user_id=persisted_user.id, name="Apple")
 
-        result = food_repo.list_foods(
+        result = food_repo.list(
             persisted_user.id,
             FoodFilters(
                 name="rice",

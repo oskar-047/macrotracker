@@ -276,7 +276,7 @@ class TestListMeals:
             meal_date=date(2026, 9, 20),
         )
 
-        result = meal_repo.list_meals(persisted_user.id, MealFilters())
+        result = meal_repo.list(persisted_user.id, MealFilters())
 
         assert [meal.id for meal in result.items] == [newer.id, older.id]
         assert result.page == 1
@@ -303,7 +303,7 @@ class TestListMeals:
             to_date=date(2026, 9, 18),
         )
 
-        result = meal_repo.list_meals(persisted_user.id, filters)
+        result = meal_repo.list(persisted_user.id, filters)
 
         assert [meal.meal_date for meal in result.items] == [date(2026, 9, 17)]
         assert result.page == 2

@@ -161,7 +161,7 @@ class TestListFoods:
         food_service: Mock,
         food: Food,
     ) -> None:
-        food_service.list_foods.return_value = FoodListOut(
+        food_service.list.return_value = FoodListOut(
             items=[food],
             page=1,
             per_page=20,
@@ -175,7 +175,7 @@ class TestListFoods:
         assert response.json()["per_page"] == 20
         assert response.json()["total"] == 1
         assert_food_response(response.json()["items"][0], food)
-        food_service.list_foods.assert_called_once_with(
+        food_service.list.assert_called_once_with(
             USER_ID,
             FoodFilters(sort_by=FoodSortField.NAME, direction=SortDirection.ASC),
         )
@@ -187,7 +187,7 @@ class TestListFoods:
         food_service: Mock,
         sort_by: FoodSortField,
     ) -> None:
-        food_service.list_foods.return_value = FoodListOut(
+        food_service.list.return_value = FoodListOut(
             items=[],
             page=2,
             per_page=10,
@@ -214,7 +214,7 @@ class TestListFoods:
             "per_page": 10,
             "total": 0,
         }
-        food_service.list_foods.assert_called_once_with(
+        food_service.list.assert_called_once_with(
             USER_ID,
             FoodFilters(
                 page=2,
@@ -234,7 +234,7 @@ class TestListFoods:
         food_service: Mock,
         threshold: float | None,
     ) -> None:
-        food_service.list_foods.return_value = FoodListOut(
+        food_service.list.return_value = FoodListOut(
             items=[], page=1, per_page=20, total=0
         )
         params = {"name": "rice"}
@@ -244,7 +244,7 @@ class TestListFoods:
         response = client.get("/api/v1/foods", params=params)
 
         assert response.status_code == 200
-        food_service.list_foods.assert_called_once_with(
+        food_service.list.assert_called_once_with(
             USER_ID,
             FoodFilters(
                 name="rice",
@@ -271,7 +271,7 @@ class TestListFoods:
         response = client.get("/api/v1/foods", params=params)
 
         assert response.status_code == 422
-        food_service.list_foods.assert_not_called()
+        food_service.list.assert_not_called()
 
 
 # === GET /api/v1/foods/{food_id} ===

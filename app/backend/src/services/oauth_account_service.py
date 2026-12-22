@@ -31,13 +31,13 @@ class OAuthAccountService:
             subject,
         )
 
-    def list_by_user_id(self, user_id: int) -> list[OAuthAccount]:
+    def list(self, user_id: int) -> list[OAuthAccount]:
         if self._user_repo.get_by_id(user_id) is None:
             raise EntityNotFoundError("User", user_id)
-        return self._oauth_account_repo.list_by_user_id(user_id)
+        return self._oauth_account_repo.list(user_id)
 
     def delete(self, user_id: int, oauth_account_id: int) -> None:
-        accounts = self._oauth_account_repo.list_by_user_id_for_update(user_id)
+        accounts = self._oauth_account_repo.list_for_update(user_id)
         if not any(account.id == oauth_account_id for account in accounts):
             raise EntityNotFoundError("OAuth account", oauth_account_id)
         if len(accounts) == 1:

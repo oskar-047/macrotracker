@@ -61,7 +61,7 @@ class PostgresWeightRepo(WeightRepo):
             return None
         return self._map_orm_to_domain(model)
 
-    def list_weights(self, user_id: int, filters: WeightFilters) -> WeightListOut:
+    def list(self, user_id: int, filters: WeightFilters) -> WeightListOut:
         conditions = [OrmWeight.user_id == user_id]
         if filters.from_date is not None:
             conditions.append(OrmWeight.date >= filters.from_date)

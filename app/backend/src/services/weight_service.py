@@ -26,8 +26,8 @@ class WeightService:
     def try_get_by_date(self, user_id: int, weight_date: date) -> Weight | None:
         return self._weight_repo.get_by_date(user_id, weight_date)
 
-    def list_weights(self, user_id: int, filters: WeightFilters) -> WeightListOut:
-        return self._weight_repo.list_weights(user_id, filters)
+    def list(self, user_id: int, filters: WeightFilters) -> WeightListOut:
+        return self._weight_repo.list(user_id, filters)
 
     def delete(self, user_id: int, weight_id: int) -> None:
         if not self._weight_repo.delete(user_id, weight_id):

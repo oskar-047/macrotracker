@@ -125,7 +125,7 @@ class TestTryGetUserIdByProviderSubject:
 # === LIST BY USER ID ===
 
 
-class TestListOAuthAccountsByUserId:
+class TestListOAuthAccounts:
     def test_lists_oauth_accounts(
         self,
         oauth_account_service: OAuthAccountService,
@@ -136,13 +136,13 @@ class TestListOAuthAccountsByUserId:
     ) -> None:
         user_repo.get_by_id.return_value = user
         expected = [oauth_account]
-        oauth_account_repo.list_by_user_id.return_value = expected
+        oauth_account_repo.list.return_value = expected
 
-        result = oauth_account_service.list_by_user_id(USER_ID)
+        result = oauth_account_service.list(USER_ID)
 
         assert result == expected
         user_repo.get_by_id.assert_called_once_with(USER_ID)
-        oauth_account_repo.list_by_user_id.assert_called_once_with(USER_ID)
+        oauth_account_repo.list.assert_called_once_with(USER_ID)
 
     def test_raises_not_found_when_user_does_not_exist(
         self,
@@ -153,12 +153,12 @@ class TestListOAuthAccountsByUserId:
         user_repo.get_by_id.return_value = None
 
         with pytest.raises(EntityNotFoundError) as exc_info:
-            oauth_account_service.list_by_user_id(999)
+            oauth_account_service.list(999)
 
         assert exc_info.value.entity == "User"
         assert exc_info.value.entity_id == 999
         user_repo.get_by_id.assert_called_once_with(999)
-        oauth_account_repo.list_by_user_id.assert_not_called()
+        oauth_account_repo.list.assert_not_called()
 
 
 # === DELETE ===
@@ -174,7 +174,7 @@ class TestDeleteOAuthAccount:
         other_account = OAuthAccount(
             id=20, provider="google", email="other@example.com"
         )
-        oauth_account_repo.list_by_user_id_for_update.return_value = [
+        oauth_account_repo.list_for_update.return_value = [
             other_account,
             oauth_account,
         ]
@@ -183,7 +183,7 @@ class TestDeleteOAuthAccount:
         result = oauth_account_service.delete(USER_ID, oauth_account.id)
 
         assert result is None
-        oauth_account_repo.list_by_user_id_for_update.assert_called_once_with(USER_ID)
+        oauth_account_repo.list_for_update.assert_called_once_with(USER_ID)
         oauth_account_repo.delete.assert_called_once_with(USER_ID, oauth_account.id)
 
     def test_raises_conflict_for_last_oauth_account(
@@ -192,13 +192,13 @@ class TestDeleteOAuthAccount:
         oauth_account_repo: Mock,
         oauth_account: OAuthAccount,
     ) -> None:
-        oauth_account_repo.list_by_user_id_for_update.return_value = [oauth_account]
+        oauth_account_repo.list_for_update.return_value = [oauth_account]
 
         with pytest.raises(ConflictError) as exc_info:
             oauth_account_service.delete(USER_ID, oauth_account.id)
 
         assert exc_info.value.type == ProblemType.LAST_OAUTH_ACCOUNT_CANNOT_BE_DELETED
-        oauth_account_repo.list_by_user_id_for_update.assert_called_once_with(USER_ID)
+        oauth_account_repo.list_for_update.assert_called_once_with(USER_ID)
         oauth_account_repo.delete.assert_not_called()
 
     @pytest.mark.parametrize("has_other_account", [False, True])
@@ -209,7 +209,7 @@ class TestDeleteOAuthAccount:
         oauth_account: OAuthAccount,
         has_other_account: bool,
     ) -> None:
-        oauth_account_repo.list_by_user_id_for_update.return_value = (
+        oauth_account_repo.list_for_update.return_value = (
             [oauth_account] if has_other_account else []
         )
 
@@ -218,5 +218,5 @@ class TestDeleteOAuthAccount:
 
         assert exc_info.value.entity == "OAuth account"
         assert exc_info.value.entity_id == 999
-        oauth_account_repo.list_by_user_id_for_update.assert_called_once_with(USER_ID)
+        oauth_account_repo.list_for_update.assert_called_once_with(USER_ID)
         oauth_account_repo.delete.assert_not_called()
