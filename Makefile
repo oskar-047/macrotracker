@@ -17,10 +17,9 @@ fmt: fix format
 
 # Docker Compose
 .PHONY: dev dev-build prod test logs-backend down-dev down-prod down-test
-.PHONY: alembic-dev-autogenerate alembic-dev-upgrade-head alembic-dev-upgrade alembic-dev-downgrade
-.PHONY: alembic-prod-upgrade-head alembic-prod-upgrade alembic-prod-downgrade
+.PHONY: alembic-build alembic-dev-autogenerate alembic-upgrade alembic-downgrade
 
-DC=sudo docker compose
+DC=docker compose
 YML-DEV=-f compose.yml -f compose.dev.yml
 YML-PROD=-f compose.yml -f compose.prod.yml
 YML-TEST=-p kcal_tracker_test -f compose.test.yml
@@ -53,35 +52,29 @@ down-test:
 logs-session-cleanup:
 	$(DC) $(YML-PROD) logs --tail=100 -f session-cleanup
 
-# Upgrade Alembic image
-alembic-build:
-	$(DC) $(YML-DEV) build migrate
+# Alembic
+MIGRATION_ENV ?= dev
+ifeq ($(MIGRATION_ENV),dev)
+MIGRATION_YML = $(YML-DEV)
+else ifeq ($(MIGRATION_ENV),prod)
+MIGRATION_YML = $(YML-PROD)
+else
+MIGRATION_YML = $(error MIGRATION_ENV must be dev or prod)
+endif
+MIGRATION_COMPOSE = $(DC) $(MIGRATION_YML) --profile migrate
 
-# Alembic (one-shot service using migrate profile)
-# DEV: use for autogenerate and local migration testing (bind mount enabled).
+alembic-build:
+	$(MIGRATION_COMPOSE) build migrate
+
 alembic-dev-autogenerate:
 	@if [ -z "$(MSG)" ]; then echo 'Usage: make alembic-dev-autogenerate MSG="your migration message"'; exit 1; fi
 	$(DC) $(YML-DEV) --profile migrate run --rm migrate revision --autogenerate -m "$(MSG)"
 
-alembic-dev-upgrade-head:
-	$(DC) $(YML-DEV) --profile migrate run --rm migrate upgrade head
+alembic-upgrade: REV ?= head
+alembic-upgrade:
+	$(MIGRATION_COMPOSE) run --rm \
+		$(if $(filter prod:head,$(MIGRATION_ENV):$(REV)),--build) migrate upgrade "$(REV)"
 
-alembic-dev-upgrade:
-	@if [ -z "$(REV)" ]; then echo 'Usage: make alembic-dev-upgrade REV=<revision>'; exit 1; fi
-	$(DC) $(YML-DEV) --profile migrate run --rm migrate upgrade "$(REV)"
-
-alembic-dev-downgrade:
-	@if [ -z "$(REV)" ]; then echo 'Usage: make alembic-dev-downgrade REV=<revision>'; exit 1; fi
-	$(DC) $(YML-DEV) --profile migrate run --rm migrate downgrade "$(REV)"
-
-# PROD: use for applying already-versioned migrations from immutable image.
-alembic-prod-upgrade-head:
-	$(DC) $(YML-PROD) --profile migrate run --rm migrate upgrade head
-
-alembic-prod-upgrade:
-	@if [ -z "$(REV)" ]; then echo 'Usage: make alembic-prod-upgrade REV=<revision>'; exit 1; fi
-	$(DC) $(YML-PROD) --profile migrate run --rm migrate upgrade "$(REV)"
-
-alembic-prod-downgrade:
-	@if [ -z "$(REV)" ]; then echo 'Usage: make alembic-prod-downgrade REV=<revision>'; exit 1; fi
-	$(DC) $(YML-PROD) --profile migrate run --rm migrate downgrade "$(REV)"
+alembic-downgrade:
+	@if [ -z "$(REV)" ]; then echo 'Usage: make alembic-downgrade REV=<revision>'; exit 1; fi
+	$(MIGRATION_COMPOSE) run --rm migrate downgrade "$(REV)"
