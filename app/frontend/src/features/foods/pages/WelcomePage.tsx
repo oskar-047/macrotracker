@@ -25,7 +25,6 @@ export function WelcomePage() {
         onImport={importMutation.importDefaultFoods}
         onSkip={() => navigate("/home", { replace: true })}
       />
-      <p className="text-text-muted mt-4 text-sm">{t("import.skip_hint")}</p>
     </main>
   );
 }

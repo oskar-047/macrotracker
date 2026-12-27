@@ -34,7 +34,10 @@ export function DefaultFoodsImport({
         if (!isImporting) setConfirmationOpen(true);
       }}
     >
-      <p className="text-text-muted text-sm leading-6">{t("import.description")}</p>
+      <p className="text-text-muted text-sm leading-6">
+        {t("import.description")}
+        {onSkip ? ` ${t("import.skip_hint")}` : null}
+      </p>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <label className="grid gap-2 text-sm font-bold">
           {t("import.language_label")}
