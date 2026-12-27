@@ -1,143 +1,96 @@
 # Backend Naming Conventions
 
-## Purpose
-Define the REQUIRED naming conventions for backend modules and symbols in this repository.
-
-## Scope
-This policy applies to backend code under:
-- `app/backend/src/`
+These conventions apply to code under `app/backend/src/`. All paths below are relative to that directory. Examples use `Food` as the entity name, `food` for modules and `foods` for collections.
 
 ## Core Rules
+
 - File names, module names, variables, and function names MUST use `snake_case`.
-- Classes, dataclasses, and protocol names MUST use `PascalCase`.
+- Classes, dataclasses, protocols, and reusable type aliases MUST use `PascalCase` (e.g., `Food`, `FoodRepo`, `AuthenticatedUserId`).
 - Constants MUST use `UPPER_SNAKE_CASE`.
-- Class names MUST use singular entity names.
-- HTTP paths MUST use plural resource names.
+- Entity classes MUST use singular names, such as `Food` and `OAuthAccount`.
 - Names MUST be explicit.
 - Abbreviations MUST NOT be used unless they are established technical terms (`API`, `ORM`, `DB`).
 
-## Folder Structure Naming
-Backend code MUST use these layer folders:
+## Module Layout
 
-- `app/backend/src/api/`
-- `app/backend/src/domain/models/`
-- `app/backend/src/domain/services/`
-- `app/backend/src/services/`
-- `app/backend/src/interfaces/protocols/`
-- `app/backend/src/repositories/postgres/`
-- `app/backend/src/repositories/postgres/mappers/`
-- `app/backend/src/db/models/`
-
-Each API version MUST use this structure when the corresponding files exist. This structure is expandable, and directories MAY be omitted when they would not contain any files.
-
-- `app/backend/src/api/v<version>/routes/`
-- `app/backend/src/api/v<version>/schemas/`
-- `app/backend/src/api/v<version>/mappers/`
-- `app/backend/src/api/v<version>/deps/`
-- `app/backend/src/api/v<version>/router.py`
-
+| Responsibility | Module example |
+| --- | --- |
+| API routes | `api/v1/routes/food_router.py` |
+| API schemas | `api/v1/schemas/food_schema.py` |
+| FastAPI dependencies | `api/deps/food_deps.py` |
+| Application service | `services/food_service.py` |
+| Domain models | `domain/models/food_model.py` |
+| Repository protocol | `interfaces/protocols/food_repo_interface.py` |
+| PostgreSQL repository | `repositories/postgres/food_repo.py` |
+| ORM model | `db/models/food_orm.py` |
 
 ## Router Conventions
-All router modules MUST expose the same module-level variable name: `router`.
-When one router module imports another router module, disambiguation MUST happen through the import alias used by the importing file.
 
-Global API router (`app/backend/src/api/router.py`):
-- File role: aggregate API versions.
-- Imported child router alias naming: `v<version>_router`, where `<version>` is the numeric API version name.
-- Import pattern: `from src.api.v1.router import router as v<version>_router`.
-- Include pattern: `router.include_router(v<version>_router)`.
+Router modules expose a module-level `router`. The importing module assigns an alias when it registers a child router:
 
-API version router (`app/backend/src/api/v<version>/router.py`):
-- File role: aggregate entity routers for one version.
-- Imported child router alias naming: `<entities>_router`.
-- Import pattern: `from src.api.v<version>.routes.<entity>_router import router as <entities>_router`.
-- Include pattern: `router.include_router(<entities>_router)`.
+- API version aliases in `api/api_router.py`: `v<version>_router` (e.g., `v1_router`).
+- Entity router aliases in `api/v1/router.py`: `<entity>_router` (e.g., `food_router`, `oauth_account_router`).
 
-Entity router (`app/backend/src/api/v1/routes/<entity>_router.py`):
-- File name: `<entity>_router.py`.
-- Exported module variable: `router`.
-- REST resource prefix naming: plural global entity name in `APIRouter(prefix=...)` (pattern: `prefix="/<entities>"`)
-- Entity ID path naming: `/{<entity>_id}` appended to resource prefix when needed (pattern: `/<entities>/{<entity>_id}`).
-- Router handler function naming: verb-first + entity context (pattern: `create_<entity>`, `get_<entity>`, `list_<entities>`, `update_<entity>`, `delete_<entity>`).
+Use plural resource prefixes for collections (`/foods`, `/oauth-accounts`). Name ID parameters after the entity, as in `/foods/{food_id}`. Session management uses the singular prefix `/session` for `/session/current` and `/session/all`.
+
+Start endpoint function names with a verb and include the resource or operation: `create_food`, `list_foods`, `import_default_foods`.
+
+Name dependency functions that provide application services `get_<entity>_service`, such as `get_food_service`.
 
 ## Application Service Conventions
-- File name: `<entity>_service.py`
-- Class name: `<Entity>Service`
-- Constructor dependency fields: underscore-prefixed private attributes (pattern: `self._<entity>_repo`)
-- Method naming: use-case verbs (pattern: `get_by_id`, `list_<entities>`, `create`, `update`, `soft_delete`)
+
+- File name: `<entity>_service.py` (e.g., `food_service.py`).
+- Class name: `<Entity>Service` (e.g., `FoodService`).
+- Private repository attributes: `self._<entity>_repo` (e.g., `self._food_repo`).
+- Use `get_by_id`, `list`, `create`, `update`, `delete`, or `soft_delete` when the service name identifies the entity.
+- When a service performs the same operation on different entities, use `<method>_<entity>` for a single item or `<method>_<entities>` for a collection, as in `DayService.list_meals` and `DayService.list_summaries`.
 
 ### Strict and Optional Method Naming
 
-Methods that require an entity to exist MUST use the standard unprefixed use-case name. Examples include `get_by_id`, `update`, `delete`, and `soft_delete`.
+Use `try_` on service methods only when a missing entity is an expected outcome represented by `None`. For example:
 
-Services SHOULD NOT define an optional variant unless a concrete use case treats entity absence as an expected outcome. A strict method MAY exist without a corresponding optional variant and SHOULD translate the repository's missing result directly into `EntityNotFoundError`.
+- `WeightService.get_by_id` raises `EntityNotFoundError` if the requested measurement does not exist.
+- `WeightService.try_get_by_date` returns `None` if no measurement exists for that date.
 
-When an optional variant is needed, it MUST prepend `try_` to the complete strict method name:
-
-- `get_by_id` -> `try_get_by_id`
-- `update` -> `try_update`
-- `delete` -> `try_delete`
-- `soft_delete` -> `try_soft_delete`
-
-The `try_` prefix MUST be used only when entity absence is an expected outcome represented by `None`. A `try_*` method MUST NOT raise `EntityNotFoundError` solely because the entity is absent. When both variants exist for the same use case, the strict method MUST delegate to its corresponding `try_*` method and translate a missing result into `EntityNotFoundError`.
-
-## Domain Service Conventions
-- File name: `<entity>_domain_service.py`
-- Function naming: verb-first business rule names (pattern: `normalize_create_in`, `normalize_update_in`, `validate_<entity>_name`, `validate_min_value`)
+This convention applies to services, not repositories. For example, `WeightService.try_get_by_date` calls `WeightRepo.get_by_date`.
 
 ## Domain Model Conventions
-- File name: `<entity>_model.py`
-- Base entity model class: `<Entity>`
-- Use-case input model naming: `<Entity><UseCase>In`
-- Use-case output model naming: `<Entity><UseCase>Out`
-- List/filter model naming: `<Entity>Filters`
+
+- File name: `<entity>_model.py` (e.g., `food_model.py`).
+- Entity class: `<Entity>` (e.g., `Food`).
+- Use-case input models: `<Entity><UseCase>In` (e.g., `FoodCreateIn`, `FoodUpdateIn`).
+- Use-case output models: `<Entity><UseCase>Out` (e.g., `FoodListOut`).
+- Filter models: `<Entity>Filters` (e.g., `FoodFilters`).
 
 ## API Schema Conventions
-- File name: `<entity>_schema.py`
-- Request model names MUST use the pattern `<Entity><Operation>Request`.
-- Request model operation suffixes:
-  - `<Entity>CreateRequest`
-  - `<Entity>UpdateRequest`
-- Response model names MUST use the pattern `<Entity><Shape>Response`.
-- Response model shape suffixes:
-  - `<Entity>Response`
-  - `<Entity>ListResponse`
-- Query/filter model names MUST use the pattern `<Entity>ListFilters`.
-- Shared error model note: `ProblemDetail` is a cross-cutting API error schema and does not use a `*Response` suffix.
-- Reusable constrained type aliases: PascalCase (examples: `Slug`, `Page`, `PerPage`)
+
+- File name: `<entity>_schema.py` (e.g., `food_schema.py`).
+- Request models: `<Entity><Operation>Request` (e.g., `FoodCreateRequest`, `FoodUpdateRequest`, `FoodImportRequest`).
+- Response models: `<Entity><Shape>Response` (e.g., `FoodResponse`, `FoodListResponse`, `FoodImportResponse`). Omit the shape for a single entity.
+- Query/filter models: `<Entity>ListFilters` (e.g., `FoodListFilters`).
 
 ## ORM Model Conventions
-- File name: `<entity>_orm.py`
-- ORM class name: singular PascalCase (`<Entity>`)
-- SQL table name (`__tablename__`): lowercase snake_case plural (`<entities>`)
-- ORM import alias outside ORM module: `Orm<Entity>` (pattern: `<Entity> as Orm<Entity>`)
 
-## API Mapper Conventions
-- File name: `<entity>_api_mapper.py`
-- Function naming: `map_<source>_to_<target>`
-- Common mappings:
-  - `map_create_request_to_domain`
-  - `map_update_request_to_domain`
-  - `map_list_query_to_domain`
-  - `map_domain_to_response`
-  - `map_domain_list_to_response`
+- File name: `<entity>_orm.py` (e.g., `food_orm.py`).
+- Class name: `<Entity>` (e.g., `Food`).
+- SQL table name (`__tablename__`): plural `snake_case` (e.g., `foods`, `oauth_accounts`).
+- Import alias: `Orm<Entity>` (e.g., `Food as OrmFood`). Use it to distinguish ORM and domain models with the same name.
 
-## Repository ORM Mapper Conventions
-- File name: `<entity>_orm_mapper.py`
-- Pure mapping function naming:
-  - `map_<source>_to_<target>` (`map_create_in_to_orm`, `map_orm_to_domain`)
-- In-place patch application naming:
-  - `apply_<input>_to_<model>` (`apply_update_in_to_orm`)
+## Mapping Conventions
 
-## Repository Protocols Conventions
-- File name: `<entity>_repo_interface.py`
-- Protocol name: `<Entity>Repo`
+- API mapping functions in entity routers: `map_<source>_to_<target>` (e.g., `map_create_request_to_domain`, `map_domain_to_response`).
+- Private ORM mapping methods in repositories: `_map_<source>_to_<target>` (e.g., `_map_create_in_to_orm`, `_map_orm_to_domain`).
+
+## Repository Protocol Conventions
+
+- File name: `<entity>_repo_interface.py` (e.g., `food_repo_interface.py`).
+- Protocol name: `<Entity>Repo` (e.g., `FoodRepo`).
 - When a service directly delegates one action to one repository method, the service and repository method SHOULD keep the same action name for readability.
 - Services MAY expose higher-level methods that orchestrate multiple repository actions and do not have a 1:1 repository method name.
-- Repositories MAY expose lower-level names not mirrored by service methods.
+- Repositories MAY use a suffix to distinguish variants of the same operation (e.g., `OAuthAccountRepo.list` and `OAuthAccountRepo.list_for_update` for row locking).
 
 ## Repository Implementation Conventions
-- File name: `<entity>_repo.py`
-- Class name: `<DBMS><Entity>Repo`
-- Concrete repository implementations MUST implement every method declared by their repository protocol. 
-- Each implemented method MUST preserve the protocol method signature exactly, including the method name, parameter names, parameter order and kinds, default values, type annotations, and return type.
+
+- File name: `<entity>_repo.py` (e.g., `food_repo.py`).
+- Class name: `Postgres<Entity>Repo` (e.g., `PostgresFoodRepo`).
+- Implement the methods declared by the corresponding protocol with matching names and signatures.

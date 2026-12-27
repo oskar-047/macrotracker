@@ -1,12 +1,12 @@
 # MacroTrack
 
-MacroTrack is a multi-user web app for logging meals, comparing daily calories and macronutrients against your goals, and tracking body weight over time. The interface is available in English and Spanish.
+MacroTrack is a multi-user web app for logging meals, charting daily calorie and macronutrient intake against your goals, and tracking body weight over time. The interface is available in English and Spanish.
 
 ## Why MacroTrack?
 
 Logging a meal is something you might do several times a day. MacroTrack keeps that routine short: save a food once, enter how much you ate, and see how it fits your daily goals. The focus is on making those everyday tasks quick rather than packing more features into each screen.
 
-## Demo
+## Try MacroTrack
 
 Want to try it out? [Open MacroTrack](https://macrotrack.oscarpg.com)
 
@@ -23,13 +23,15 @@ Want to try it out? [Open MacroTrack](https://macrotrack.oscarpg.com)
 | --- | --- |
 | Frontend | React, TypeScript, Vite, Tailwind CSS |
 | Backend | Python, FastAPI, SQLAlchemy |
-| Database | PostgreSQL, Alembic |
+| Database | PostgreSQL |
 | Authentication | Google OAuth 2.0 |
 | Infrastructure | Docker Compose, Nginx |
 
 ## Getting started
 
 You need Git, Docker Compose, Make, and a Google Cloud project for sign-in.
+
+Clone the repository and create the environment file:
 
 ```sh
 git clone https://github.com/oskar-047/macrotracker.git
@@ -51,29 +53,20 @@ If your OAuth app is in testing mode, add the Google accounts you want to use as
 Edit `.env` before starting the application:
 
 - Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to the credentials from your OAuth client.
-- Replace `POSTGRES_PASSWORD` and `OAUTH_SESSION_SECRET` with separate random values. You can generate each one by running `openssl rand -hex 32`.
+- Replace `POSTGRES_PASSWORD` and `OAUTH_SESSION_SECRET` with separate random values.
 
 ### Run locally
 
 Keep `APP_ENV=development` and `OAUTH_DEV=true`. Apply the database migrations, then start the development services:
 
 ```sh
-make alembic-dev-upgrade-head
+make alembic-upgrade
 make dev-build
 ```
 
 Open [http://localhost:5173](http://localhost:5173). To stop the services, run `make down-dev`.
 
-### Deploy to production
-
-Set `APP_ENV=production` and `OAUTH_DEV=false`. The production stack serves HTTP on `127.0.0.1:8080` and uses secure cookies. Configure an HTTPS reverse proxy on the same host to forward requests to that address, preserve the public `Host` header, and set `X-Forwarded-Proto` to `https`.
-
-Apply the migrations before starting the application. `make prod` does not run them automatically.
-
-```sh
-make alembic-prod-upgrade-head
-make prod
-```
+[Deploy to production](docs/deployment.md)
 
 ## Testing
 
@@ -97,13 +90,20 @@ npm ci
 npm test
 ```
 
+## Documentation
+
+- [Project documentation](docs/README.md): architecture, development, deployment, and project conventions.
+- [Swagger UI](http://localhost:8000/docs): interactive API reference available when the development stack is running.
+
 ## Roadmap
 
-- Add a statistics page with:
-  - A ranking of foods by how often they are consumed.
-  - A comparison of the amounts consumed for each food.
-  - Historical charts of daily protein, carbohydrate, and fat intake compared with daily goals.
-  - Weekly averages of daily calorie and macronutrient intake.
+- Rank foods by how often they are logged.
+- Compare the total amounts logged for each food.
+- Show weekly averages of daily calorie and macronutrient intake.
+
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/).
 
 ## License
 

@@ -1,171 +1,108 @@
 # Frontend i18n Naming and Expansion Guide
 
-## Purpose
-Define the naming policy and expansion workflow for frontend translations using i18next.
+These conventions apply to translation keys throughout `app/frontend/src/`. Paths to `config.ts` and `locales/` are relative to `app/frontend/src/shared/i18n/`.
 
-## Scope
-This policy applies to frontend translation assets and i18n config under:
-- `app/frontend/src/shared/i18n/`
-- `app/frontend/src/features/` (translation key usage only)
+## Core Rules
 
-## Current Baseline
-- Locales: `en`, `es`
-- Default namespace: `common`
-- Fallback language: `en`
-- Language detection order: query string, localStorage, browser language
-- Current query string key: `lang`
-- Current localStorage key: `lang`
+- Translation keys MUST use lowercase `snake_case` segments separated by dots. Store each complete key in a flat JSON object.
+- Keys MUST start with the domain and follow a consistent pattern for related messages.
+- Keys SHOULD describe the message's purpose rather than the component that renders it.
+- Keys MUST NOT include a language code or repeat the namespace as a prefix. In `foods.json`, use `list.title`, not `foods.list.title`.
+- Translations MUST preserve placeholder names and double braces (e.g., `{{name}}`). Translators MAY move placeholders to match the word order of the target language.
 
-## Translation Key Naming Policy
-Translation keys MUST use dot notation with snake_case segments.
+## Current Configuration
 
-Rules:
-- Every segment MUST use lowercase snake_case.
-- Keys MUST use domain-first hierarchical naming.
-- The hierarchy depth MAY vary depending on the project structure, for example: `domain.section.element` or `domain.page.section.element`.
-- The chosen hierarchy and naming pattern MUST remain stable and consistent throughout the entire project.
-- Keys SHOULD be semantic and UI/business oriented, not implementation oriented.
-- Keys MUST NOT encode language in the key name.
-- Keys MUST NOT include namespace name in key prefixes (namespace already provides context).
+| Setting | Value |
+| --- | --- |
+| Base languages | `en`, `es` |
+| Fallback language | `en` |
+| Namespaces | `common`, `days`, `foods`, `meals`, `settings`, `weights` |
+| Default namespace | `common` |
+| Language detection order | `lang` query parameter, `lang` in `localStorage`, browser language |
 
-RECOMMENDED pattern:
-- `<domain>.<page_or_section>.<element_or_intent>`
+## File and Namespace Conventions
 
-Examples:
-- `i18n.current_language_label`
-- `i18n.switch_to_english`
-- `auth.login.submit_button`
+A locale identifies a base language or a regional variant. A namespace groups related messages within a locale.
 
-## Namespace Policy
-- `common` is for shared cross-feature UI text only.
-- Each feature SHOULD have its own namespace for feature-owned keys.
+- Directory: `locales/<locale>/` (e.g., `locales/es/`, `locales/es-MX/`).
+- File name: `<namespace>.json` (e.g., `foods.json`).
+- Namespace name: a stable `snake_case` name (e.g., `foods`, `meals`, `settings`).
+- Shared messages: use `common` for navigation, layout, generic actions, and authentication (e.g., `footer.statistics`, `actions.cancel`, `auth.google_continue`).
+- Feature-specific messages: use the feature's namespace for page titles, forms, errors, and empty states (e.g., `list.title`, `form.name_label`, `list.no_results` in `foods`).
 
-`common` SHOULD be used for keys such as:
-- global navigation labels
-- generic action buttons (`back`, `cancel`, `save`)
-- app-wide layout copy (for example main menu labels)
+## Translation Key Conventions
 
-A feature namespace SHOULD be used for keys such as:
-- page titles and descriptions specific to one feature
-- feature-only forms, errors, and empty states
-- labels that are not reused outside that feature
+- Default pattern: `<domain>.<element_or_intent>` (e.g., `form.name_label`).
+- Section pattern: `<domain>.<section>.<element_or_intent>` (e.g., `auth.errors.provider_unavailable`). Add a page segment before the section only when needed to distinguish related messages.
 
-Namespace naming:
-- Namespace names MUST use stable business names in snake_case.
-- Examples: `entities`, `user_settings`.
+### Adding and Renaming Keys
 
-## File and Folder Conventions
-Projects MUST use one JSON file per locale and namespace.
+1. Add the key to the English file for the appropriate namespace.
+2. Translate the message in every other base language.
+3. Reference the key in the component with `t("...")`. When renaming a key, migrate all references before removing the old key from the translation files.
 
-Canonical path:
-- `app/frontend/src/shared/i18n/locales/<language>/<namespace>.json`
+### Interpolation and Pluralization
 
-Examples:
-- `app/frontend/src/shared/i18n/locales/en/common.json`
-- `app/frontend/src/shared/i18n/locales/es/entities.json`
+The following entries from `locales/en/foods.json` illustrate both patterns:
 
-## How to Add a New Namespace
-1. Namespace files MUST be created for every active locale:
-- `app/frontend/src/shared/i18n/locales/en/<namespace>.json`
-- `app/frontend/src/shared/i18n/locales/es/<namespace>.json`
-
-2. Namespace resources MUST be registered in `app/frontend/src/shared/i18n/config.ts`.
-
-3. The namespace name MUST be added to `ns`.
-
-Short example (`entities` namespace):
-
-```ts
-import enEntities from "./locales/en/entities.json";
-import esEntities from "./locales/es/entities.json";
-
-const resources = {
-  en: { common: enCommon, entities: enEntities },
-  es: { common: esCommon, entities: esEntities },
-} as const;
-
-// `ns` MUST be inside `i18n.use(...).init({ ... })`.
-ns: ["common", "entities"], // Added "entities" 
+```json
+{
+  "list.track_food": "Record {{name}} as a meal",
+  "import.success_one": "Imported {{count}} food.",
+  "import.success_other": "Imported {{count}} foods."
+}
 ```
 
-4. UI code MUST reference the namespace with one of these forms:
-- `useTranslation("entities")`
-- or `t("list.title", { ns: "entities" })`
+With `const { t } = useTranslation("foods")`:
 
-5. The change SHOULD be validated in `app/frontend/`:
+- Interpolation: `t("list.track_food", { name: "Oats" })` renders “Record Oats as a meal”.
+- Pluralization: `t("import.success", { count: importedCount })` selects the plural form and inserts the count. Pass a number as `count` and omit the plural suffix from the call.
 
-## How to Add a New Language
-Language files MUST use this path format for each namespace:
-- `app/frontend/src/shared/i18n/locales/<language>/<namespace>.json`
+Plural keys use `<key>_<plural_category>`. In English, `1` selects `_one` and `2` selects `_other`. Use the categories required by `Intl.PluralRules` for each language.
 
-Coverage rules:
-- Full language (example `pt`): MUST implement all active namespaces and all keys.
-- Variant (example `es-MX`): SHOULD implement only keys that are different from base language (`es`).
+## Adding a Namespace
 
-Variant behavior:
-- i18next resolves in this order: variant -> base language -> fallback language.
-- Example: `es-MX` key missing -> fallback to `es`; `es` key missing -> fallback to `en`.
-- Regional forms are language variants (for example `es-ES`, `es-MX`).
+1. Create a file for each base language (e.g., `locales/en/foods.json` and `locales/es/foods.json`).
+2. Import both files in `config.ts` and add the namespace to each language in `resources`. Keep the other namespaces intact. This excerpt shows only `foods`:
 
-Short example (full language: Portuguese):
-1. Files MUST be created:
-- `app/frontend/src/shared/i18n/locales/pt/common.json`
-2. `app/frontend/src/shared/i18n/config.ts` MUST be updated.
+   ```ts
+   import enFoods from "./locales/en/foods.json";
+   import esFoods from "./locales/es/foods.json";
 
-```ts
-import ptCommon from "./locales/pt/common.json";
+   const resources = {
+     en: { foods: enFoods },
+     es: { foods: esFoods },
+   } as const;
+   ```
 
-const resources = {
-  en: { common: enCommon },
-  es: { common: esCommon },
-  pt: { common: ptCommon }, // added
-} as const;
+3. Add the namespace to the `ns` array in `config.ts`.
+4. Use `useTranslation("foods")` in components that primarily use this namespace. To access it from another namespace, pass `ns` explicitly (e.g., `t("list.title", { ns: "foods" })`).
+5. Open the affected screen in the browser and switch between English and Spanish. Verify that each language displays the intended translation.
 
-supportedLngs: ["en", "es", "pt"], // added "pt"
-```
+## Adding a Language
 
-3. The change SHOULD be validated in `app/frontend/`:
+### Base Languages
 
-Wiring for a variant is the same, except that language codes containing - MUST be quoted when used as object keys, for example "es-MX".
+A base language MUST cover every namespace and message. To add Portuguese (`pt`):
 
-```ts
-import esMxCommon from "./locales/es-MX/common.json";
+1. Create `locales/pt/` and translate each namespace.
+2. Import the files in `config.ts` and register them under `pt` in `resources`, alongside `en` and `es`.
+3. Add `pt` to `supportedLngs`. The language selector reads the configured languages automatically.
+4. Remove any `lang` query parameter from the URL before selecting Portuguese in the browser. Check the navigation and one screen per feature, then reload the page to verify that the selection persists.
 
-const resources = {
-  en: { common: enCommon },
-  es: { common: esCommon },
-  "es-MX": { common: esMxCommon }, // quotes are REQUIRED because of "-"
-} as const;
-```
+### Regional Variants
 
-## How to Expand Keys Safely
-1. The correct namespace MUST be chosen (`common` for shared keys, feature namespace for feature-owned keys).
-2. The new key MUST be added to the English file of that namespace.
-3. The same key MUST be added to the same namespace file in every supported locale.
-4. UI code MUST use the key with `t("...")`.
-5. Key renames in active features SHOULD be avoided; add a new key and migrate usage first.
-6. Old keys MUST be removed only after all usages are migrated.
+A regional variant SHOULD override only messages that differ from the base language. For Mexican Spanish, i18next looks up each key in `es-MX`, then `es`, then `en`.
 
-## Guide for Non-Technical Contributors
-This section is for translators or content contributors.
+If only the food list wording differs:
 
-### What file to edit
-- Open the JSON file for your language:
-  - English: `app/frontend/src/shared/i18n/locales/en/common.json`
-  - Spanish: `app/frontend/src/shared/i18n/locales/es/common.json`
+1. Create `locales/es-MX/foods.json` with the regional overrides.
+2. Import the file as `esMxFoods` in `config.ts` and add `"es-MX": { foods: esMxFoods }` to `resources`. Quote the locale code because it contains a hyphen.
+3. Keep `es` in `supportedLngs`. With `nonExplicitSupportedLngs: true`, i18next also accepts its regional variants.
+4. Select Mexican Spanish from the application's language selector. The selector automatically lists regional variants registered in `resources`, even if only the base language appears in `supportedLngs`. Check one overridden message and one inherited from Spanish.
 
-### How to add a translation
-1. Find the key that already exists in English.
-2. The exact key name MUST be copied into your language file if missing.
-3. Only the text value on the right side MUST be replaced.
-4. Punctuation around keys MUST NOT change (`"key": "value"` MUST stay valid JSON).
+### Legal Texts
 
-### What not to change
-- Keys MUST NOT be renamed.
-- Comments MUST NOT be added in JSON files.
-- File names MUST NOT change.
+The consent text and privacy policy are versioned Markdown files in `legal/`, not i18next resources. `ConsentPage.tsx` and `PrivacyPolicyPage.tsx` select the Markdown file based on the active language, using Spanish for `es` and its regional variants and falling back to English otherwise.
 
-### Quick validation checklist
-- Every key exists in all supported languages.
-- JSON syntax is valid (quotes and commas are correct).
-- The translated text keeps the same intent as the English source.
+To translate these documents, add new versioned files, update the imports and language selection in both pages, and verify the displayed texts in the browser.

@@ -10,7 +10,7 @@ This repository contains a full-stack nutrition tracker. The FastAPI backend liv
 - `make test` runs the Compose test stack, including the backend test service.
 - `make check` runs Ruff and Black checks on the backend.
 - From `app/frontend/`, run `npm run dev` for Vite, `npm run build` for a TypeScript check and production build, `npm test` for Vitest, or `npm run lint` for ESLint.
-- Create and apply database migrations with `make alembic-dev-autogenerate MSG="describe change"` and `make alembic-dev-upgrade-head`.
+- Create and apply database migrations with `make alembic-dev-autogenerate MSG="describe change"` and `make alembic-upgrade`.
 
 ## Coding Style
 
@@ -42,7 +42,7 @@ Prefer the simplest solution that meets the current requirements and preserves r
 
 ## Testing
 
-Backend tests use pytest, configured by `app/backend/pytest.ini`; integration tests require the PostgreSQL test environment. Frontend tests use Vitest and the Testing Library; follow [`docs/frontend/react-testing-library-selectors.md`](docs/frontend/react-testing-library-selectors.md) when choosing selectors. Unless the request explicitly says otherwise, the agent must neither add tests for a feature or change nor execute tests. When the request mentions tests, follow its instructions to add tests, execute them, or do both, as specified.
+Backend tests use pytest, configured by `app/backend/pytest.ini`; integration tests require the PostgreSQL test environment. Frontend tests use Vitest and the Testing Library; follow [React Testing Library Selectors](docs/development.md#react-testing-library-selectors) when choosing selectors. Unless the request explicitly says otherwise, the agent must neither add tests for a feature or change nor execute tests. When the request mentions tests, follow its instructions to add tests, execute them, or do both, as specified.
 
 ## Git
 

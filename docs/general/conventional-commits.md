@@ -7,16 +7,17 @@ Official specification:
 
 ## Commit Format
 
-Commit messages MUST use this format:
+Commit messages MUST use one of these formats:
 
 ```txt
+<type>: <description>
 <type>(<scope>): <description>
 ```
 
 Rules:
 - The description MUST use an imperative, present-tense verb (for example: `add`, `fix`, `update`).
-- Scope is RECOMMENDED but not REQUIRED.
-- Scope SHOULD be short and descriptive when used.
+- Commit messages SHOULD include a scope when one clearly applies.
+- Use the most specific applicable scope. Omit the scope when a change spans multiple areas and no single scope clearly applies.
 
 ## Allowed Types
 
@@ -38,17 +39,15 @@ Commit types MUST use one of these values:
 
 Scopes MUST use one of these values:
 
-- `api`: public or internal API endpoints and handlers.
+- `api`: public or internal API routes, endpoints, and handlers.
 - `db`: database schema, queries, migrations, or data access.
-- `repo`: repository-wide changes (structure, root configs).
-- `routes`: routing layer or URL mapping changes.
+- `repo`: repository structure, file organization, and repository metadata.
 - `schemas`: data models, validation schemas, or DTOs.
 - `services`: service layer or business logic.
-- `interfaces`: UI/UX or client-facing interfaces.
-- `frontend`: frontend application code, UI state, and client-side behavior.
-- `backend`: backend application code, server-side logic, and APIs.
+- `frontend`: frontend application code, user interfaces, UI state, and client-side behavior.
+- `backend`: cross-cutting backend changes that do not fit a more specific scope.
 - `deps`: dependency updates or related tooling.
-- `config`: configuration files or settings.
+- `config`: application and tooling configuration.
 - `docs`: documentation changes.
 - `tests`: test additions or changes.
 - `build`: build system or build scripts.
@@ -65,9 +64,4 @@ Scopes MUST use one of these values:
 
 ## Extending Types or Scopes
 
-Custom types or scopes MAY be added when needed, but they MUST be documented in this file before use.
-
-If you add a new type or scope:
-- You MUST add it to this file before using it in any commit.
-- A short definition and usage intent MUST be provided.
-- Naming MUST stay consistent with existing entries.
+New types and scopes MUST be documented in this file before use. Include a short definition and follow the existing naming conventions.

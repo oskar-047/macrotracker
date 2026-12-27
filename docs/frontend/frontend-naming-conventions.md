@@ -1,154 +1,77 @@
-> WIP: This file is subject to change.
-
 # Frontend Naming Conventions
 
-## Purpose
-Define the REQUIRED naming conventions for frontend modules and symbols in this repository.
-
-## Scope
-This policy applies to frontend code under:
-- `app/frontend/src/`
-
-i18n key and namespace naming is defined in `docs/frontend/i18n/frontend-i18n-naming-and-expansion-guide.md`.
+These conventions apply to code under `app/frontend/src/`. All source paths below are relative to that directory. For translation keys and namespaces, see the [Frontend i18n Naming and Expansion Guide](frontend-i18n-naming-and-expansion-guide.md).
 
 ## Core Rules
-- Feature and folder names MUST use lowercase `kebab-case`.
-- Resource feature names SHOULD be plural when the feature represents a collection-backed backend resource.
-- React components, pages, providers, contexts, classes, and types MUST use `PascalCase`.
-- Hooks MUST use the `use<Subject>` pattern.
-- Variables and functions MUST use `camelCase`.
-- Fixed global constants SHOULD use `UPPER_SNAKE_CASE`.
-- Feature key objects and runtime config objects MUST use `camelCase`.
-- CSS custom properties MUST use lowercase `kebab-case`.
-- API type property names MUST match the backend JSON contract (`is_active`, `created_at`, `per_page`).
-- Names MUST be explicit.
-- Abbreviations MUST NOT be used unless they are established technical terms (`API`, `HTTP`, `SWR`, `ID`, `URL`).
 
-## Folder Structure Naming
-Frontend code MUST use these top-level folders:
+- Folder names MUST use lowercase `kebab-case` (e.g., `foods`, `theme-system`).
+- React components, pages, providers, contexts, classes, and types MUST use `PascalCase` (e.g., `FoodForm`, `ThemeContext`, `HttpError`).
+- Variables, functions, cache key objects, and runtime configuration objects MUST use `camelCase` (e.g., `foodId`, `getFood`, `foodsKeys`, `appConfig`).
+- Fixed module-level constants SHOULD use `UPPER_SNAKE_CASE` (e.g., `FOODS_BASE_URL`).
+- CSS custom properties MUST use lowercase `kebab-case` after the `--` prefix (e.g., `--surface-card`).
+- Names MUST be explicit. Use abbreviations only for established technical terms (e.g., `API`, `HTTP`, `SWR`, `ID`, `URL`).
 
-- `app/frontend/src/app/`
-- `app/frontend/src/features/`
-- `app/frontend/src/shared/`
+## Module Layout
 
-Feature code SHOULD use this structure when the corresponding files exist:
+| Responsibility | Path pattern |
+| --- | --- |
+| Routes | `features/<feature>/router.tsx` |
+| Pages | `features/<feature>/pages/` |
+| Components | `features/<feature>/components/` |
+| Hooks | `features/<feature>/hooks/` |
+| API | `features/<feature>/api/` |
+| Models | `features/<feature>/model/` |
+| Utilities | `features/<feature>/lib/` |
 
-- `app/frontend/src/features/<feature>/api/`
-- `app/frontend/src/features/<feature>/components/`
-- `app/frontend/src/features/<feature>/hooks/`
-- `app/frontend/src/features/<feature>/lib/`
-- `app/frontend/src/features/<feature>/pages/`
-- `app/frontend/src/features/<feature>/router.tsx`
+## Feature Conventions
 
-Shared code SHOULD use these folders when the corresponding files exist:
+- Feature name: a business capability or resource (e.g., `auth`, `settings`, `foods`), not a UI pattern or technical mechanism (e.g., `list-view`, `api-client`).
+- Keep feature-specific code in `features/<feature>/`. Create subdirectories only when needed.
+- Place reusable code under `shared/` by responsibility (e.g., `api/`, `components/`, `config/`, `hooks/`, `i18n/`, `lib/`, `theme-system/`).
 
-- `app/frontend/src/shared/api/`
-- `app/frontend/src/shared/config/`
-- `app/frontend/src/shared/hooks/`
-- `app/frontend/src/shared/i18n/`
-- `app/frontend/src/shared/lib/`
-- `app/frontend/src/shared/theme-system/`
+## Router Conventions
 
-## Feature Naming
-Feature folder names MUST describe a business capability or resource, not only a technical implementation or UI pattern.
+`AppRouter` registers pages directly or delegates a group of routes to a feature router.
 
-Examples:
-- `products`
-- `auth`
-- `items`
-
-Anti-patterns:
-- `api-client`
-- `form-handler`
-- `modal-manager`
-- `list-view`
-
-## App and Router Conventions
-Application shell files:
-- App shell: `App.tsx` / `App`
-- Provider composition: `AppProviders.tsx` / `AppProviders`
-- Root route composition: `AppRouter.tsx` / `AppRouter`
-
-Feature routers:
-- File name: `router.tsx`
-- File role: aggregate all pages for one feature.
-- Exported component name: `<Feature>Router`
-- Route parameter names: `camelCase` with entity context (example: `productId`)
+- Feature router file: `features/<feature>/router.tsx` (e.g., `features/foods/router.tsx`).
+- Exported router component: `<Feature>Router` (e.g., `FoodsRouter`, `WeightsRouter`).
+- Route parameters: `camelCase` with entity context (e.g., `foodId` rather than `id`).
 
 ## Component and Page Conventions
-Feature components:
-- File and exported component names MUST use descriptive `PascalCase` with feature or entity context.
-- Component prop types MUST use the pattern `<ComponentName>Props`.
-- Event callback props MUST use `on<Action>`.
-- Local event handlers MUST use `handle<Action>`.
 
-Examples:
-- `ProductsList`
-- `ProductsTable`
-- `ProductCreateForm`
-- `ProductDetailSearchForm`
-- `ProductsTableProps`
-- `onOpenDetail`
-- `handleSubmit`
-
-Page files and components MUST use the `<Name>Page` suffix.
-
-Examples:
-- `ProductsPage.tsx`
-- `ProductDetailPage.tsx`
+- Component file: `<Component>.tsx` (e.g., `FoodForm.tsx` exports `FoodForm`). Include the feature or entity when it helps identify the component.
+- Page component: `<Name>Page` (e.g., `FoodsPage`, `StatisticsPage`).
+- Props type: `<Component>Props` (e.g., `FoodFormProps`).
+- Callback prop: `on<Action>` (e.g., `onSubmit`).
+- Local event handler: `handle<Action>` (e.g., `handleSubmit`).
 
 ## Hook Conventions
-Hook files MUST match the exported hook name.
 
-Action hook names SHOULD use the `use<Action><Entity>` pattern.
+Hook names MUST start with `use`. The file name SHOULD match the exported hook (e.g., `useFoods.ts` exports `useFoods`).
 
-Read hook names SHOULD indicate whether the hook returns one resource or a collection. Use singular entity names for detail-style hooks and plural entity names for list-style hooks.
-
-Examples:
-- `useProduct`
-- `useProducts`
-
-Mutation hooks SHOULD use verb-first names.
-
-Examples:
-- `useCreateProduct`
-- `usePatchProduct`
-- `useDeleteProduct`
-
-Hook return values SHOULD expose semantic feature-language names instead of only generic data names.
-
-Examples:
-- `product`
-- `createProduct`
-- `patchProduct`
-- `deleteProduct`
-- `isError`
-- `isLoading`
+- Single resource: `use<Entity>` (e.g., `useFood`).
+- Collection: `use<Entities>` (e.g., `useFoods`).
+- Mutation: `use<Action><Entity>` (e.g., `useCreateFood`, `usePatchFood`, `useDeleteFood`).
+- Return values: expose domain-specific names for data and actions (e.g., `foods`, `createFood`) and conventional names for request state (e.g., `isLoading`, `error`).
 
 ## API Conventions
-Feature API modules:
-- API file name: `<entities>.api.ts`
-- Type file name: `<entities>.types.ts`
-- Key object name: `<entities>Keys`
-- Key object members: `all`, `list`, and `detail` when applicable.
 
-API functions MUST use verb-first names with entity context.
+### Modules and Cache Keys
 
-Examples:
-- `getProducts`
-- `getProduct`
-- `createProduct`
-- `patchProduct`
-- `deleteProduct`
+Group API modules by resource or capability under `features/<feature>/api/`.
 
-API request, response, and filter types MUST use:
-- `<Entity><Operation>ApiRequest`
-- `<Entity><Shape>ApiResponse`
-- `<Entity>ListApiFilters`
+- API functions: `<resource>.api.ts` (e.g., `foods.api.ts`, `consent.api.ts`).
+- API types: `<resource>.types.ts` (e.g., `foods.types.ts`).
+- Cache keys: `<resource>.keys.ts` (e.g., `foods.keys.ts` exports `foodsKeys`).
+- Cache key members: `all`, `list`, and `detail` where applicable. Name additional keys after the operation (e.g., `foodsKeys.importDefaults`).
 
-Examples:
-- `ProductCreateApiRequest`
-- `ProductUpdateApiRequest`
-- `ProductApiResponse`
-- `ProductListApiResponse`
-- `ProductListApiFilters`
+Start API function names with a verb and include the resource or operation (e.g., `getFood`, `getFoods`, `createFood`, `patchFood`, `deleteFood`, `importDefaultFoods`).
+
+### Request and Response Types
+
+- Request types: `<Entity><Operation>ApiRequest` (e.g., `FoodCreateApiRequest`, `FoodUpdateApiRequest`).
+- Response types: `<Entity><Shape>ApiResponse` (e.g., `FoodApiResponse`, `FoodListApiResponse`). Omit the shape for a single entity.
+- List filters: `<Entity>ListApiFilters` (e.g., `FoodListApiFilters`).
+- Mutation arguments: `<Entity><Operation>Mutation` when grouping an ID and a request body (e.g., `FoodUpdateMutation`).
+
+API fields MUST match the backend JSON contract (e.g., `is_deleted`, `per_page`, `sort_by`). Use `camelCase` for properties created by the frontend. For example, `useFoods` maps `data.per_page` to `pagination.perPage`.

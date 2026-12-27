@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="576" viewBox="0 0 1120 576" role="img" aria-labelledby="title description">
+  <title id="title">MacroTrack production architecture</title>
+  <desc id="description">The React app connects over HTTPS to the server's reverse proxy, which terminates TLS. Inside Docker Compose, Nginx serves the frontend and forwards API and authentication requests to FastAPI. The browser signs in with Google and FastAPI exchanges the authorization code. FastAPI and the session cleanup job access PostgreSQL.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#0c1422"/>
+      <stop offset="1" stop-color="#111e30"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#91accd" opacity=".14"/>
+    </pattern>
+    <marker id="request" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 12 6 0 12 3 6Z" fill="#79bcff"/>
+    </marker>
+    <marker id="auth" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 12 6 0 12 3 6Z" fill="#c4abff"/>
+    </marker>
+    <marker id="data" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 12 6 0 12 3 6Z" fill="#63d9c0"/>
+    </marker>
+    <style>
+      text { font-family: Arial, 'Liberation Sans', sans-serif; }
+      .node { fill: #1b2b40; stroke: #425975; stroke-width: 1.5; }
+      .name { fill: #f5f8ff; font-size: 24px; font-weight: bold; }
+      .role { fill: #bdd0e5; font-size: 18px; }
+      .edge { fill: none; stroke-width: 2.8; }
+      .label { font-size: 18px; font-weight: bold; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="576" rx="24" fill="url(#background)"/>
+  <rect width="1120" height="576" rx="24" fill="url(#grid)"/>
+
+  <!-- Only the four services inside this boundary run in the project's Compose stack. -->
+  <rect x="24" y="200" width="1072" height="352" rx="20" fill="#152438" stroke="#456588" stroke-width="1.5"/>
+  <g transform="translate(448 218)" stroke="#8abdf6" stroke-width="2" stroke-linejoin="round" fill="none">
+    <path d="M0 6 12 0 24 6 24 19 12 25 0 19Z M0 6 12 12 24 6 M12 12V25 M6 3 18 9"/>
+  </g>
+  <text x="484" y="237" fill="#a7ccf5" font-size="17" font-weight="bold" letter-spacing="1.8">DOCKER COMPOSE</text>
+
+  <!-- Request path, Google sign-in, and database access. -->
+  <g class="edge" stroke="#79bcff" marker-end="url(#request)">
+    <path d="M698 86H806"/>
+    <path d="M950 140V254"/>
+    <path d="M726 314H400"/>
+  </g>
+  <g class="edge" stroke="#c4abff" stroke-dasharray="7 6" marker-end="url(#auth)">
+    <path d="M422 86H314"/>
+    <path d="M170 260V146"/>
+  </g>
+  <g class="edge" stroke="#63d9c0" marker-end="url(#data)">
+    <path d="M221 368V410"/>
+    <path d="M726 470H400"/>
+  </g>
+  <g class="label" text-anchor="middle">
+    <text x="365" y="72" fill="#d5c4ff">Sign-in</text>
+    <text x="755" y="72" fill="#99ceff">HTTPS</text>
+    <text x="560" y="300" fill="#99ceff">API and authentication</text>
+    <text x="560" y="456" fill="#8ee7d4">Delete inactive sessions</text>
+  </g>
+  <g class="label">
+    <text x="186" y="181" fill="#d5c4ff">Code exchange</text>
+    <text x="966" y="181" fill="#99ceff">HTTP</text>
+    <text x="237" y="398" fill="#8ee7d4">SQL</text>
+  </g>
+
+  <!-- Browser, identity provider, and host-level proxy. -->
+  <g transform="translate(32 32)">
+    <rect class="node" width="276" height="108" rx="16"/>
+    <g transform="translate(24 30)">
+      <path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#ea4335"/>
+      <path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" fill="#4285f4"/>
+      <path d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" fill="#fbbc05"/>
+      <path d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34a853"/>
+    </g>
+    <text class="name" x="94" y="50">Google</text>
+    <text class="role" x="94" y="76">Identity provider</text>
+  </g>
+  <g transform="translate(422 32)">
+    <rect width="276" height="108" rx="16" fill="#143149" stroke="#549ec6" stroke-width="1.5"/>
+    <g transform="translate(51 54)" fill="none" stroke="#61dafb" stroke-width="2.5">
+      <ellipse rx="28" ry="10.8"/>
+      <ellipse rx="28" ry="10.8" transform="rotate(60)"/>
+      <ellipse rx="28" ry="10.8" transform="rotate(120)"/>
+      <circle r="5" fill="#61dafb" stroke="none"/>
+    </g>
+    <text class="name" x="94" y="50">React</text>
+    <text class="role" x="94" y="76">Web browser</text>
+  </g>
+  <g transform="translate(812 32)">
+    <rect class="node" width="276" height="108" rx="16"/>
+    <g transform="translate(24 28)" fill="none" stroke="#8fc5ff" stroke-width="3" stroke-linejoin="round">
+      <path d="M24 1 45 9V23Q45 41 24 51 3 41 3 23V9Z" fill="#203e60"/>
+      <rect x="15" y="22" width="18" height="13" rx="2.5"/>
+      <path d="M18.5 22V18A5.5 5.5 0 0 1 29.5 18V22"/>
+    </g>
+    <text class="name" x="90" y="50">Reverse proxy</text>
+    <text class="role" x="90" y="76">TLS termination</text>
+  </g>
+
+  <!-- FastAPI and Nginx marks from Simple Icons (CC0). -->
+  <g transform="translate(48 260)">
+    <rect class="node" width="346" height="108" rx="16"/>
+    <g transform="translate(26 28) scale(2.16667)">
+      <circle cx="12" cy="12" r="11" fill="white"/>
+      <path fill="#009688" d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/>
+    </g>
+    <text class="name" x="100" y="50">FastAPI</text>
+    <text class="role" x="100" y="76">Application backend</text>
+  </g>
+  <g transform="translate(726 260)">
+    <rect class="node" width="346" height="108" rx="16"/>
+    <g transform="translate(26 28) scale(2.16667)">
+      <circle cx="12" cy="12" r="9.5" fill="white"/>
+      <path fill="#009639" d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm6 16.59c0 .705-.646 1.29-1.529 1.29-.631 0-1.351-.255-1.801-.81l-6-7.141v6.66c0 .721-.57 1.29-1.274 1.29H7.32c-.721 0-1.29-.6-1.29-1.29V7.41c0-.705.63-1.29 1.5-1.29.646 0 1.38.255 1.83.81l5.97 7.141V7.41c0-.721.6-1.29 1.29-1.29h.075c.72 0 1.29.6 1.29 1.29v9.18H18z"/>
+    </g>
+    <text class="name" x="100" y="50">Nginx</text>
+    <text class="role" x="100" y="76">Static files and routing</text>
+  </g>
+
+  <!-- PostgreSQL elephant: https://wiki.postgresql.org/wiki/Logo -->
+  <g transform="translate(48 416)">
+    <rect class="node" width="346" height="108" rx="16"/>
+    <g transform="translate(25 26) scale(.125)" fill="none" stroke="white" stroke-width="12.4651" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#336791" stroke="none" d="M402.395 271.23c-50.302 10.376-53.76-6.655-53.76-6.655 53.111-78.808 75.313-178.843 56.153-203.326-52.27-66.785-142.752-35.2-144.262-34.38l-.486.087c-9.938-2.063-21.06-3.292-33.56-3.496-22.761-.373-40.026 5.967-53.127 15.902 0 0-161.411-66.495-153.904 83.63 1.597 31.938 45.776 241.657 98.471 178.312 19.26-23.163 37.869-42.748 37.869-42.748 9.243 6.14 20.307 9.272 31.908 8.147l.901-.765c-.28 2.876-.152 5.689.361 9.019-13.575 15.167-9.586 17.83-36.723 23.416-27.459 5.659-11.328 15.734-.796 18.367 12.768 3.193 42.307 7.716 62.266-20.224l-.796 3.188c5.319 4.26 9.054 27.711 8.428 48.969-.626 21.259-1.044 35.854 3.147 47.254 4.191 11.4 8.368 37.05 44.042 29.406 29.809-6.388 45.256-22.942 47.405-50.555 1.525-19.631 4.976-16.729 5.194-34.28l2.768-8.309c3.192-26.611.507-35.196 18.872-31.203l4.463.392c13.517.615 31.208-2.174 41.591-7 22.358-10.376 35.618-27.7 13.573-23.148Z"/>
+      <path d="M215.866 286.484c-1.385 49.516.348 99.377 5.193 111.495 4.848 12.118 15.223 35.688 50.9 28.045 29.806-6.39 40.651-18.756 45.357-46.051 3.466-20.082 10.148-75.854 11.005-87.281"/>
+      <path d="M173.104 38.256s-161.521-66.016-154.012 84.109c1.597 31.938 45.779 241.664 98.473 178.316 19.256-23.166 36.671-41.335 36.671-41.335M260.349 26.207c-5.591 1.753 89.848-34.889 144.087 34.417 19.159 24.484-3.043 124.519-56.153 203.329"/>
+      <path d="M348.282 263.953s3.461 17.036 53.764 6.653c22.04-4.552 8.776 12.774-13.577 23.155-18.345 8.514-59.474 10.696-60.146-1.069-1.729-30.355 21.647-21.133 19.96-28.739-1.525-6.85-11.979-13.573-18.894-30.338-6.037-14.633-82.796-126.849 21.287-110.183 3.813-.789-27.146-99.002-124.553-100.599-97.385-1.597-94.19 119.762-94.19 119.762"/>
+      <path d="M188.604 274.334c-13.577 15.166-9.584 17.829-36.723 23.417-27.459 5.66-11.326 15.733-.797 18.365 12.768 3.195 42.307 7.718 62.266-20.229 6.078-8.509-.036-22.086-8.385-25.547-4.034-1.671-9.428-3.765-16.361 3.994Z"/>
+      <path d="M187.715 274.069c-1.368-8.917 2.93-19.528 7.536-31.942 6.922-18.626 22.893-37.255 10.117-96.339-9.523-44.029-73.396-9.163-73.436-3.193-.039 5.968 2.889 30.26-1.067 58.548-5.162 36.913 23.488 68.132 56.479 64.938M350.676 123.432c.863 15.994-3.445 26.888-3.988 43.914-.804 24.748 11.799 53.074-7.191 81.435"/>
+      <path fill="white" stroke-width="3" d="M172.517 141.7c-.288 2.039 3.733 7.48 8.976 8.207 5.234.73 9.714-3.522 9.998-5.559.284-2.039-3.732-4.285-8.977-5.015-5.237-.731-9.719.333-9.996 2.367ZM331.941 137.543c.284 2.039-3.732 7.48-8.976 8.207-5.238.73-9.718-3.522-10.005-5.559-.277-2.039 3.74-4.285 8.979-5.015 5.239-.73 9.718.333 10.002 2.368Z"/>
+    </g>
+    <text class="name" x="100" y="50">PostgreSQL</text>
+    <text class="role" x="100" y="76">Persistent storage</text>
+  </g>
+  <g transform="translate(726 416)">
+    <rect class="node" width="346" height="108" rx="16"/>
+    <g transform="translate(52 54)" fill="none" stroke="#6ce1ca" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20-10A23 23 0 1 1-22 8M-20-22V-10H-8M0-12V1L9 7"/>
+    </g>
+    <text class="name" x="100" y="50">Session cleanup</text>
+    <text class="role" x="100" y="76">Background job</text>
+  </g>
+</svg>
