@@ -42,7 +42,7 @@ export function AppFooter() {
         </NavLink>
       </nav>
       <p className="text-text-muted pointer-events-none fixed bottom-1 left-2 text-xs leading-none opacity-70">
-        v0.1.0-beta.3
+        v0.1.0
       </p>
       <p className="text-text-muted pointer-events-none fixed right-2 bottom-1 text-xs leading-none opacity-70">
         {t("footer.made_by", { name: "Oscar" })}
